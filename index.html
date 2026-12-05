@@ -2135,7 +2135,7 @@
     const ECG_WELL_SOL = svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 268" width="820" height="268"><defs><pattern id="swels" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f8d7da" stroke-width="0.6"/></pattern><pattern id="gwels" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#swels)"/><path d="M50 0H0V50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/></pattern></defs><rect width="820" height="268" fill="#fff8f8"/><rect width="820" height="268" fill="url(#gwels)"/><text x="14" y="22" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="#6d28d9">FASIT: Wellens syndrom type A (V2–V3) – kritisk proksimal LAD-stenose</text><text x="14" y="98" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V2</text><path d="M46 104 L65 104 Q83 94 101 104 L143 104 L155 68 L169 122 L177 102 Q207 84 235 104 Q263 134 295 104 L435 104 Q453 94 471 104 L513 104 L525 68 L539 122 L547 102 Q577 84 605 104 Q633 134 665 104 L805 104" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><text x="14" y="216" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V3</text><path d="M46 222 L65 222 Q83 212 101 222 L143 222 L155 186 L169 240 L177 220 Q207 202 235 222 Q263 252 295 222 L435 222 Q453 212 471 222 L513 222 L525 186 L539 240 L547 220 Q577 202 605 222 Q633 252 665 222 L805 222" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><rect x="182" y="78" width="120" height="62" rx="5" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4 2"/><rect x="304" y="80.5" width="340" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="94" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">← Bifasisk T-bølge (først positiv, så dypt negativ)</text><rect x="304" y="237" width="498" height="18" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="250" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#6d28d9">Wellens syndrom type A → kritisk proksimal LAD-stenose (unngå belastningstest!)</text></svg>`);
 
     /* ==========================================================================
-       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (253 STK: 118 V2/MCQ + 119 FRA BACKUP)
+       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (259 STK: 118 V2/MCQ + 119 FRA BACKUP)
        ========================================================================== */
     const DEFAULT_TASKS = [
       {
@@ -4381,6 +4381,236 @@
         }
       ],
       "correct": "A"
+    },
+    {
+      "id": "klin-kard-stemi-lok-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "short",
+      "title": "Infarktlokalisasjon på EKG (ST-elevasjon og speilbilde)",
+      "tag": "Akutt koronarsyndrom",
+      "maxPoints": 4,
+      "prompt": "Angi hvilke EKG-avledninger som typisk viser ST-elevasjon (eller speilbilde) samt vanligste affiserte koronararterie ved akutt hjerteinfarkt i følgende veggområder:\na) Nedre vegg (inferior) (1 p)\nb) Fremre vegg (anterior) og septum (1 p)\nc) Lateral vegg (1 p)\nd) Bakre vegg (posterior) (1 p)",
+      "image": null,
+      "solutionImage": null,
+      "solution": [
+        {
+          "heading": "a) Nedre vegg (inferior)",
+          "points": "1 p",
+          "bullets": [
+            "EKG-avledninger med ST-elevasjon: II, III og aVF (ofte resiprok ST-depresjon i I og aVL).",
+            "Vanligste koronararterie: Høyre koronararterie (RCA, ~80 %), sjeldnere venstre circumflex (LCx).",
+            "Klinisk huskeregel: Ofte assosiert med bradykardi/AV-blokk og ev. høyre ventrikkel-infarkt (sjekk V4R; forsiktighet med nitroglyserin ved hypotensjon)."
+          ]
+        },
+        {
+          "heading": "b) Fremre vegg (anterior) og septum",
+          "points": "1 p",
+          "bullets": [
+            "EKG-avledninger med ST-elevasjon: V1–V4 (septum spesifikt i V1–V2, fremre vegg i V3–V4).",
+            "Vanligste koronararterie: Venstre fremre nedadstigende gren (LAD – ramus interventricularis anterior).",
+            "Klinisk huskeregel: Stort myokardområde → økt risiko for akutt hjertesvikt, kardiogent sjokk og ventrikulære arytmier."
+          ]
+        },
+        {
+          "heading": "c) Lateral vegg",
+          "points": "1 p",
+          "bullets": [
+            "EKG-avledninger med ST-elevasjon: I, aVL, V5 og V6 (høy lateral: I og aVL; lav lateral: V5–V6).",
+            "Vanligste koronararterie: Ramus circumflexus (LCx) eller diagonalgrener fra LAD."
+          ]
+        },
+        {
+          "heading": "d) Bakre vegg (posterior)",
+          "points": "1 p",
+          "bullets": [
+            "Standard 12-avlednings EKG: ST-depresjon i V1–V3 (speilbilde av ST-elevasjon på hjertets bakside), ofte sammen med høye, brede R-takker i V1–V2 og positive T-bølger.",
+            "Bekreftes ved å ta bakre avledninger (V7–V9), som da viser direkte ST-elevasjon.",
+            "Vanligste koronararterie: Ramus circumflexus (LCx) eller høyre koronararterie (RCA)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klin-kard-stemi-inf-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Infarktlokalisasjon: ST-elevasjon i II, III og aVF",
+      "tag": "Akutt koronarsyndrom",
+      "maxPoints": 1,
+      "prompt": "En 66 år gammel mann kommer i akuttmottak med akutte, klemmende brystsmerter, kvalme og puls 48/min. 12-avlednings EKG viser tydelig ST-elevasjon i avledning II, III og aVF, samt resiprok ST-depresjon i I og aVL. Hvor sitter infarktet?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Fremre vegg (anterior)",
+          "explanation": "Feil. Fremreveggsinfarkt gir ST-elevasjon i de fremre prekordialavledningene V1–V4 (septum V1–V2), ikke i II, III og aVF."
+        },
+        {
+          "label": "B",
+          "text": "Nedre vegg (inferior)",
+          "explanation": "Riktig! Avledning II, III og aVF ser mot hjertets nedre (inferiore) vegg. Okklusjonen sitter vanligvis i høyre koronararterie (RCA), som også ofte forsyner sinus- og AV-knuten (forklarer bradykardien)."
+        },
+        {
+          "label": "C",
+          "text": "Lateral vegg",
+          "explanation": "Feil. Lateralt infarkt gir ST-elevasjon i I, aVL, V5–V6. Her har I og aVL tvert imot resiprok ST-depresjon."
+        },
+        {
+          "label": "D",
+          "text": "Isolert bakre vegg (posterior)",
+          "explanation": "Feil. Isolert bakreveggsinfarkt viser seg som speilbilde med ST-depresjon i V1–V3 (og ST-elevasjon i bakre avledninger V7–V9), ikke ST-elevasjon i II, III og aVF alene."
+        }
+      ],
+      "correct": "B"
+    },
+    {
+      "id": "klin-kard-stemi-ant-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Infarktlokalisasjon: ST-elevasjon i V1–V4",
+      "tag": "Akutt koronarsyndrom",
+      "maxPoints": 1,
+      "prompt": "En 59 år gammel kvinne innlegges med sterke retrosternale brystsmerter og kaldsvette. EKG viser uttalt ST-elevasjon i avledning V1–V4 (mest markert i V1–V2). Hvilket område av hjertet er rammet, og hvilken koronararterie er mest sannsynlig okkludert?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Fremre vegg og septum (anteroseptalt) – vanligvis LAD",
+          "explanation": "Riktig! ST-elevasjon i V1–V4 tilsvarer fremre vegg (anterior), der V1–V2 spesifikt gjenspeiler septum. Dette området forsynes av venstre fremre nedadstigende koronararterie (LAD)."
+        },
+        {
+          "label": "B",
+          "text": "Nedre vegg (inferior) – vanligvis RCA",
+          "explanation": "Feil. Nedreveggsinfarkt (RCA) gir ST-elevasjon i avledning II, III og aVF."
+        },
+        {
+          "label": "C",
+          "text": "Lateral vegg – vanligvis LCx",
+          "explanation": "Feil. Lateralt infarkt gir ST-elevasjon i I, aVL og V5–V6."
+        },
+        {
+          "label": "D",
+          "text": "Bakre vegg (posterior) – speilbilde i V1–V3",
+          "explanation": "Feil. Bakreveggsinfarkt gir ST-depresjon (ikke ST-elevasjon) i V1–V3 som speilbilde."
+        }
+      ],
+      "correct": "A"
+    },
+    {
+      "id": "klin-kard-stemi-lat-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Infarktlokalisasjon: ST-elevasjon i I, aVL, V5–V6",
+      "tag": "Akutt koronarsyndrom",
+      "maxPoints": 1,
+      "prompt": "En 62 år gammel mann legges inn med nyoppståtte brystsmerter som stråler ut mot venstre skulder og arm. På EKG ser du tydelig ST-elevasjon i avledning I, aVL, V5 og V6. Hvor er infarktet lokalisert?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Septum",
+          "explanation": "Feil. Septuminfarkt gir ST-elevasjon i V1–V2."
+        },
+        {
+          "label": "B",
+          "text": "Nedre vegg (inferior)",
+          "explanation": "Feil. Nedreveggsinfarkt gir ST-elevasjon i II, III og aVF."
+        },
+        {
+          "label": "C",
+          "text": "Bakre vegg (posterior)",
+          "explanation": "Feil. Bakreveggsinfarkt gir ST-depresjon i V1–V3 på standard 12-avlednings EKG (og ST-elevasjon i V7–V9)."
+        },
+        {
+          "label": "D",
+          "text": "Lateral vegg",
+          "explanation": "Riktig! Avledning I, aVL (høy lateral) og V5–V6 (lav lateral) ser mot venstre ventrikkels laterale vegg, som oftest forsynes av ramus circumflexus (LCx) eller diagonalgrener fra LAD."
+        }
+      ],
+      "correct": "D"
+    },
+    {
+      "id": "klin-kard-stemi-post-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Infarktlokalisasjon: ST-depresjon i V1–V3 (speilbilde)",
+      "tag": "Akutt koronarsyndrom",
+      "maxPoints": 1,
+      "prompt": "En 68 år gammel mann kommer med vedvarende, kraftige brystsmerter. Standard 12-avlednings EKG viser ingen ST-elevasjon, men markert horisontal ST-depresjon og uvanlig høye R-takker i V1–V3. Hvilken infarktlokalisasjon må du umiddelbart mistenke?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Fremre vegg (anterior) – direkte bilde i V1–V3",
+          "explanation": "Feil. Et fremreveggs-STEMI gir ST-elevasjon (ikke ST-depresjon) i V1–V4."
+        },
+        {
+          "label": "B",
+          "text": "Høy lateral vegg",
+          "explanation": "Feil. Høy lateral vegg vises med ST-elevasjon i I og aVL."
+        },
+        {
+          "label": "C",
+          "text": "Bakre vegg (posterior) – ST-depresjonen i V1–V3 er et speilbilde av ST-elevasjon bakpå hjertet",
+          "explanation": "Riktig! Fordi standard 12-avlednings EKG mangler elektroder på ryggen, viser et bakreveggs-STEMI seg som et speilbilde i de fremre avledningene V1–V3 (ST-depresjon og høye R-takker). Dette er en STEMI-ekvivalent og bekreftes med ST-elevasjon i bakre avledninger V7–V9."
+        },
+        {
+          "label": "D",
+          "text": "Nedre vegg (inferior)",
+          "explanation": "Feil. Nedreveggsinfarkt gir ST-elevasjon i II, III og aVF (kan likevel forekomme samtidig som posteriort infarkt dersom RCA/LCx forsyner begge områder)."
+        }
+      ],
+      "correct": "C"
+    },
+    {
+      "id": "klin-kard-stemi-kar-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Oversikt over EKG-avledninger og infarktlokalisasjon",
+      "tag": "Akutt koronarsyndrom",
+      "maxPoints": 1,
+      "prompt": "Hvilken sammenstilling mellom EKG-funn og infarktlokalisasjon er helt korrekt?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Nedre vegg: I, aVL, V5–V6 · Fremre vegg: II, III, aVF · Bakre vegg: ST-elevasjon i V1–V2",
+          "explanation": "Feil. Her er nedre og lateral vegg byttet om, fremre vegg er feil, og bakre vegg gir ST-depresjon (speilbilde) i V1–V3."
+        },
+        {
+          "label": "B",
+          "text": "Nedre vegg: ST-elevasjon i II, III, aVF · Fremre vegg: ST-elevasjon i V1–V4 (septum V1–V2) · Lateral vegg: ST-elevasjon i I, aVL, V5–V6 · Bakre vegg: ST-depresjon i V1–V3 (speilbilde)",
+          "explanation": "Riktig! Alle fire hovedlokalisasjonene er korrekt koblet til sine respektive EKG-avledninger."
+        },
+        {
+          "label": "C",
+          "text": "Nedre vegg: ST-elevasjon i II, III, aVF · Lateral vegg: ST-elevasjon i V1–V4 · Fremre vegg: ST-elevasjon i I, aVL, V5–V6 · Bakre vegg: ST-depresjon i V5–V6",
+          "explanation": "Feil. V1–V4 er fremre vegg (septum V1–V2), I, aVL, V5–V6 er lateral vegg, og bakre vegg gir speilbilde i V1–V3."
+        },
+        {
+          "label": "D",
+          "text": "Septum: ST-elevasjon i V5–V6 · Fremre vegg: ST-elevasjon i II, III, aVF · Lateral vegg: ST-elevasjon i V1–V3 · Bakre vegg: ST-elevasjon i aVR",
+          "explanation": "Feil. Ingen av disse koblingene stemmer (septum er V1–V2, fremre er V1–V4, lateral er I, aVL, V5–V6, nedre er II, III, aVF og bakre er speilbilde i V1–V3)."
+        }
+      ],
+      "correct": "B"
     },
     {
         id: "klin-lunge-1",
@@ -13535,7 +13765,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 10;
+    const DEFAULT_TASKS_VERSION = 11;
 
     const SEMESTERS = {
       MED5: {
