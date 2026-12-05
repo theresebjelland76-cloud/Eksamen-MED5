@@ -1,0 +1,4313 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eksamenstrening – Læringsmål &amp; Forelesninger (v2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & GRUNNSTIL
+       ========================================================================== */
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafb;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+
+      --accent: #6d28d9;
+      --accent-hover: #5b21b6;
+      --accent-light: #7c3aed;
+      --accent-soft: #f3e8ff;
+      --accent-soft-2: #ede9fe;
+      --accent-border: #ddd6fe;
+
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --green-text: #166534;
+      --yellow: #d97706;
+      --yellow-soft: #fef3c7;
+      --yellow-text: #92400e;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --red-text: #991b1b;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --blue-text: #1e40af;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+      --shadow-md: 0 4px 12px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.04);
+      --shadow-lg: 0 12px 32px rgba(17, 24, 39, 0.12);
+      --transition: 0.16s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       TOPPLINJE / NAVIGASJON
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.25);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: -2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      padding: 0.45rem 0.95rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       KNAPPER & BADGES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(109, 40, 217, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: var(--accent-soft-2);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 0.36rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    .btn-lg {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .badge-purple {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .badge-green {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border-color: #bbf7d0;
+    }
+
+    .badge-yellow {
+      background: var(--yellow-soft);
+      color: var(--yellow-text);
+      border-color: #fde68a;
+    }
+
+    .badge-red {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border-color: #fecaca;
+    }
+
+    .badge-blue {
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      border-color: #bfdbfe;
+    }
+
+    /* ==========================================================================
+       HOVEDCONTAINER & KORT
+       ========================================================================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 1.35rem;
+    }
+
+    .card + .card {
+      margin-top: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       BANNER FOR UAVSLUTTET ØKT
+       ========================================================================== */
+    .resume-banner {
+      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       SØK & FILTRE PÅ FORSIDEN
+       ========================================================================== */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.65rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       TEMAVELGER (3 NIVÅER)
+       ========================================================================== */
+    .category-block {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .category-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .topic-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topic-wrapper {
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+
+    .topic-chip-row {
+      display: inline-flex;
+      align-items: stretch;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+
+    .topic-chip-row:hover {
+      border-color: var(--accent-light);
+    }
+
+    .topic-chip-row.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .topic-chip-row.partial {
+      background: linear-gradient(135deg, var(--accent-soft) 0%, #ffffff 100%);
+      border-color: var(--accent-light);
+      border-style: dashed;
+      color: var(--accent);
+    }
+
+    .topic-chip-row.empty {
+      opacity: 0.55;
+    }
+
+    .topic-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.72rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .topic-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.08rem 0.42rem;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text-muted);
+    }
+
+    .topic-chip-row.selected .topic-count,
+    .topic-chip-row.partial .topic-count {
+      background: rgba(109, 40, 217, 0.14);
+      color: var(--accent);
+    }
+
+    .topic-expand-btn {
+      padding: 0.35rem 0.52rem;
+      border-left: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .topic-expand-btn:hover {
+      background: rgba(109, 40, 217, 0.08);
+      color: var(--accent);
+    }
+
+    .topic-expand-btn.open svg {
+      transform: rotate(180deg);
+    }
+
+    .subtopic-panel {
+      margin-top: 0.4rem;
+      margin-bottom: 0.35rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .subtopic-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .subtopic-chip:hover {
+      border-color: var(--accent-light);
+    }
+
+    .subtopic-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .subtopic-chip.selected .topic-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       FILTERPANEL (HØYRE KOLONNE PÅ FORSIDEN)
+       ========================================================================== */
+    .filter-group {
+      margin-bottom: 1.1rem;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.5rem;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .segmented-btn {
+      padding: 0.42rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+    }
+
+    .segmented-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .toggle-text {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .toggle-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .switch {
+      position: relative;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: #d1d5db;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--accent);
+    }
+
+    .switch input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    .count-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .pill-btn {
+      padding: 0.38rem 0.72rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .inline-input {
+      width: 78px;
+      padding: 0.35rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .match-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       ØVINGSVISNING & EKSAMENSMODUS
+       ========================================================================== */
+    .practice-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .exam-timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exam-timer.warning {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border-color: #fecaca;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .exam-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .exam-nav-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .exam-nav-btn.answered {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .exam-nav-btn.current {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.3);
+    }
+
+    .exam-nav-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .task-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.75rem;
+    }
+
+    .task-prompt {
+      font-size: 0.98rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-bottom: 1rem;
+    }
+
+    .task-image-wrap {
+      margin: 0.9rem 0 1.1rem;
+      text-align: center;
+    }
+
+    .task-image {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition);
+    }
+
+    .task-image:hover {
+      transform: scale(1.01);
+    }
+
+    .image-hint {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .answer-textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      resize: vertical;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .answer-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+    }
+
+    /* Flervalg (MCQ) */
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+
+    .mcq-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      width: 100%;
+      transition: all var(--transition);
+    }
+
+    .mcq-option:hover:not(:disabled) {
+      border-color: var(--accent-light);
+      background: var(--surface-subtle);
+    }
+
+    .mcq-option.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .mcq-option.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .mcq-option.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .mcq-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .mcq-option.selected .mcq-letter {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .mcq-option.correct .mcq-letter {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .mcq-option.wrong .mcq-letter {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    .mcq-explanation {
+      margin-top: 0.4rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Sensorveiledning & egenvurdering */
+    .solution-box {
+      margin-top: 1.25rem;
+      padding: 1.2rem;
+      border-radius: var(--radius-md);
+      background: #faf9ff;
+      border: 1px solid var(--accent-border);
+    }
+
+    .solution-section {
+      margin-bottom: 0.9rem;
+    }
+
+    .solution-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .solution-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .solution-bullets {
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .solution-bullets li {
+      margin-bottom: 0.22rem;
+    }
+
+    .score-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .score-btn {
+      min-width: 46px;
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--text);
+      transition: all var(--transition);
+    }
+
+    .score-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .score-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Flagg & Eget notat */
+    .flag-btn.flagged {
+      background: var(--yellow-soft);
+      color: var(--yellow-text);
+      border-color: #fde68a;
+    }
+
+    .note-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 62px;
+      margin-top: 0.45rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+
+    .note-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       MIN PROGRESJON
+       ========================================================================== */
+    .progress-hero {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .progress-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 185px;
+      height: 185px;
+      margin: 0 auto;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-pct {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .stat-tile {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topic-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .topic-prog-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ==========================================================================
+       MODALER & LIGHTBOX
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-panel.small {
+      max-width: 440px;
+    }
+
+    .modal-header {
+      padding: 1rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .modal-tabs {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.6rem 1.35rem 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+      overflow-x: auto;
+    }
+
+    .modal-tab {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .modal-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .modal-body {
+      padding: 1.25rem 1.35rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .form-field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 0.58rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 0.9rem;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+    }
+
+    .textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.92);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox.hidden {
+      display: none;
+    }
+
+    .lightbox-bar {
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox-img {
+      max-width: 95%;
+      max-height: 85vh;
+      background: #fff;
+      border-radius: 8px;
+      transition: transform 0.15s ease;
+      cursor: zoom-in;
+      transform-origin: center center;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      background: #1f2937;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- TOPPLINJE -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btnBrandHome" title="Gå til forsiden">
+        <span class="brand-icon">🩺</span>
+        <span>
+          Eksamenstrening
+          <span class="brand-sub">Læringsmål &amp; Forelesninger (v2)</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Hovednavigasjon">
+        <button class="nav-tab active" data-view="home" id="navHome">Forside</button>
+        <button class="nav-tab" data-view="progress" id="navProgress">Min progresjon</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-soft" id="btnOpenManage">⚙️ Administrer oppgaver og data</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOVEDINNHOLD -->
+  <main class="container" id="appMain"></main>
+
+  <!-- MODAL: ADMINISTRER OPPGAVER OG DATA -->
+  <div class="modal-backdrop hidden" id="manageModal" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 class="card-title" id="manageModalTitle">Administrer oppgaver og data</h2>
+        <button class="btn btn-secondary btn-sm" id="btnCloseManage">✕ Lukk</button>
+      </div>
+      <div class="modal-tabs" id="manageTabs">
+        <button class="modal-tab active" data-tab="import">1. Importer JSON</button>
+        <button class="modal-tab" data-tab="editor">2. Legg til / rediger oppgave</button>
+        <button class="modal-tab" data-tab="topics">3. Administrer temaer</button>
+        <button class="modal-tab" data-tab="backup">4. Backup &amp; data</button>
+      </div>
+      <div class="modal-body" id="manageBody"></div>
+    </div>
+  </div>
+
+  <!-- BEKREFTELSESMODAL (erstatter window.confirm) -->
+  <div class="modal-backdrop hidden" id="confirmModal" role="dialog" aria-modal="true">
+    <div class="modal-panel small">
+      <div class="modal-header">
+        <h3 class="card-title" id="confirmTitle">Bekreft handling</h3>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin-bottom: 1.25rem; color: var(--text-secondary);"></p>
+        <div class="flex-row" style="justify-content: flex-end;">
+          <button class="btn btn-secondary" id="confirmCancel">Avbryt</button>
+          <button class="btn btn-danger" id="confirmOk">Bekreft</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX FOR BILDER / EKG -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-bar">
+      <span id="lightboxCaption" style="font-weight: 600; font-size: 0.92rem;">Bildevisning</span>
+      <div class="flex-row">
+        <button class="btn btn-secondary btn-sm" id="lbZoomOut">− Zoom ut</button>
+        <button class="btn btn-secondary btn-sm" id="lbZoomReset">100 %</button>
+        <button class="btn btn-secondary btn-sm" id="lbZoomIn">+ Zoom inn</button>
+        <button class="btn btn-primary btn-sm" id="lbClose">✕ Lukk (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <img id="lightboxImg" class="lightbox-img" alt="Forstørret bilde">
+    </div>
+  </div>
+
+  <!-- TOAST-CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ==========================================================================
+       1. KONSTANTER, FORHÅNDSDEFINERTE KATEGORIER OG SVG-BILDER TIL DEMO
+       ========================================================================== */
+    const STORAGE_KEY = 'eksamenstrening_v2_state';
+
+    const DEFAULT_CATEGORIES = {
+      "Propedeutikk": [
+        "Den medisinske journal",
+        "Demo Journalopptak",
+        "Hoftesmerter",
+        "Symptomfortolkning i ulike ledd av helsetjenesten",
+        "Tilnærming til den komatøse pasienten",
+        "Skuldersmerter",
+        "Brystsmerter",
+        "Knesmerter og kneundersøkelse",
+        "Ryggsmerter",
+        "Feber",
+        "Psykiatrisk propedeutikk",
+        "Akutt funksjonssvikt, delirium og fall",
+        "Diaré",
+        "Ikterus",
+        "Utredning av kronisk dyspné",
+        "Vekttap",
+        "Hematemese og melena",
+        "Akutt abdomen",
+        "Helsepersonelloven"
+      ],
+      "Grunnkurs klinikk": [
+        "Mamma og endokrin",
+        "Intro geriatri",
+        "Dyspepsi",
+        "Infeksjonsmedisin",
+        "Antibiotika og resistens",
+        "Urinveisinfeksjon",
+        "Lungesykdommer",
+        "Urologi",
+        "Chirurgia minor",
+        "Tarmens mikrobiota",
+        "Mottaksmedisin",
+        "Kardiologi",
+        "Gastrokirurgi",
+        "Gastromedisin",
+        "Ortopedi: Hånd og håndledd",
+        "Ortopedi: Fot og ankelplager",
+        "Ortopedi: Degenerative ortopediske lidelser",
+        "Ortopedi: Traumatologi",
+        "Ortopedi: Basal frakturlære",
+        "Endokrinologi",
+        "Hematologi",
+        "Nefrologi",
+        "Fysikalsk medisin",
+        "Plastikkirurgi"
+      ],
+      "Farmakologi": [
+        "Farmakologi"
+      ],
+      "Samfunnsmedisin": [
+        "Samfunnsmedisin"
+      ]
+    };
+
+    // Hjelpefunksjon for å lage skarpe innebygde SVG data-URLer til EKG-demoppgaver
+    function svgToDataUrl(svgString) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString.trim());
+    }
+
+    const ECG_STEMI_IMAGE = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300">
+        <defs>
+          <pattern id="smallGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#smallGrid)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="300" fill="#fff8f8"/>
+        <rect width="820" height="300" fill="url(#grid)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">EKG – 25 mm/s, 10 mm/mV (Avledning II, III, aVF)</text>
+        <!-- Avledning II -->
+        <text x="16" y="88" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 50 100 L 90 100 Q 100 88 110 100 L 125 100 L 130 108 L 140 42 L 148 105 L 154 74 Q 175 68 195 100 L 260 100 Q 270 88 280 100 L 295 100 L 300 108 L 310 42 L 318 105 L 324 74 Q 345 68 365 100 L 430 100 Q 440 88 450 100 L 465 100 L 470 108 L 480 42 L 488 105 L 494 74 Q 515 68 535 100 L 600 100 Q 610 88 620 100 L 635 100 L 640 108 L 650 42 L 658 105 L 664 74 Q 685 68 705 100 L 790 100" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Avledning III -->
+        <text x="16" y="182" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">III</text>
+        <path d="M 50 190 L 90 190 Q 100 180 110 190 L 125 190 L 131 200 L 140 135 L 148 195 L 154 160 Q 178 152 198 190 L 260 190 Q 270 180 280 190 L 295 190 L 301 200 L 310 135 L 318 195 L 324 160 Q 348 152 368 190 L 430 190 Q 440 180 450 190 L 465 190 L 471 200 L 480 135 L 488 195 L 494 160 Q 518 152 538 190 L 600 190 Q 610 180 620 190 L 635 190 L 641 200 L 650 135 L 658 195 L 664 160 Q 688 152 708 190 L 790 190" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Avledning aVF -->
+        <text x="16" y="268" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">aVF</text>
+        <path d="M 50 272 L 90 272 Q 100 262 110 272 L 125 272 L 130 280 L 140 220 L 148 276 L 154 246 Q 176 240 196 272 L 260 272 Q 270 262 280 272 L 295 272 L 300 280 L 310 220 L 318 276 L 324 246 Q 346 240 366 272 L 430 272 Q 440 262 450 272 L 465 272 L 470 280 L 480 220 L 488 276 L 494 246 Q 516 240 536 272 L 600 272 Q 610 262 620 272 L 635 272 L 640 280 L 650 220 L 658 276 L 664 246 Q 686 240 706 272 L 790 272" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+    `);
+
+    const ECG_STEMI_SOLUTION = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300">
+        <defs>
+          <pattern id="smallGrid2" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="grid2" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#smallGrid2)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="300" fill="#fff8f8"/>
+        <rect width="820" height="300" fill="url(#grid2)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">FASIT: Inferior STEMI – ST-elevasjon i II, III og aVF (RCA-okklusjon)</text>
+        <!-- Markeringer -->
+        <rect x="148" y="60" width="52" height="45" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <text x="206" y="76" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">← Konveks ST-elevasjon (~2,5 mm)</text>
+        <rect x="318" y="148" width="55" height="46" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <text x="380" y="166" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">← Tydelig ST-elevasjon i III (&gt; II → ofte RCA)</text>
+        <!-- Avledning II -->
+        <text x="16" y="88" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 50 100 L 90 100 Q 100 88 110 100 L 125 100 L 130 108 L 140 42 L 148 105 L 154 74 Q 175 68 195 100 L 260 100 Q 270 88 280 100 L 295 100 L 300 108 L 310 42 L 318 105 L 324 74 Q 345 68 365 100 L 430 100 Q 440 88 450 100 L 465 100 L 470 108 L 480 42 L 488 105 L 494 74 Q 515 68 535 100 L 600 100 Q 610 88 620 100 L 635 100 L 640 108 L 650 42 L 658 105 L 664 74 Q 685 68 705 100 L 790 100" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Avledning III -->
+        <text x="16" y="182" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">III</text>
+        <path d="M 50 190 L 90 190 Q 100 180 110 190 L 125 190 L 131 200 L 140 135 L 148 195 L 154 160 Q 178 152 198 190 L 260 190 Q 270 180 280 190 L 295 190 L 301 200 L 310 135 L 318 195 L 324 160 Q 348 152 368 190 L 430 190 Q 440 180 450 190 L 465 190 L 471 200 L 480 135 L 488 195 L 494 160 Q 518 152 538 190 L 600 190 Q 610 180 620 190 L 635 190 L 641 200 L 650 135 L 658 195 L 664 160 Q 688 152 708 190 L 790 190" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Avledning aVF -->
+        <text x="16" y="268" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">aVF</text>
+        <path d="M 50 272 L 90 272 Q 100 262 110 272 L 125 272 L 130 280 L 140 220 L 148 276 L 154 246 Q 176 240 196 272 L 260 272 Q 270 262 280 272 L 295 272 L 300 280 L 310 220 L 318 276 L 324 246 Q 346 240 366 272 L 430 272 Q 440 262 450 272 L 465 272 L 470 280 L 480 220 L 488 276 L 494 246 Q 516 240 536 272 L 600 272 Q 610 262 620 272 L 635 272 L 640 280 L 650 220 L 658 276 L 664 246 Q 686 240 706 272 L 790 272" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+    `);
+
+    const ECG_AFIB_IMAGE = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 170" width="820" height="170">
+        <defs>
+          <pattern id="sg3" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g3" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg3)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="170" fill="#fff8f8"/>
+        <rect width="820" height="170" fill="url(#g3)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Rytmestrimmel – Avledning II (25 mm/s)</text>
+        <path d="M 20 105 Q 30 100 40 106 Q 52 110 62 103 L 68 106 L 76 46 L 83 114 L 90 104 Q 108 92 122 106 Q 134 110 144 102 Q 156 108 168 104 L 175 48 L 182 112 L 189 104 Q 204 94 218 106 Q 230 109 242 103 Q 254 108 268 104 Q 282 100 296 107 Q 310 102 324 106 L 331 45 L 338 113 L 345 104 Q 360 93 374 105 Q 386 109 398 103 L 405 49 L 412 112 L 419 104 Q 434 94 448 106 Q 460 109 472 103 Q 486 107 500 102 Q 514 108 528 104 Q 542 100 556 106 L 563 46 L 570 113 L 577 104 Q 592 93 606 106 Q 620 108 634 103 Q 648 107 662 104 L 669 47 L 676 113 L 683 104 Q 698 93 712 106 Q 726 109 740 103 Q 756 107 772 104 Q 788 101 802 106" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round"/>
+      </svg>
+    `);
+
+    /* ==========================================================================
+       2. FORHÅNDSUTFYLTE MEDISINSKE DEMOPPGAVER (14 STK)
+       ========================================================================== */
+    const DEFAULT_TASKS = [
+      {
+        id: "prop-bryst-1",
+        category: "Propedeutikk",
+        topic: "Brystsmerter",
+        subtopic: "Akutt brystsmerte",
+        type: "short",
+        title: "Akutte brystsmerter – differensialdiagnoser og SOCRATES",
+        tag: "Læringsmål",
+        maxPoints: 4,
+        prompt: "En 62 år gammel mann kommer til akuttmottaket med nyoppståtte sentrale brystsmerter.\n\na) Nevn de 5 mest livstruende differensialdiagnosene («Big Five») du alltid må vurdere ved akutte brystsmerter.\nb) Gjør kort rede for hva akronymet SOCRATES står for i smerteanamnesen.",
+        image: "",
+        solutionImage: "",
+        solution: [
+          {
+            heading: "a) De 5 livstruende differensialdiagnosene («Big Five»)",
+            points: "2 p",
+            bullets: [
+              "Akutt koronarsyndrom (STEMI, NSTEMI, ustabil angina)",
+              "Lungeemboli",
+              "Aortadisseksjon",
+              "Trykkpneumothorax (tensjonspneumothorax)",
+              "Øsofagusruptur (Boerhaaves syndrom)"
+            ]
+          },
+          {
+            heading: "b) SOCRATES i smerteanamnesen",
+            points: "2 p",
+            bullets: [
+              "Site (lokalisasjon) og Onset (debut – akutt vs. gradvis)",
+              "Character (karakter – klemmende, stikkende, rivende) og Radiation (utstråling)",
+              "Associated symptoms (ledsagende symptomer: dyspné, kvalme, kaldsvette)",
+              "Timing (varighet/forløp), Exacerbating/relieving factors (utløsende/lindrende), Severity (intensitet 0–10)"
+            ]
+          }
+        ]
+      },
+      {
+        id: "prop-abdomen-1",
+        category: "Propedeutikk",
+        topic: "Akutt abdomen",
+        subtopic: "Klinisk undersøkelse",
+        type: "mcq",
+        title: "Slippømhet og stramming ved akutt abdomen",
+        tag: "Forelesning",
+        maxPoints: 1,
+        prompt: "En 24 år gammel kvinne har hatt smerter som startet periumbilikalt for 18 timer siden og nå har flyttet seg til høyre fossa iliaca. Ved palpasjon finner du tydelig slippømhet og lokal stramming (défense musculaire). Hva indikerer disse funnene primært?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "Irritasjon av peritoneum parietale (lokal peritonitt)", explanation: "Riktig! Slippømhet og ufrivillig muskelstramming (défense) er kardinalsymptomer på peritoneal irritasjon av det somatiske peritoneum parietale." },
+          { label: "B", text: "Ren visceral smerte fra strekk i tarmveggen", explanation: "Feil. Visceral smerte er typisk diffus, dårlig lokalisert (ofte i midtlinjen) og gir ikke slippømhet eller stramming." },
+          { label: "C", text: "Ukomplisert obstipasjon uten inflammasjon", explanation: "Feil. Obstipasjon gir sjelden tydelig lokal slippømhet og défense." },
+          { label: "D", text: "Referert smerte fra øvre urinveier", explanation: "Feil. Nyrestein gir typisk takvise flankesmerter med utstråling mot lyske, men vanligvis bløt buk uten peritonitt-tegn." }
+        ],
+        correct: "A"
+      },
+      {
+        id: "prop-feber-1",
+        category: "Propedeutikk",
+        topic: "Feber",
+        subtopic: "Sepsis og NEWS2",
+        type: "short",
+        title: "Feber og mistanke om sepsis – vitalparametere og initial utredning",
+        tag: "Læringsmål",
+        maxPoints: 3,
+        prompt: "En 74 år gammel mann legges inn med temperatur 39,2 °C, respirasjonsfrekvens 26/min, BT 88/54 mmHg, puls 118/min og nyoppstått forvirring.\n\na) Hvilke kriterier i qSOFA oppfyller pasienten?\nb) Hvilke to mikrobiologiske prøver er viktigst å sikre før oppstart av empirisk antibiotika (uten å forsinke behandlingen)?",
+        image: "",
+        solutionImage: "",
+        solution: [
+          {
+            heading: "a) qSOFA-kriterier (pasienten oppfyller alle 3/3)",
+            points: "1,5 p",
+            bullets: [
+              "Respirasjonsfrekvens ≥ 22/min (her 26/min)",
+              "Systolisk blodtrykk ≤ 100 mmHg (her 88 mmHg)",
+              "Endret mental status / GCS < 15 (her nyoppstått forvirring)"
+            ]
+          },
+          {
+            heading: "b) Viktigste mikrobiologiske prøver før antibiotika",
+            points: "1,5 p",
+            bullets: [
+              "Blodkulturer (minst 2 sett – aerobe og anaerobe flasker fra separate innstikk)",
+              "Prøve fra mistenkt fokus (f.eks. urindyrkning, ekspektorat/nasofarynks eller sårsekret)"
+            ]
+          }
+        ]
+      },
+      {
+        id: "prop-kne-1",
+        category: "Propedeutikk",
+        topic: "Knesmerter og kneundersøkelse",
+        subtopic: "Kliniske tester",
+        type: "mcq",
+        title: "Mest sensitive test for fremre korsbåndruptur (ACL)",
+        tag: "Læringsmål",
+        maxPoints: 1,
+        prompt: "En 21 år gammel fotballspiller fikk en vridning i kneet med et hørbart «knepp» og rask hevelse (hemartros). Hvilken klinisk test har høyest sensitivitet for å påvise ruptur av fremre korsbånd (ACL) i akuttfasen?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "McMurrays test", explanation: "Feil. McMurrays test brukes for å påvise meniskskade." },
+          { label: "B", text: "Lachmans test", explanation: "Riktig! Lachmans test (utført i 20–30° fleksjon) er den mest sensitive testen for ACL-ruptur, spesielt akutt når smerte og hevelse gjør 90° fleksjon vanskelig." },
+          { label: "C", text: "Valgus-stresstest i 30° fleksjon", explanation: "Feil. Valgus-stresstest tester primært mediale kollateralligament (MCL)." },
+          { label: "D", text: "Bakre skuffetest", explanation: "Feil. Bakre skuffetest undersøker bakre korsbånd (PCL)." }
+        ],
+        correct: "B"
+      },
+      {
+        id: "klin-kard-ekg-1",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "short",
+        title: "EKG-tolkning: Akutte brystsmerter og ST-forandringer",
+        tag: "EKG-trening",
+        maxPoints: 4,
+        prompt: "Studer EKG-utsnittet under (avledning II, III og aVF) fra en 58 år gammel mann med akutte, klemmende brystsmerter og kaldsvette (klikk på bildet for fullskjerm/zoom).\n\na) Hva er hovedfunnet i EKG og sannsynlig lokalisasjon/koronararterie?\nb) Hva er viktigste umiddelbare behandling og hvilket medikament bør du være særlig forsiktig med dersom pasienten har høyre ventrikkel-infarkt?",
+        image: ECG_STEMI_IMAGE,
+        solutionImage: ECG_STEMI_SOLUTION,
+        solution: [
+          {
+            heading: "a) EKG-funn og lokalisasjon",
+            points: "2 p",
+            bullets: [
+              "Tydelig konveks ST-elevasjon i avledning II, III og aVF → Inferior STEMI",
+              "Sannsynlig okklusjon i høyre koronararterie (RCA – oftest når ST-elevasjon i III > II), sjeldnere circumflexa (CX)",
+              "Husk å ta høyresidige avledninger (V3R–V4R) for å utelukke høyre ventrikkel-infarkt"
+            ]
+          },
+          {
+            heading: "b) Akutt behandling og forsiktighet",
+            points: "2 p",
+            bullets: [
+              "Umiddelbar reperfusjonsbehandling: primær PCI (eller trombolyse hvis > 120 min til PCI)",
+              "Platehemming (ASA 300 mg + P2Y12-hemmer), antikoagulasjon (heparin), smertelindring (morfin)",
+              "Forsiktig med nitroglyserin (og morfin) ved mistanke om høyre ventrikkel-infarkt grunnet preload-avhengighet og fare for alvorlig hypotensjon"
+            ]
+          }
+        ]
+      },
+      {
+        id: "klin-kard-ekg-2",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "mcq",
+        title: "Rytmestrimmel – identifiser arytmien",
+        tag: "EKG-trening",
+        maxPoints: 1,
+        prompt: "Se på rytmestrimmelen (avledning II) under fra en 71 år gammel kvinne med hjertebank og lett dyspné. Hva viser EKG-et?",
+        image: ECG_AFIB_IMAGE,
+        solutionImage: "",
+        options: [
+          { label: "A", text: "Sinusrytme med supraventrikulære ekstrasystoler", explanation: "Feil. Det mangler distinkte P-bølger foran hvert QRS-kompleks." },
+          { label: "B", text: "Atrieflimmer", explanation: "Riktig! Uregelmessig uregelmessige RR-intervaller, smale QRS-komplekser og fravær av distinkte P-bølger (urolig grunnlinje med f-bølger) er klassisk for atrieflimmer." },
+          { label: "C", text: "Atrieflutter med fast 2:1-overledning", explanation: "Feil. Fast 2:1-overledning gir regelmessige RR-intervaller og karakteristiske sagtannbølger." },
+          { label: "D", text: "Ventrikkeltakykardi", explanation: "Feil. Ventrikkeltakykardi kjennetegnes av brede QRS-komplekser og høy frekvens." }
+        ],
+        correct: "B"
+      },
+      {
+        id: "klin-kard-svikt-1",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "Hjertesvikt",
+        type: "short",
+        title: "Medikamentell behandling av hjertesvikt med redusert ejeksjonsfraksjon (HFrEF)",
+        tag: "Læringsmål",
+        maxPoints: 4,
+        prompt: "En 68 år gammel pasient har fått påvist kronisk hjertesvikt med LVEF 32 % (HFrEF, NYHA klasse II–III).\n\na) Nevn de 4 medikamentgruppene («de fire søylene») som utgjør prognosebedrende basisbehandling ved HFrEF.\nb) Hvilken medikamentgruppe brukes primært for symptomlindring ved overvæsking/stuvning?",
+        image: "",
+        solutionImage: "",
+        solution: [
+          {
+            heading: "a) De 4 prognosebedrende medikamentgruppene ved HFrEF",
+            points: "3 p",
+            bullets: [
+              "ACE-hemmer eller ARNI (sakubitril/valsartan) – eventuelt ARB ved intoleranse",
+              "Betablokker (f.eks. bisoprolol, metoprolol depot, karvedilol)",
+              "MRA (mineralkortikoidreseptorantagonist: spironolakton eller eplerenon)",
+              "SGLT2-hemmer (dapagliflozin eller empagliflozin)"
+            ]
+          },
+          {
+            heading: "b) Symptomlindring ved overvæsking",
+            points: "1 p",
+            bullets: [
+              "Slyngediuretika (f.eks. furosemid eller bumetanid) for å redusere stuvning og ødemer"
+            ]
+          }
+        ]
+      },
+      {
+        id: "klin-kard-koronar-1",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "Koronarsykdom",
+        type: "mcq",
+        title: "Skille mellom NSTEMI og ustabil angina pectoris",
+        tag: "Forelesning",
+        maxPoints: 1,
+        prompt: "En 65 år gammel mann innlegges med hvilesmerter i brystet. EKG viser ST-depresjoner i V4–V6, men ingen ST-elevasjon. Hva skiller primært NSTEMI fra ustabil angina pectoris?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "Varigheten av brystsmertene (over eller under 20 minutter)", explanation: "Feil. Smertevarighet alene definerer ikke diagnosen, selv om NSTEMI ofte varer lenger." },
+          { label: "B", text: "Stigning og/eller fall i høysensitivt troponin over 99-persentilen", explanation: "Riktig! NSTEMI kjennetegnes av akutt myokardskade påvist ved dynamisk troponin-endring (stigning/fall), mens ustabil angina har normale troponiner." },
+          { label: "C", text: "Effekt av sublingualt nitroglyserin", explanation: "Feil. Nitroglyserin-respons skiller ikke sikkert mellom NSTEMI og ustabil angina." },
+          { label: "D", text: "Tilstedeværelse av patologiske Q-bølger ved innkomst", explanation: "Feil. Patologiske Q-bølger tyder ofte på gjennomgått transmuralt infarkt." }
+        ],
+        correct: "B"
+      },
+      {
+        id: "klin-kard-arytmi-1",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "Arytmier",
+        type: "mcq",
+        title: "AV-blokk grad III (totalblokk)",
+        tag: "Læringsmål",
+        maxPoints: 1,
+        prompt: "En 79 år gammel mann har hatt to synkoper siste uken. EKG viser regelmessige P-bølger med frekvens 80/min og regelmessige brede QRS-komplekser med frekvens 34/min, uten sammenheng mellom P og QRS. Hva er diagnosen og definitiv behandling?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "AV-blokk grad II Mobitz type 1 – observasjon", explanation: "Feil. Mobitz type 1 (Wenckebach) har gradvis økende PQ-tid før et bortfalt QRS." },
+          { label: "B", text: "AV-blokk grad III – permanent pacemaker", explanation: "Riktig! Fullstendig AV-dissosiasjon med ventrikulær erstatningsrytme er AV-blokk grad III og krever permanent pacemaker (etter utelukkelse av reversible årsaker)." },
+          { label: "C", text: "Sinusbradykardi – oppstart betablokker", explanation: "Feil. Betablokker vil forverre bradykardi og AV-blokk kraftig." },
+          { label: "D", text: "Grenblokk – kun årskontroll hos fastlege", explanation: "Feil. Dette er et komplett blokk med synkoper, ikke et isolert grenblokk." }
+        ],
+        correct: "B"
+      },
+      {
+        id: "klin-lunge-1",
+        category: "Grunnkurs klinikk",
+        topic: "Lungesykdommer",
+        subtopic: "KOLS",
+        type: "short",
+        title: "Akutt KOLS-forverring – oksygenmål og medikamentell behandling",
+        tag: "Læringsmål",
+        maxPoints: 3,
+        prompt: "En 70 år gammel kvinne med kjent alvorlig KOLS kommer inn med økt dyspné, økt mengde purulent ekspektorat og SpO2 83 % på romluft.\n\na) Hva er anbefalt målmetning (SpO2) ved oksygentilskudd hos KOLS-pasient med risiko for hyperkapni, og hvorfor?\nb) Nevn tre sentrale medikamentelle tiltak ved akutt KOLS-forverring.",
+        image: "",
+        solutionImage: "",
+        solution: [
+          {
+            heading: "a) Oksygenmål ved KOLS",
+            points: "1,5 p",
+            bullets: [
+              "Målmetning SpO2 88–92 % (kontroller arteriell blodgass for pH og pCO2)",
+              "For høy O2-tilførsel kan gi forverret hyperkapni og respiratorisk acidose (primært pga. økt V/Q-mismatch/opphevet hypoksisk vasokonstriksjon og Haldane-effekt)"
+            ]
+          },
+          {
+            heading: "b) Medikamentelle tiltak",
+            points: "1,5 p",
+            bullets: [
+              "Korttidsvirkende bronkodilatatorer på forstøver/inhalator (SABA + SAMA, f.eks. salbutamol + ipratropium)",
+              "Systemiske kortikosteroider (f.eks. prednisolon 30–40 mg daglig i 5 dager)",
+              "Antibiotika ved økt purulent ekspektorat/tegn til bakteriell infeksjon (f.eks. amoksicillin eller doksycyklin)"
+            ]
+          }
+        ]
+      },
+      {
+        id: "klin-endo-1",
+        category: "Grunnkurs klinikk",
+        topic: "Endokrinologi",
+        subtopic: "Diabetes",
+        type: "mcq",
+        title: "Første og viktigste tiltak ved diabetisk ketoacidose (DKA)",
+        tag: "Forelesning",
+        maxPoints: 1,
+        prompt: "En 19 år gammel pasient med diabetes type 1 innlegges med kvalme, magesmerter, Kussmaul-respirasjon, blodsukker 28 mmol/L, pH 7,14 og ketoner 5,4 mmol/L. Hva er det aller første behandlingstiltaket du starter?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "Intravenøs væskebehandling (0,9 % NaCl)", explanation: "Riktig! Pasienter med DKA har stort væskeunderskudd. Rask oppstart av isoton væske (NaCl 0,9 %) gjenoppretter perfusjon og senker blodsukkeret før/samtidig med insulininfusjon (og kaliumkontroll)." },
+          { label: "B", text: "Intravenøs bikarbonat-infusjon", explanation: "Feil. Bikarbonat brukes svært sjeldent ved DKA (kun unntaksvis ved ekstrem acidose pH < 6,9)." },
+          { label: "C", text: "Subkutan langtidsvirkende insulin som eneste behandling", explanation: "Feil. Ved alvorlig DKA gis kontinuerlig i.v. insulininfusjon etter at væske er startet og kalium er vurdert." },
+          { label: "D", text: "Peroral metformin", explanation: "Feil. Metformin brukes ikke ved diabetes type 1 og er kontraindisert ved acidose." }
+        ],
+        correct: "A"
+      },
+      {
+        id: "klin-ab-1",
+        category: "Grunnkurs klinikk",
+        topic: "Antibiotika og resistens",
+        subtopic: "Sepsisbehandling",
+        type: "mcq",
+        title: "Empirisk sepsisbehandling i Norge (ukjent fokus)",
+        tag: "Læringsmål",
+        maxPoints: 1,
+        prompt: "Hva er standard empirisk førstevalg ved samfunnservervet sepsis med ukjent utgangspunkt hos en tidligere frisk voksen uten penicillinallergi i Norge (Helsedirektoratets retningslinjer)?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "Benzylpenicillin + gentamicin", explanation: "Riktig! Benzylpenicillin dekker grampositive kokker (bl.a. pneumokokker, streptokokker), mens gentamicin gir rask baktericid dekning mot gramnegative staver (bl.a. E. coli)." },
+          { label: "B", text: "Meropenem + vankomycin", explanation: "Feil. Dette er svært bredspektret reservebehandling og brukes ikke som standard førstevalg ved samfunnservervet sepsis." },
+          { label: "C", text: "Ciprofloksacin peroralt", explanation: "Feil. Sepsis krever intravenøs behandling, og kinoloner er ikke førstevalg." },
+          { label: "D", text: "Erytromycin monoterapi", explanation: "Feil. Makrolider dekker ikke gramnegative staver og er uegnet ved sepsis." }
+        ],
+        correct: "A"
+      },
+      {
+        id: "farm-1",
+        category: "Farmakologi",
+        topic: "Farmakologi",
+        subtopic: "Legemiddelinteraksjoner",
+        type: "short",
+        title: "«Triple Whammy» – mekanisme og klinisk risiko",
+        tag: "Læringsmål",
+        maxPoints: 3,
+        prompt: "En 76 år gammel pasient bruker ramipril (ACE-hemmer) og hydroklortiazid (diuretikum) fast. Etter en ryggstrekk starter pasienten med ibuprofen (NSAID) kjøpt reseptfritt.\n\na) Hva kalles denne kombinasjonen, og hvilken alvorlig bivirkning gir den økt risiko for?\nb) Forklar kort den fysiologiske mekanismen i nyrenes glomerulus.",
+        image: "",
+        solutionImage: "",
+        solution: [
+          {
+            heading: "a) Begrep og klinisk risiko",
+            points: "1 p",
+            bullets: [
+              "Kombinasjonen kalles «Triple Whammy» (ACE-hemmer/ARB + diuretikum + NSAID)",
+              "Gir kraftig økt risiko for akutt nyreskade (AKI) / prerenal nyresvikt og hyperkalemi"
+            ]
+          },
+          {
+            heading: "b) Fysiologisk mekanisme i glomerulus",
+            points: "2 p",
+            bullets: [
+              "NSAIDs hemmer prostaglandinsyntesen → vasokonstriksjon av afferent arteriole (mindre blod inn i glomerulus)",
+              "ACE-hemmer/ARB hemmer angiotensin II → vasodilatasjon av efferent arteriole (lavere filtrasjonstrykk)",
+              "Diuretika reduserer intravaskulært volum → ytterligere fall i nyreperfusjon og GFR"
+            ]
+          }
+        ]
+      },
+      {
+        id: "samf-1",
+        category: "Samfunnsmedisin",
+        topic: "Samfunnsmedisin",
+        subtopic: "Epidemiologi",
+        type: "mcq",
+        title: "Prevalens og positiv prediktiv verdi (PPV)",
+        tag: "Forelesning",
+        maxPoints: 1,
+        prompt: "En diagnostisk hurtigtest har 90 % sensitivitet og 90 % spesifisitet. Testen brukes først i en populasjon med høy prevalens (30 %) og deretter i en screeningpopulasjon med lav prevalens (1 %). Hva skjer med testens positive prediktive verdi (PPV) når prevalensen synker?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "PPV øker betydelig", explanation: "Feil. Ved lav prevalens blir andelen falskt positive mye større i forhold til sant positive." },
+          { label: "B", text: "PPV forblir uendret fordi sensitivitet og spesifisitet er faste", explanation: "Feil. Sensitivitet og spesifisitet er testegenskaper, men PPV og NPV avhenger sterkt av prevalensen." },
+          { label: "C", text: "PPV synker betydelig", explanation: "Riktig! Når sykdommen er sjelden (lav prevalens), vil selv en test med 90 % spesifisitet gi mange falskt positive, slik at PPV faller kraftig." },
+          { label: "D", text: "Sensitiviteten faller til 1 %", explanation: "Feil. Sensitiviteten er uavhengig av prevalensen." }
+        ],
+        correct: "C"
+      }
+    ];
+
+    /* ==========================================================================
+       3. TILSTAND (STATE) & LOKAL LAGRING
+       ========================================================================== */
+    function createEmptyState() {
+      return {
+        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+        progress: {},        // { [taskId]: { attempts, lastScore, maxPoints, lastPct, bestPct, lastPracticed, history: [] } }
+        flags: {},           // { [taskId]: true }
+        notes: {},           // { [taskId]: "..." }
+        customStructure: {}, // { [category]: [topic1, ...] }
+        activeSession: null  // Lagres automatisk under øving for "Fortsett der du slapp"
+      };
+    }
+
+    let state = loadState();
+
+    // UI-tilstand (ikke lagret i localStorage)
+    let ui = {
+      view: 'home', // 'home' | 'practice' | 'progress'
+      search: '',
+      selectedTopics: {},    // { "Kategori||Tema": true }
+      selectedSubtopics: {}, // { "Kategori||Tema||Underemne": true }
+      expandedTopics: {},    // { "Kategori||Tema": true }
+      typeFilter: 'all',     // 'all' | 'short' | 'mcq'
+      onlyNew: false,
+      onlyLow: false,
+      onlyFlagged: false,
+      smartRepetition: false,
+      hideMcqOptions: false,
+      examMode: false,
+      examMinutes: 30,
+      customExamMinutes: '',
+      countOption: 10,       // 5 | 10 | 15 | 20 | 'all' | 'custom'
+      customCount: 12,
+      progressSort: 'all',   // 'all' | 'weakest' | 'unstarted'
+      manageTab: 'import',   // 'import' | 'editor' | 'topics' | 'backup'
+      editingTaskId: null,
+      topicManageSearch: '',
+      lightboxZoom: 1
+    };
+
+    let examTimerInterval = null;
+    let confirmCallback = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createEmptyState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.tasks)) return createEmptyState();
+        return {
+          tasks: parsed.tasks.map(normalizeTask),
+          progress: parsed.progress || {},
+          flags: parsed.flags || {},
+          notes: parsed.notes || {},
+          customStructure: parsed.customStructure || {},
+          activeSession: parsed.activeSession || null
+        };
+      } catch (e) {
+        console.error('Feil ved lasting fra localStorage:', e);
+        return createEmptyState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Feil ved lagring til localStorage:', e);
+        showToast('Kunne ikke lagre – nettleserlagring kan være full. Prøv mindre bilder.');
+      }
+    }
+
+    /* ==========================================================================
+       4. NORMALISERING & BAKOVERKOMPATIBEL JSON-PARSING
+       ========================================================================== */
+    function normalizeTask(raw, index = 0) {
+      const t = Object.assign({}, raw);
+      t.id = (t.id && String(t.id).trim()) ? String(t.id).trim() : ('task-' + Date.now() + '-' + index + '-' + Math.random().toString(36).slice(2, 6));
+      t.category = (t.category && String(t.category).trim()) ? String(t.category).trim() : 'Propedeutikk';
+      t.topic = (t.topic && String(t.topic).trim()) ? String(t.topic).trim() : 'Generelt';
+      t.subtopic = (t.subtopic && String(t.subtopic).trim()) ? String(t.subtopic).trim() : '';
+      // Bakoverkompatibilitet: manglende type -> "short"
+      t.type = (t.type === 'mcq') ? 'mcq' : 'short';
+      t.title = (t.title && String(t.title).trim()) ? String(t.title).trim() : 'Uten tittel';
+      t.tag = (t.tag && String(t.tag).trim()) ? String(t.tag).trim() : '';
+      t.prompt = (t.prompt !== undefined && t.prompt !== null) ? String(t.prompt) : '';
+      t.image = (t.image && String(t.image).trim()) ? String(t.image).trim() : '';
+      t.solutionImage = (t.solutionImage && String(t.solutionImage).trim()) ? String(t.solutionImage).trim() : '';
+
+      if (t.type === 'mcq') {
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+        const rawOpts = Array.isArray(t.options) ? t.options : [];
+        const optExpl = Array.isArray(t.optionExplanations) ? t.optionExplanations : [];
+        t.options = rawOpts.map((opt, idx) => {
+          if (typeof opt === 'string') {
+            return {
+              label: letters[idx] || String(idx + 1),
+              text: opt,
+              explanation: optExpl[idx] || ''
+            };
+          }
+          return {
+            label: (opt && opt.label) ? String(opt.label).toUpperCase() : (letters[idx] || String(idx + 1)),
+            text: (opt && opt.text !== undefined) ? String(opt.text) : '',
+            explanation: (opt && opt.explanation !== undefined) ? String(opt.explanation) : (optExpl[idx] || '')
+          };
+        });
+        // Bestem riktig alternativ
+        if (typeof t.correct === 'string' && t.correct.trim()) {
+          t.correct = t.correct.trim().toUpperCase();
+        } else if (typeof t.correctIndex === 'number' && t.options[t.correctIndex]) {
+          t.correct = t.options[t.correctIndex].label;
+        } else if (t.options.length > 0) {
+          t.correct = t.options[0].label;
+        } else {
+          t.correct = 'A';
+        }
+        if (t.explanation && typeof t.explanation === 'string') {
+          const correctOpt = t.options.find(o => o.label === t.correct);
+          if (correctOpt && !correctOpt.explanation) correctOpt.explanation = t.explanation;
+        }
+        t.maxPoints = (typeof t.maxPoints === 'number' && t.maxPoints > 0) ? t.maxPoints : 1;
+        t.solution = Array.isArray(t.solution) ? t.solution : [];
+      } else {
+        t.maxPoints = (typeof t.maxPoints === 'number' && t.maxPoints > 0) ? t.maxPoints : 2;
+        t.solution = Array.isArray(t.solution) ? t.solution.map(sec => ({
+          heading: sec && sec.heading ? String(sec.heading) : '',
+          points: sec && sec.points ? String(sec.points) : '',
+          bullets: Array.isArray(sec && sec.bullets) ? sec.bullets.map(b => String(b)) : []
+        })) : [];
+      }
+      return t;
+    }
+
+    /* ==========================================================================
+       5. HJELPEFUNKSJONER (STRUKTUR, FORMATERING, TOAST, BEKREFTELSE)
+       ========================================================================== */
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function fmtNum(n) {
+      return String(Number(n)).replace('.', ',');
+    }
+
+    function topicKey(cat, topic) {
+      return `${cat}||${topic}`;
+    }
+
+    function subtopicKey(cat, topic, sub) {
+      return `${cat}||${topic}||${sub}`;
+    }
+
+    function getStructure() {
+      // Slår sammen faste kategorier, egendefinerte temaer og alt som finnes i oppgavene
+      const map = {};
+      Object.keys(DEFAULT_CATEGORIES).forEach(cat => {
+        map[cat] = new Set(DEFAULT_CATEGORIES[cat]);
+      });
+      Object.keys(state.customStructure || {}).forEach(cat => {
+        if (!map[cat]) map[cat] = new Set();
+        (state.customStructure[cat] || []).forEach(t => map[cat].add(t));
+      });
+      state.tasks.forEach(task => {
+        if (!map[task.category]) map[task.category] = new Set();
+        map[task.category].add(task.topic);
+      });
+      const result = {};
+      Object.keys(map).forEach(cat => {
+        result[cat] = Array.from(map[cat]);
+      });
+      return result;
+    }
+
+    function getSubtopicsFor(cat, topic) {
+      const set = new Set();
+      state.tasks.forEach(t => {
+        if (t.category === cat && t.topic === topic && t.subtopic) {
+          set.add(t.subtopic);
+        }
+      });
+      return Array.from(set).sort((a, b) => a.localeCompare(b, 'nb'));
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function openConfirm(title, message, onOk, okLabel = 'Bekreft') {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      document.getElementById('confirmOk').textContent = okLabel;
+      confirmCallback = onOk;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirm() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    function copyToClipboard(text, successMsg = 'Kopiert til utklippstavlen!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Kunne ikke kopiere automatisk.');
+      }
+      ta.remove();
+    }
+
+    /* ==========================================================================
+       6. FILTRERING & SMART REPETISJON
+       ========================================================================== */
+    function getSmartPriority(task) {
+      const prog = state.progress[task.id];
+      const isFlagged = !!state.flags[task.id];
+      let score = 0;
+      const reasons = [];
+
+      if (prog && prog.lastPct < 70) {
+        score += 100 + (70 - prog.lastPct);
+        reasons.push('Lav score');
+      }
+      if (isFlagged) {
+        score += 75;
+        reasons.push('Flagget');
+      }
+      if (!prog || !prog.attempts) {
+        score += 45;
+        reasons.push('Ny oppgave');
+      } else if (prog.lastPracticed) {
+        const days = (Date.now() - new Date(prog.lastPracticed).getTime()) / (1000 * 60 * 60 * 24);
+        if (days >= 7) {
+          score += 50 + Math.min(days, 60);
+          reasons.push('Lenge siden');
+        } else {
+          score += days * 3;
+        }
+      }
+      return { score, reason: reasons[0] || '' };
+    }
+
+    function hasAnyTopicOrSubtopicSelection() {
+      return Object.values(ui.selectedTopics).some(Boolean) || Object.values(ui.selectedSubtopics).some(Boolean);
+    }
+
+    function getFilteredTasks() {
+      const q = ui.search.trim().toLowerCase();
+      const anySelection = hasAnyTopicOrSubtopicSelection();
+
+      let list = state.tasks.filter(task => {
+        // Søk
+        if (q) {
+          const hay = `${task.title} ${task.prompt} ${task.tag} ${task.category} ${task.topic} ${task.subtopic}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        // Tema / underemne-valg
+        if (anySelection) {
+          const tKey = topicKey(task.category, task.topic);
+          const sKey = task.subtopic ? subtopicKey(task.category, task.topic, task.subtopic) : null;
+          const matchTopic = !!ui.selectedTopics[tKey];
+          const matchSub = sKey ? !!ui.selectedSubtopics[sKey] : false;
+          if (!matchTopic && !matchSub) return false;
+        }
+        // Oppgavetype
+        if (ui.typeFilter !== 'all' && task.type !== ui.typeFilter) return false;
+
+        // Brytere
+        const prog = state.progress[task.id];
+        if (ui.onlyNew && prog && prog.attempts > 0) return false;
+        if (ui.onlyLow && (!prog || !prog.attempts || prog.lastPct >= 70)) return false;
+        if (ui.onlyFlagged && !state.flags[task.id]) return false;
+
+        return true;
+      });
+
+      if (ui.smartRepetition) {
+        list = list.slice().sort((a, b) => getSmartPriority(b).score - getSmartPriority(a).score);
+      }
+      return list;
+    }
+
+    /* ==========================================================================
+       7. START, LAGRE OG FULLFØR ØKT
+       ========================================================================== */
+    function startSession(taskList, options = {}) {
+      if (!taskList || taskList.length === 0) {
+        showToast('Ingen oppgaver matcher valgene dine.');
+        return;
+      }
+
+      let selected = taskList.slice();
+      if (!options.keepOrder && !options.smartRepetition) {
+        // Stokke rekkefølge i vanlig øving
+        for (let i = selected.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [selected[i], selected[j]] = [selected[j], selected[i]];
+        }
+      }
+
+      const limit = options.limit || selected.length;
+      selected = selected.slice(0, limit);
+
+      const examMode = !!options.examMode;
+      const examSeconds = examMode ? Math.max(1, Number(options.examMinutes || 30)) * 60 : 0;
+
+      state.activeSession = {
+        id: 'sess-' + Date.now(),
+        startedAt: new Date().toISOString(),
+        taskIds: selected.map(t => t.id),
+        currentIndex: 0,
+        hideMcqOptions: !!options.hideMcqOptions,
+        smartRepetition: !!options.smartRepetition,
+        examMode: examMode,
+        examDurationSec: examSeconds,
+        examRemainingSec: examSeconds,
+        examSubmitted: false,
+        completed: false,
+        // Svar og status per taskId
+        responses: {} // { [taskId]: { textAnswer, mcqChoice, revealed, score, scored } }
+      };
+
+      saveState();
+      ui.view = 'practice';
+      startExamTimerIfNeeded();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function recordTaskProgress(task, score) {
+      const max = task.maxPoints || 1;
+      const pct = Math.round((score / max) * 100);
+      const prev = state.progress[task.id] || {
+        attempts: 0,
+        lastScore: 0,
+        maxPoints: max,
+        lastPct: 0,
+        bestPct: 0,
+        lastPracticed: null,
+        history: []
+      };
+      const now = new Date().toISOString();
+      prev.attempts += 1;
+      prev.lastScore = score;
+      prev.maxPoints = max;
+      prev.lastPct = pct;
+      prev.bestPct = Math.max(prev.bestPct || 0, pct);
+      prev.lastPracticed = now;
+      prev.history.push({ date: now, score, maxPoints: max, pct });
+      if (prev.history.length > 30) prev.history.shift();
+      state.progress[task.id] = prev;
+      saveState();
+    }
+
+    function stopExamTimer() {
+      if (examTimerInterval) {
+        clearInterval(examTimerInterval);
+        examTimerInterval = null;
+      }
+    }
+
+    function startExamTimerIfNeeded() {
+      stopExamTimer();
+      const s = state.activeSession;
+      if (!s || !s.examMode || s.examSubmitted || s.completed) return;
+
+      examTimerInterval = setInterval(() => {
+        if (!state.activeSession || !state.activeSession.examMode || state.activeSession.examSubmitted) {
+          stopExamTimer();
+          return;
+        }
+        state.activeSession.examRemainingSec -= 1;
+        if (state.activeSession.examRemainingSec <= 0) {
+          state.activeSession.examRemainingSec = 0;
+          stopExamTimer();
+          submitExam(true);
+          return;
+        }
+        // Oppdater bare timer-elementet for å unngå å miste fokus i tekstfelt
+        const timerEl = document.getElementById('examTimerDisplay');
+        if (timerEl) {
+          timerEl.textContent = formatTime(state.activeSession.examRemainingSec);
+          if (state.activeSession.examRemainingSec <= 120) {
+            timerEl.closest('.exam-timer')?.classList.add('warning');
+          }
+        }
+        if (state.activeSession.examRemainingSec % 5 === 0) {
+          saveState();
+        }
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function submitExam(auto = false) {
+      const s = state.activeSession;
+      if (!s || s.examSubmitted) return;
+      stopExamTimer();
+      s.examSubmitted = true;
+
+      // Auto-rett vanlige flervalgsoppgaver (når alternativer ikke var skjult)
+      s.taskIds.forEach(id => {
+        const task = state.tasks.find(t => t.id === id);
+        if (!task) return;
+        const resp = s.responses[id] || (s.responses[id] = {});
+        if (task.type === 'mcq' && !s.hideMcqOptions) {
+          const isCorrect = resp.mcqChoice && resp.mcqChoice === task.correct;
+          resp.score = isCorrect ? task.maxPoints : 0;
+          resp.scored = true;
+          resp.revealed = true;
+          recordTaskProgress(task, resp.score);
+        }
+      });
+
+      saveState();
+      if (auto) showToast('Tiden løp ut! Eksamen ble levert automatisk.');
+      else showToast('Eksamen levert! Gå gjennom og rett eventuelle kortsvarsoppgaver.');
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==========================================================================
+       8. RENDERING: HOVEDKONTROLLER
+       ========================================================================== */
+    function render() {
+      // Oppdater toppfaner
+      document.getElementById('navHome').classList.toggle('active', ui.view === 'home');
+      document.getElementById('navProgress').classList.toggle('active', ui.view === 'progress');
+
+      const main = document.getElementById('appMain');
+      if (ui.view === 'home') {
+        stopExamTimer();
+        main.innerHTML = renderHome();
+        bindHomeEvents();
+      } else if (ui.view === 'practice') {
+        if (!state.activeSession) {
+          ui.view = 'home';
+          render();
+          return;
+        }
+        main.innerHTML = renderPractice();
+        bindPracticeEvents();
+      } else if (ui.view === 'progress') {
+        stopExamTimer();
+        main.innerHTML = renderProgress();
+        bindProgressEvents();
+      }
+    }
+
+    /* ==========================================================================
+       9. FORSIDE (HOME)
+       ========================================================================== */
+    function renderHome() {
+      const structure = getStructure();
+      const filtered = getFilteredTasks();
+
+      // Banner for uavsluttet økt
+      let resumeHtml = '';
+      if (state.activeSession && !state.activeSession.completed) {
+        const s = state.activeSession;
+        const total = s.taskIds.length;
+        const done = Object.values(s.responses || {}).filter(r => r.scored || r.textAnswer || r.mcqChoice).length;
+        resumeHtml = `
+          <div class="resume-banner">
+            <div>
+              <div style="font-weight:700; color:var(--accent); font-size:0.98rem;">
+                ${s.examMode ? '⏱️ Uavsluttet eksamensøkt' : '📌 Du har en uavsluttet øvingsøkt'}
+              </div>
+              <div class="muted">
+                ${done} av ${total} oppgaver påbegynt${s.examMode && !s.examSubmitted ? ` • Tid igjen: ${formatTime(s.examRemainingSec)}` : ''}
+              </div>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-primary btn-sm" id="btnResumeSession">Fortsett der du slapp</button>
+              <button class="btn btn-secondary btn-sm" id="btnDiscardSession">Forkast</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Temavelger
+      let categoriesHtml = '';
+      Object.keys(structure).forEach(cat => {
+        const topics = structure[cat];
+        const catTaskCount = state.tasks.filter(t => t.category === cat).length;
+
+        let topicsHtml = '';
+        topics.forEach(topic => {
+          const tKey = topicKey(cat, topic);
+          const count = state.tasks.filter(t => t.category === cat && t.topic === topic).length;
+          const subs = getSubtopicsFor(cat, topic);
+          const isTopicSelected = !!ui.selectedTopics[tKey];
+          const selectedSubCount = subs.filter(sub => ui.selectedSubtopics[subtopicKey(cat, topic, sub)]).length;
+          const isPartial = !isTopicSelected && selectedSubCount > 0;
+          const isExpanded = !!ui.expandedTopics[tKey];
+
+          let rowClass = 'topic-chip-row';
+          if (isTopicSelected) rowClass += ' selected';
+          else if (isPartial) rowClass += ' partial';
+          if (count === 0) rowClass += ' empty';
+
+          let subPanelHtml = '';
+          if (subs.length > 0 && isExpanded) {
+            subPanelHtml = `
+              <div class="subtopic-panel">
+                ${subs.map(sub => {
+                  const sKey = subtopicKey(cat, topic, sub);
+                  const sCount = state.tasks.filter(t => t.category === cat && t.topic === topic && t.subtopic === sub).length;
+                  const sSel = isTopicSelected || !!ui.selectedSubtopics[sKey];
+                  return `
+                    <button class="subtopic-chip ${sSel ? 'selected' : ''}" data-subkey="${esc(sKey)}" data-tkey="${esc(tKey)}">
+                      <span>${esc(sub)}</span>
+                      <span class="topic-count">${sCount}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+
+          topicsHtml += `
+            <div class="topic-wrapper">
+              <div class="${rowClass}">
+                <button class="topic-btn" data-tkey="${esc(tKey)}" title="${count} oppgaver i ${esc(topic)}">
+                  <span>${esc(topic)}</span>
+                  <span class="topic-count">${count}</span>
+                </button>
+                ${subs.length > 0 ? `
+                  <button class="topic-expand-btn ${isExpanded ? 'open' : ''}" data-expand="${esc(tKey)}" title="Vis underemner (${subs.length})">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                  </button>
+                ` : ''}
+              </div>
+              ${subPanelHtml}
+            </div>
+          `;
+        });
+
+        categoriesHtml += `
+          <div class="category-block">
+            <div class="category-header">
+              <div class="category-title">
+                <span>${esc(cat)}</span>
+                <span class="badge">${catTaskCount}</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-select-cat="${esc(cat)}">Velg kategori</button>
+            </div>
+            <div class="topic-grid">${topicsHtml}</div>
+          </div>
+        `;
+      });
+
+      const effectiveCount = ui.countOption === 'all'
+        ? filtered.length
+        : (ui.countOption === 'custom' ? Math.max(1, Number(ui.customCount) || 1) : ui.countOption);
+      const willStartCount = Math.min(filtered.length, effectiveCount);
+
+      return `
+        ${resumeHtml}
+
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="homeSearch" placeholder="Søk på tittel, oppgavetekst, tag, tema eller underemne (f.eks. EKG, sepsis, SOCRATES)..." value="${esc(ui.search)}">
+        </div>
+
+        <div class="home-grid">
+          <!-- Venstre: Temavelger -->
+          <section class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Velg tema og underemner</h2>
+                <p class="muted">Klikk på et tema for å velge alt, eller bruk pilen for å velge enkeltvise underemner.</p>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-secondary btn-sm" id="btnSelectAllTopics">Velg alle</button>
+                <button class="btn btn-secondary btn-sm" id="btnClearTopics">Fjern valg</button>
+              </div>
+            </div>
+            ${categoriesHtml}
+          </section>
+
+          <!-- Høyre: Filtre og start -->
+          <aside class="card" style="position: sticky; top: 82px;">
+            <h2 class="card-title mb-2">Øvingsoppsett</h2>
+
+            <div class="filter-group">
+              <span class="filter-label">Oppgavetype</span>
+              <div class="segmented">
+                <button class="segmented-btn ${ui.typeFilter === 'all' ? 'active' : ''}" data-type="all">Begge</button>
+                <button class="segmented-btn ${ui.typeFilter === 'short' ? 'active' : ''}" data-type="short">Kortsvar</button>
+                <button class="segmented-btn ${ui.typeFilter === 'mcq' ? 'active' : ''}" data-type="mcq">Flervalg</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-label">Filtre og modus</span>
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span class="toggle-text">Bare nye oppgaver</span>
+                  <span class="switch"><input type="checkbox" id="togOnlyNew" ${ui.onlyNew ? 'checked' : ''}><span class="slider"></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span class="toggle-text">Bare feil / lav score <span class="toggle-sub">Under 70 % på siste forsøk</span></span>
+                  <span class="switch"><input type="checkbox" id="togOnlyLow" ${ui.onlyLow ? 'checked' : ''}><span class="slider"></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span class="toggle-text">Bare flaggede oppgaver 🚩</span>
+                  <span class="switch"><input type="checkbox" id="togOnlyFlagged" ${ui.onlyFlagged ? 'checked' : ''}><span class="slider"></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span class="toggle-text">Smart repetisjon ✨ <span class="toggle-sub">Prioriterer lav score, flagg og lenge siden</span></span>
+                  <span class="switch"><input type="checkbox" id="togSmart" ${ui.smartRepetition ? 'checked' : ''}><span class="slider"></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span class="toggle-text">Skru av alternativer på flervalg <span class="toggle-sub">Skriv svaret selv før fasit vises</span></span>
+                  <span class="switch"><input type="checkbox" id="togHideMcq" ${ui.hideMcqOptions ? 'checked' : ''}><span class="slider"></span></span>
+                </label>
+                <label class="toggle-row">
+                  <span class="toggle-text">Eksamensmodus ⏱️ <span class="toggle-sub">Nedtelling, skjult fasit til levering</span></span>
+                  <span class="switch"><input type="checkbox" id="togExam" ${ui.examMode ? 'checked' : ''}><span class="slider"></span></span>
+                </label>
+              </div>
+            </div>
+
+            ${ui.examMode ? `
+              <div class="filter-group" style="background:var(--accent-soft); padding:0.75rem; border-radius:10px; border:1px solid var(--accent-border);">
+                <span class="filter-label" style="color:var(--accent);">Tid i eksamensmodus (minutter)</span>
+                <div class="count-pills">
+                  ${[15, 30, 45, 60].map(m => `
+                    <button class="pill-btn ${ui.examMinutes === m && !ui.customExamMinutes ? 'active' : ''}" data-exam-min="${m}">${m} min</button>
+                  `).join('')}
+                  <input type="number" min="1" max="300" class="inline-input" id="inputCustomExamMin" placeholder="Annet" value="${esc(ui.customExamMinutes)}">
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="filter-group">
+              <span class="filter-label">Antall oppgaver</span>
+              <div class="count-pills">
+                ${[5, 10, 15, 20].map(n => `
+                  <button class="pill-btn ${ui.countOption === n ? 'active' : ''}" data-count="${n}">${n}</button>
+                `).join('')}
+                <button class="pill-btn ${ui.countOption === 'all' ? 'active' : ''}" data-count="all">Alle</button>
+                <button class="pill-btn ${ui.countOption === 'custom' ? 'active' : ''}" data-count="custom">Annet</button>
+                ${ui.countOption === 'custom' ? `<input type="number" min="1" max="500" class="inline-input" id="inputCustomCount" value="${ui.customCount}">` : ''}
+              </div>
+            </div>
+
+            <div class="match-box">
+              <div style="font-size:0.86rem; color:var(--accent); font-weight:600; margin-bottom:0.55rem;">
+                ${filtered.length} matchende oppgaver ${willStartCount < filtered.length ? `(starter med ${willStartCount})` : ''}
+              </div>
+              <button class="btn btn-primary btn-lg" style="width:100%;" id="btnStartSession" ${filtered.length === 0 ? 'disabled' : ''}>
+                ${ui.examMode ? '⏱️ Start eksamen' : '▶ Start økt'}
+              </button>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function bindHomeEvents() {
+      const searchEl = document.getElementById('homeSearch');
+      if (searchEl) {
+        searchEl.addEventListener('input', e => {
+          ui.search = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const newEl = document.getElementById('homeSearch');
+          if (newEl) { newEl.focus(); newEl.setSelectionRange(pos, pos); }
+        });
+      }
+
+      document.getElementById('btnResumeSession')?.addEventListener('click', () => {
+        ui.view = 'practice';
+        startExamTimerIfNeeded();
+        render();
+      });
+
+      document.getElementById('btnDiscardSession')?.addEventListener('click', () => {
+        openConfirm('Forkast økt?', 'Vil du forkaste den uavsluttede økten? Svar som ikke er levert vil gå tapt.', () => {
+          state.activeSession = null;
+          saveState();
+          showToast('Økten ble forkastet.');
+          render();
+        }, 'Forkast');
+      });
+
+      // Velg/avvelg tema
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tKey = btn.dataset.tkey;
+          const [cat, topic] = tKey.split('||');
+          const subs = getSubtopicsFor(cat, topic);
+          if (ui.selectedTopics[tKey]) {
+            delete ui.selectedTopics[tKey];
+            subs.forEach(s => delete ui.selectedSubtopics[subtopicKey(cat, topic, s)]);
+          } else {
+            ui.selectedTopics[tKey] = true;
+            subs.forEach(s => delete ui.selectedSubtopics[subtopicKey(cat, topic, s)]);
+          }
+          render();
+        });
+      });
+
+      // Utvid underemner
+      document.querySelectorAll('.topic-expand-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const tKey = btn.dataset.expand;
+          ui.expandedTopics[tKey] = !ui.expandedTopics[tKey];
+          render();
+        });
+      });
+
+      // Velg/avvelg underemne
+      document.querySelectorAll('.subtopic-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sKey = btn.dataset.subkey;
+          const tKey = btn.dataset.tkey;
+          const [cat, topic] = tKey.split('||');
+          const subs = getSubtopicsFor(cat, topic);
+
+          if (ui.selectedTopics[tKey]) {
+            // Hvis hele temaet var valgt, gjør om til alle andre underemner unntatt dette
+            delete ui.selectedTopics[tKey];
+            subs.forEach(s => {
+              const k = subtopicKey(cat, topic, s);
+              if (k !== sKey) ui.selectedSubtopics[k] = true;
+            });
+          } else {
+            if (ui.selectedSubtopics[sKey]) delete ui.selectedSubtopics[sKey];
+            else ui.selectedSubtopics[sKey] = true;
+
+            // Hvis alle underemner nå er valgt, kan vi la dem stå eller oppgradere til hele temaet
+            const allSelected = subs.every(s => ui.selectedSubtopics[subtopicKey(cat, topic, s)]);
+            if (allSelected && subs.length > 0) {
+              ui.selectedTopics[tKey] = true;
+              subs.forEach(s => delete ui.selectedSubtopics[subtopicKey(cat, topic, s)]);
+            }
+          }
+          render();
+        });
+      });
+
+      // Velg hele kategori
+      document.querySelectorAll('[data-select-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.selectCat;
+          const topics = getStructure()[cat] || [];
+          const allChosen = topics.every(t => ui.selectedTopics[topicKey(cat, t)]);
+          topics.forEach(t => {
+            const k = topicKey(cat, t);
+            if (allChosen) delete ui.selectedTopics[k];
+            else ui.selectedTopics[k] = true;
+          });
+          render();
+        });
+      });
+
+      document.getElementById('btnSelectAllTopics')?.addEventListener('click', () => {
+        const structure = getStructure();
+        Object.keys(structure).forEach(cat => {
+          structure[cat].forEach(t => { ui.selectedTopics[topicKey(cat, t)] = true; });
+        });
+        ui.selectedSubtopics = {};
+        render();
+      });
+
+      document.getElementById('btnClearTopics')?.addEventListener('click', () => {
+        ui.selectedTopics = {};
+        ui.selectedSubtopics = {};
+        render();
+      });
+
+      // Oppgavetype
+      document.querySelectorAll('.segmented-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.typeFilter = btn.dataset.type;
+          render();
+        });
+      });
+
+      // Brytere
+      document.getElementById('togOnlyNew')?.addEventListener('change', e => { ui.onlyNew = e.target.checked; render(); });
+      document.getElementById('togOnlyLow')?.addEventListener('change', e => { ui.onlyLow = e.target.checked; render(); });
+      document.getElementById('togOnlyFlagged')?.addEventListener('change', e => { ui.onlyFlagged = e.target.checked; render(); });
+      document.getElementById('togSmart')?.addEventListener('change', e => { ui.smartRepetition = e.target.checked; render(); });
+      document.getElementById('togHideMcq')?.addEventListener('change', e => { ui.hideMcqOptions = e.target.checked; render(); });
+      document.getElementById('togExam')?.addEventListener('change', e => { ui.examMode = e.target.checked; render(); });
+
+      // Eksamensminutter
+      document.querySelectorAll('[data-exam-min]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.examMinutes = Number(btn.dataset.examMin);
+          ui.customExamMinutes = '';
+          render();
+        });
+      });
+      document.getElementById('inputCustomExamMin')?.addEventListener('input', e => {
+        ui.customExamMinutes = e.target.value;
+        const val = Number(e.target.value);
+        if (val > 0) ui.examMinutes = val;
+      });
+
+      // Antall oppgaver
+      document.querySelectorAll('[data-count]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.count;
+          ui.countOption = (v === 'all' || v === 'custom') ? v : Number(v);
+          render();
+        });
+      });
+      document.getElementById('inputCustomCount')?.addEventListener('input', e => {
+        ui.customCount = Math.max(1, Number(e.target.value) || 1);
+      });
+
+      // Start økt
+      document.getElementById('btnStartSession')?.addEventListener('click', () => {
+        const filtered = getFilteredTasks();
+        const limit = ui.countOption === 'all'
+          ? filtered.length
+          : (ui.countOption === 'custom' ? Math.max(1, Number(ui.customCount) || 1) : ui.countOption);
+        startSession(filtered, {
+          limit,
+          hideMcqOptions: ui.hideMcqOptions,
+          smartRepetition: ui.smartRepetition,
+          examMode: ui.examMode,
+          examMinutes: ui.examMinutes
+        });
+      });
+    }
+
+    /* ==========================================================================
+       10. ØVINGSVISNING & EKSAMENSMODUS
+       ========================================================================== */
+    function renderPractice() {
+      const s = state.activeSession;
+      if (!s) return '';
+
+      // Hvis eksamen er levert -> samlet gjennomgangs- og retteside
+      if (s.examMode && s.examSubmitted) {
+        return renderExamReview(s);
+      }
+
+      // Hvis vanlig økt er fullført -> oppsummering
+      if (s.completed) {
+        return renderSessionSummary(s);
+      }
+
+      const taskId = s.taskIds[s.currentIndex];
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) {
+        return `<div class="card"><p>Oppgaven ble ikke funnet.</p><button class="btn btn-primary mt-2" id="btnBackHome">Tilbake til forsiden</button></div>`;
+      }
+
+      const resp = s.responses[task.id] || {};
+      const isFlagged = !!state.flags[task.id];
+      const note = state.notes[task.id] || '';
+      const pctProgress = Math.round(((s.currentIndex + 1) / s.taskIds.length) * 100);
+      const smartInfo = s.smartRepetition ? getSmartPriority(task) : null;
+
+      // Eksamensnavigator
+      let examNavHtml = '';
+      if (s.examMode) {
+        examNavHtml = `
+          <div class="card mb-2" style="padding: 0.9rem 1.1rem;">
+            <div class="flex-between mb-1">
+              <span style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">Oppgavenavigator</span>
+              <button class="btn btn-primary btn-sm" id="btnSubmitExam">✓ Lever eksamen</button>
+            </div>
+            <div class="exam-nav-grid" style="margin-bottom:0;">
+              ${s.taskIds.map((id, idx) => {
+                const r = s.responses[id] || {};
+                const answered = !!(r.mcqChoice || (r.textAnswer && r.textAnswer.trim()));
+                const flg = !!state.flags[id];
+                return `<button class="exam-nav-btn ${idx === s.currentIndex ? 'current' : (answered ? 'answered' : '')} ${flg ? 'flagged' : ''}" data-jump="${idx}">${idx + 1}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Selve oppgaveinnholdet (Kortsvar vs Flervalg vs Flervalg uten alternativer)
+      const isFreeTextMcq = (task.type === 'mcq' && s.hideMcqOptions);
+      let interactionHtml = '';
+
+      if (task.type === 'short' || isFreeTextMcq) {
+        interactionHtml = `
+          <textarea class="answer-textarea" id="shortAnswerInput" placeholder="Skriv svaret ditt her... ${!s.examMode ? '(Trykk Ctrl/Cmd + Enter for å vise fasit)' : ''}">${esc(resp.textAnswer || '')}</textarea>
+          ${!s.examMode && !resp.revealed ? `
+            <div class="flex-between mt-2">
+              <span class="muted" style="font-size:0.8rem;">Hurtigtast: Ctrl/Cmd + Enter for fasit</span>
+              <button class="btn btn-primary" id="btnRevealSolution">Vis fasit</button>
+            </div>
+          ` : ''}
+        `;
+
+        if (!s.examMode && resp.revealed) {
+          interactionHtml += renderSolutionAndGrading(task, resp, isFreeTextMcq);
+        }
+      } else {
+        // Vanlig flervalg (A–D)
+        const locked = !s.examMode && !!resp.revealed;
+        interactionHtml = `
+          <div class="mcq-options">
+            ${task.options.map(opt => {
+              let cls = 'mcq-option';
+              if (s.examMode) {
+                if (resp.mcqChoice === opt.label) cls += ' selected';
+              } else if (locked) {
+                if (opt.label === task.correct) cls += ' correct';
+                else if (resp.mcqChoice === opt.label) cls += ' wrong';
+              }
+              return `
+                <button class="${cls}" data-mcq="${esc(opt.label)}" ${locked ? 'disabled' : ''}>
+                  <span class="mcq-letter">${esc(opt.label)}</span>
+                  <div style="flex:1;">
+                    <div style="font-weight:500;">${esc(opt.text)}</div>
+                    ${locked && opt.explanation ? `<div class="mcq-explanation">${esc(opt.explanation)}</div>` : ''}
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${!s.examMode && !locked ? `<div class="muted" style="font-size:0.8rem;">Hurtigtast: Trykk A–D for å svare</div>` : ''}
+          ${locked && task.solutionImage ? `
+            <div class="task-image-wrap">
+              <img src="${esc(task.solutionImage)}" class="task-image" data-lightbox="${esc(task.solutionImage)}" data-caption="Fasitbilde – ${esc(task.title)}" alt="Fasitbilde">
+              <span class="image-hint">Klikk på fasitbildet for fullskjerm/zoom</span>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // Bunnknapper
+      const isLast = s.currentIndex === s.taskIds.length - 1;
+      let navButtonsHtml = '';
+      if (s.examMode) {
+        navButtonsHtml = `
+          <div class="flex-between mt-2">
+            <button class="btn btn-secondary" id="btnPrevTask" ${s.currentIndex === 0 ? 'disabled' : ''}>← Forrige</button>
+            ${isLast
+              ? `<button class="btn btn-primary" id="btnSubmitExamBottom">✓ Lever eksamen</button>`
+              : `<button class="btn btn-primary" id="btnNextTask">Neste oppgave →</button>`
+            }
+          </div>
+        `;
+      } else {
+        const canNext = !!resp.scored;
+        navButtonsHtml = `
+          <div class="flex-between mt-2">
+            <button class="btn btn-secondary" id="btnPrevTask" ${s.currentIndex === 0 ? 'disabled' : ''}>← Forrige</button>
+            <div class="flex-row">
+              ${!canNext ? `<button class="btn btn-secondary" id="btnSkipTask">Hopp over →</button>` : ''}
+              <button class="btn btn-primary" id="btnNextTask" ${!canNext ? 'disabled' : ''}>
+                ${isLast ? 'Fullfør økt ✓' : 'Neste oppgave →'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="practice-topbar">
+          <div class="flex-row">
+            <button class="btn btn-secondary btn-sm" id="btnPauseSession">← Pause / Forside</button>
+            <span style="font-weight:700; font-size:0.95rem;">Oppgave ${s.currentIndex + 1} av ${s.taskIds.length}</span>
+            ${s.examMode ? `<span class="exam-timer ${s.examRemainingSec <= 120 ? 'warning' : ''}">⏱️ <span id="examTimerDisplay">${formatTime(s.examRemainingSec)}</span></span>` : ''}
+          </div>
+          <div class="flex-row">
+            ${smartInfo && smartInfo.reason ? `<span class="badge badge-purple">✨ ${esc(smartInfo.reason)}</span>` : ''}
+            <button class="btn btn-secondary btn-sm flag-btn ${isFlagged ? 'flagged' : ''}" id="btnToggleFlag">
+              ${isFlagged ? '🚩 Flagget' : '⚑ Flagg'}
+            </button>
+          </div>
+        </div>
+
+        <div class="progress-track"><div class="progress-fill" style="width:${pctProgress}%;"></div></div>
+
+        ${examNavHtml}
+
+        <article class="card">
+          <div class="breadcrumb">
+            <span>${esc(task.category)}</span>
+            <span>›</span>
+            <span>${esc(task.topic)}</span>
+            ${task.subtopic ? `<span>›</span><span style="color:var(--accent); font-weight:600;">${esc(task.subtopic)}</span>` : ''}
+            ${task.tag ? `<span class="badge badge-purple" style="margin-left:0.35rem;">${esc(task.tag)}</span>` : ''}
+            <span class="badge" style="margin-left:auto;">${task.type === 'mcq' ? 'Flervalg' : 'Kortsvar'} • ${fmtNum(task.maxPoints)} p</span>
+          </div>
+
+          <h1 class="task-title">${esc(task.title)}</h1>
+          <div class="task-prompt">${esc(task.prompt)}</div>
+
+          ${task.image ? `
+            <div class="task-image-wrap">
+              <img src="${esc(task.image)}" class="task-image" data-lightbox="${esc(task.image)}" data-caption="${esc(task.title)}" alt="Oppgavebilde">
+              <span class="image-hint">🔍 Klikk på bildet for fullskjerm og zoom</span>
+            </div>
+          ` : ''}
+
+          ${interactionHtml}
+
+          <!-- Egen huskeregel / notat -->
+          <div class="note-box">
+            <div class="flex-between">
+              <label for="taskNoteInput" style="font-size:0.82rem; font-weight:700; color:var(--text-secondary);">📝 Egen huskeregel / notat (autolagres)</label>
+              <span class="muted" style="font-size:0.75rem;" id="noteSavedStatus">${note ? 'Lagret' : ''}</span>
+            </div>
+            <textarea class="note-input" id="taskNoteInput" placeholder="Skriv din egen huskeregel eller merknad til denne oppgaven...">${esc(note)}</textarea>
+          </div>
+
+          ${navButtonsHtml}
+        </article>
+      `;
+    }
+
+    function renderSolutionAndGrading(task, resp, isFreeTextMcq, examTaskId = null) {
+      let solutionContent = '';
+      if (isFreeTextMcq) {
+        const correctOpt = task.options.find(o => o.label === task.correct);
+        solutionContent = `
+          <div style="margin-bottom:0.75rem;">
+            <span class="badge badge-green">Riktig svar: ${esc(task.correct)}</span>
+            <div style="font-weight:700; margin-top:0.35rem;">${esc(correctOpt ? correctOpt.text : '')}</div>
+            ${correctOpt && correctOpt.explanation ? `<p class="muted" style="margin-top:0.25rem;">${esc(correctOpt.explanation)}</p>` : ''}
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-secondary);">
+            <strong>Alle alternativer:</strong>
+            <ul class="solution-bullets" style="margin-top:0.25rem;">
+              ${task.options.map(o => `<li><strong>${esc(o.label)}:</strong> ${esc(o.text)}${o.explanation ? ` – <em>${esc(o.explanation)}</em>` : ''}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        solutionContent = (task.solution || []).map(sec => `
+          <div class="solution-section">
+            <div class="solution-heading">
+              <span>${esc(sec.heading)}</span>
+              ${sec.points ? `<span class="badge badge-purple">${esc(sec.points)}</span>` : ''}
+            </div>
+            <ul class="solution-bullets">
+              ${(sec.bullets || []).map(b => `<li>${esc(b)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+
+      // Halve poeng fra 0 til maxPoints
+      const steps = [];
+      for (let v = 0; v <= task.maxPoints + 0.001; v += 0.5) {
+        steps.push(Math.round(v * 10) / 10);
+      }
+
+      return `
+        <div class="solution-box">
+          <div style="font-weight:700; color:var(--accent); margin-bottom:0.65rem;">📋 Sensorveiledning / Fasit</div>
+          ${solutionContent || '<p class="muted">Ingen sensorveiledning registrert.</p>'}
+          ${task.solutionImage ? `
+            <div class="task-image-wrap">
+              <img src="${esc(task.solutionImage)}" class="task-image" data-lightbox="${esc(task.solutionImage)}" data-caption="Fasit – ${esc(task.title)}" alt="Fasitbilde">
+              <span class="image-hint">🔍 Klikk på fasitbildet for fullskjerm og zoom</span>
+            </div>
+          ` : ''}
+
+          <div style="margin-top:1rem; padding-top:0.85rem; border-top:1px solid var(--accent-border);">
+            <div style="font-size:0.86rem; font-weight:700;">Egenvurdering (velg poengsum av ${fmtNum(task.maxPoints)} p):</div>
+            <div class="score-picker">
+              ${steps.map(v => `
+                <button class="score-btn ${resp.scored && resp.score === v ? 'active' : ''}" data-score="${v}" ${examTaskId ? `data-exam-task="${esc(examTaskId)}"` : ''}>
+                  ${fmtNum(v)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSessionSummary(s) {
+      let totalScore = 0;
+      let totalMax = 0;
+      const rows = s.taskIds.map(id => {
+        const task = state.tasks.find(t => t.id === id);
+        if (!task) return null;
+        const r = s.responses[id] || {};
+        const sc = r.scored ? (r.score || 0) : 0;
+        totalScore += sc;
+        totalMax += task.maxPoints;
+        const pct = Math.round((sc / task.maxPoints) * 100);
+        return { task, sc, pct, scored: !!r.scored };
+      }).filter(Boolean);
+
+      const overallPct = totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0;
+      const badgeCls = overallPct >= 70 ? 'badge-green' : (overallPct >= 50 ? 'badge-yellow' : 'badge-red');
+      const weakTasks = rows.filter(r => r.pct < 70).map(r => r.task);
+
+      return `
+        <div class="card">
+          <div style="text-align:center; padding: 1rem 0 1.5rem;">
+            <span class="badge ${badgeCls}" style="font-size:0.9rem; padding:0.35rem 0.9rem; margin-bottom:0.65rem;">Økt fullført</span>
+            <h1 style="font-size:2rem; font-weight:700;">${overallPct} %</h1>
+            <p class="muted">${fmtNum(totalScore)} av ${fmtNum(totalMax)} mulige poeng (${rows.length} oppgaver)</p>
+            <div class="flex-row" style="justify-content:center; margin-top:1.1rem;">
+              <button class="btn btn-primary" id="btnSummaryHome">Tilbake til forsiden</button>
+              ${weakTasks.length > 0 ? `<button class="btn btn-soft" id="btnRetryWeak">Øv på feil/lav score (${weakTasks.length})</button>` : ''}
+              <button class="btn btn-secondary" id="btnSummaryProgress">Se min progresjon</button>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border); padding-top:1rem;">
+            <h3 class="card-title mb-1">Oversikt over oppgavene</h3>
+            ${rows.map(r => {
+              const b = r.pct >= 70 ? 'badge-green' : (r.pct >= 50 ? 'badge-yellow' : 'badge-red');
+              return `
+                <div class="flex-between" style="padding:0.65rem 0; border-bottom:1px solid var(--border);">
+                  <div>
+                    <div style="font-weight:600; font-size:0.92rem;">${esc(r.task.title)}</div>
+                    <div class="muted" style="font-size:0.78rem;">${esc(r.task.topic)}${r.task.subtopic ? ' › ' + esc(r.task.subtopic) : ''}</div>
+                  </div>
+                  <span class="badge ${b}">${fmtNum(r.sc)} / ${fmtNum(r.task.maxPoints)} p (${r.pct} %)</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExamReview(s) {
+      let totalScore = 0;
+      let totalMax = 0;
+      let ungradedCount = 0;
+
+      const items = s.taskIds.map((id, idx) => {
+        const task = state.tasks.find(t => t.id === id);
+        if (!task) return null;
+        const r = s.responses[id] || {};
+        totalMax += task.maxPoints;
+        if (r.scored) totalScore += (r.score || 0);
+        else ungradedCount += 1;
+        return { task, r, idx };
+      }).filter(Boolean);
+
+      const overallPct = totalMax > 0 ? Math.round((totalScore / totalMax) * 100) : 0;
+      const badgeCls = overallPct >= 70 ? 'badge-green' : (overallPct >= 50 ? 'badge-yellow' : 'badge-red');
+
+      return `
+        <div class="card mb-2">
+          <div class="flex-between">
+            <div>
+              <span class="badge ${badgeCls}">Eksamensresultat</span>
+              <h1 style="font-size:1.75rem; font-weight:700; margin-top:0.35rem;">${overallPct} % (${fmtNum(totalScore)} / ${fmtNum(totalMax)} p)</h1>
+              <p class="muted">
+                ${ungradedCount > 0 ? `Du har ${ungradedCount} oppgave(r) igjen å egenvurdere under.` : 'Alle oppgaver er rettet og lagret til din progresjon!'}
+              </p>
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-primary" id="btnFinishExam">Avslutt til forsiden</button>
+              <button class="btn btn-secondary" id="btnExamToProgress">Min progresjon</button>
+            </div>
+          </div>
+        </div>
+
+        ${items.map(({ task, r, idx }) => {
+          const isFreeTextMcq = (task.type === 'mcq' && s.hideMcqOptions);
+          const pct = r.scored ? Math.round(((r.score || 0) / task.maxPoints) * 100) : null;
+          const b = pct === null ? 'badge-yellow' : (pct >= 70 ? 'badge-green' : (pct >= 50 ? 'badge-yellow' : 'badge-red'));
+
+          let bodyHtml = '';
+          if (task.type === 'mcq' && !isFreeTextMcq) {
+            bodyHtml = `
+              <div class="mcq-options">
+                ${task.options.map(opt => {
+                  let cls = 'mcq-option';
+                  if (opt.label === task.correct) cls += ' correct';
+                  else if (r.mcqChoice === opt.label) cls += ' wrong';
+                  return `
+                    <div class="${cls}">
+                      <span class="mcq-letter">${esc(opt.label)}</span>
+                      <div>
+                        <div style="font-weight:500;">${esc(opt.text)}</div>
+                        ${opt.explanation ? `<div class="mcq-explanation">${esc(opt.explanation)}</div>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          } else {
+            bodyHtml = `
+              <div style="background:var(--surface-subtle); border:1px solid var(--border); border-radius:10px; padding:0.8rem 1rem; margin:0.75rem 0;">
+                <div style="font-size:0.78rem; font-weight:700; color:var(--text-muted); margin-bottom:0.25rem;">DITT SVAR:</div>
+                <div style="white-space:pre-wrap; font-size:0.92rem;">${r.textAnswer ? esc(r.textAnswer) : '<em class="muted">Ikke besvart</em>'}</div>
+              </div>
+              ${renderSolutionAndGrading(task, r, isFreeTextMcq, task.id)}
+            `;
+          }
+
+          return `
+            <article class="card">
+              <div class="flex-between mb-1">
+                <span class="muted" style="font-weight:600;">Oppgave ${idx + 1} • ${esc(task.topic)}</span>
+                <span class="badge ${b}">${r.scored ? `${fmtNum(r.score)} / ${fmtNum(task.maxPoints)} p` : 'Venter på egenvurdering'}</span>
+              </div>
+              <h2 class="task-title" style="font-size:1.08rem;">${esc(task.title)}</h2>
+              <div class="task-prompt" style="font-size:0.92rem;">${esc(task.prompt)}</div>
+              ${bodyHtml}
+            </article>
+          `;
+        }).join('')}
+      `;
+    }
+
+    function bindPracticeEvents() {
+      const s = state.activeSession;
+      if (!s) return;
+
+      // Lightbox-bilder
+      document.querySelectorAll('[data-lightbox]').forEach(img => {
+        img.addEventListener('click', () => openLightbox(img.dataset.lightbox, img.dataset.caption));
+      });
+
+      // Eksamensgjennomgang
+      if (s.examMode && s.examSubmitted) {
+        document.querySelectorAll('[data-exam-task]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const taskId = btn.dataset.examTask;
+            const score = Number(btn.dataset.score);
+            const task = state.tasks.find(t => t.id === taskId);
+            if (!task) return;
+            const r = s.responses[taskId] || (s.responses[taskId] = {});
+            r.score = score;
+            r.scored = true;
+            recordTaskProgress(task, score);
+            saveState();
+            render();
+          });
+        });
+        document.getElementById('btnFinishExam')?.addEventListener('click', () => {
+          state.activeSession = null;
+          saveState();
+          ui.view = 'home';
+          render();
+        });
+        document.getElementById('btnExamToProgress')?.addEventListener('click', () => {
+          state.activeSession = null;
+          saveState();
+          ui.view = 'progress';
+          render();
+        });
+        return;
+      }
+
+      // Oppsummering etter vanlig økt
+      if (s.completed) {
+        document.getElementById('btnSummaryHome')?.addEventListener('click', () => {
+          state.activeSession = null;
+          saveState();
+          ui.view = 'home';
+          render();
+        });
+        document.getElementById('btnSummaryProgress')?.addEventListener('click', () => {
+          state.activeSession = null;
+          saveState();
+          ui.view = 'progress';
+          render();
+        });
+        document.getElementById('btnRetryWeak')?.addEventListener('click', () => {
+          const weak = s.taskIds
+            .map(id => state.tasks.find(t => t.id === id))
+            .filter(t => t && ((s.responses[t.id]?.score || 0) / t.maxPoints) * 100 < 70);
+          startSession(weak, { hideMcqOptions: s.hideMcqOptions });
+        });
+        return;
+      }
+
+      const taskId = s.taskIds[s.currentIndex];
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) {
+        document.getElementById('btnBackHome')?.addEventListener('click', () => { ui.view = 'home'; render(); });
+        return;
+      }
+
+      const getResp = () => (s.responses[task.id] || (s.responses[task.id] = {}));
+
+      document.getElementById('btnPauseSession')?.addEventListener('click', () => {
+        saveState();
+        ui.view = 'home';
+        render();
+      });
+
+      document.getElementById('btnToggleFlag')?.addEventListener('click', () => {
+        if (state.flags[task.id]) delete state.flags[task.id];
+        else state.flags[task.id] = true;
+        saveState();
+        render();
+      });
+
+      // Eget notat (autolagres)
+      const noteEl = document.getElementById('taskNoteInput');
+      if (noteEl) {
+        noteEl.addEventListener('input', e => {
+          const val = e.target.value;
+          if (val.trim()) state.notes[task.id] = val;
+          else delete state.notes[task.id];
+          saveState();
+          const st = document.getElementById('noteSavedStatus');
+          if (st) st.textContent = 'Lagret';
+        });
+      }
+
+      // Kortsvar / fritekst
+      const ansEl = document.getElementById('shortAnswerInput');
+      if (ansEl) {
+        ansEl.addEventListener('input', e => {
+          getResp().textAnswer = e.target.value;
+          saveState();
+        });
+      }
+
+      document.getElementById('btnRevealSolution')?.addEventListener('click', () => {
+        getResp().revealed = true;
+        saveState();
+        render();
+      });
+
+      // Egenvurdering halve poeng
+      document.querySelectorAll('.score-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const score = Number(btn.dataset.score);
+          const r = getResp();
+          r.score = score;
+          r.scored = true;
+          recordTaskProgress(task, score);
+          saveState();
+          render();
+        });
+      });
+
+      // Flervalg A-D
+      document.querySelectorAll('[data-mcq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const choice = btn.dataset.mcq;
+          const r = getResp();
+          r.mcqChoice = choice;
+          if (!s.examMode) {
+            r.revealed = true;
+            r.score = (choice === task.correct) ? task.maxPoints : 0;
+            r.scored = true;
+            recordTaskProgress(task, r.score);
+          }
+          saveState();
+          render();
+        });
+      });
+
+      // Navigering
+      document.getElementById('btnPrevTask')?.addEventListener('click', () => {
+        if (s.currentIndex > 0) {
+          s.currentIndex -= 1;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      const goNext = () => {
+        if (s.currentIndex < s.taskIds.length - 1) {
+          s.currentIndex += 1;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (!s.examMode) {
+          s.completed = true;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      document.getElementById('btnNextTask')?.addEventListener('click', goNext);
+      document.getElementById('btnSkipTask')?.addEventListener('click', goNext);
+
+      // Eksamensnavigator & levering
+      document.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          s.currentIndex = Number(btn.dataset.jump);
+          saveState();
+          render();
+        });
+      });
+
+      const askSubmitExam = () => {
+        openConfirm('Lever eksamen?', 'Er du sikker på at du vil levere eksamen nå? Du får se fasit og kan rette kortsvarsoppgaver etter levering.', () => submitExam(false), 'Lever eksamen');
+      };
+      document.getElementById('btnSubmitExam')?.addEventListener('click', askSubmitExam);
+      document.getElementById('btnSubmitExamBottom')?.addEventListener('click', askSubmitExam);
+    }
+
+    /* ==========================================================================
+       11. MIN PROGRESJON
+       ========================================================================== */
+    function renderProgress() {
+      const totalTasks = state.tasks.length;
+      let practicedCount = 0;
+      let sumPct = 0;
+      const flaggedCount = Object.keys(state.flags).filter(id => state.tasks.some(t => t.id === id)).length;
+
+      state.tasks.forEach(t => {
+        const p = state.progress[t.id];
+        if (p && p.attempts > 0) {
+          practicedCount += 1;
+          sumPct += p.lastPct;
+        }
+      });
+
+      const avgPct = practicedCount > 0 ? Math.round(sumPct / practicedCount) : 0;
+      const coveragePct = totalTasks > 0 ? Math.round((practicedCount / totalTasks) * 100) : 0;
+
+      // Fargekoding med dempet farge når få oppgaver (< 5) er gjort
+      const lowSample = practicedCount < 5;
+      let strokeColor = '#9ca3af';
+      if (practicedCount > 0) {
+        if (avgPct >= 70) strokeColor = lowSample ? '#86efac' : '#16a34a';
+        else if (avgPct >= 50) strokeColor = lowSample ? '#fcd34d' : '#d97706';
+        else strokeColor = lowSample ? '#fca5a5' : '#dc2626';
+      }
+
+      const radius = 74;
+      const circ = 2 * Math.PI * radius;
+      const dashOffset = circ - (avgPct / 100) * circ;
+
+      // Bygg temastatistikk
+      const structure = getStructure();
+      let topicStats = [];
+      Object.keys(structure).forEach(cat => {
+        structure[cat].forEach(topic => {
+          const tasksInTopic = state.tasks.filter(t => t.category === cat && t.topic === topic);
+          if (tasksInTopic.length === 0) return;
+          let done = 0;
+          let topicSum = 0;
+          tasksInTopic.forEach(t => {
+            const p = state.progress[t.id];
+            if (p && p.attempts > 0) {
+              done += 1;
+              topicSum += p.lastPct;
+            }
+          });
+          const pct = done > 0 ? Math.round(topicSum / done) : null;
+          const subs = getSubtopicsFor(cat, topic);
+          topicStats.push({ cat, topic, total: tasksInTopic.length, done, pct, subs });
+        });
+      });
+
+      if (ui.progressSort === 'weakest') {
+        topicStats = topicStats.filter(x => x.done > 0).sort((a, b) => a.pct - b.pct);
+      } else if (ui.progressSort === 'unstarted') {
+        topicStats = topicStats.filter(x => x.done === 0);
+      }
+
+      return `
+        <section class="card">
+          <div class="progress-hero">
+            <div class="donut-wrap">
+              <svg width="185" height="185" viewBox="0 0 185 185">
+                <circle cx="92.5" cy="92.5" r="${radius}" fill="none" stroke="#e5e7eb" stroke-width="16"/>
+                <circle cx="92.5" cy="92.5" r="${radius}" fill="none" stroke="${strokeColor}" stroke-width="16"
+                  stroke-dasharray="${circ}" stroke-dashoffset="${dashOffset}"
+                  stroke-linecap="round" transform="rotate(-90 92.5 92.5)"/>
+              </svg>
+              <div class="donut-center">
+                <span class="donut-pct" style="color:${practicedCount > 0 ? 'var(--text)' : 'var(--text-muted)'};">${practicedCount > 0 ? avgPct + ' %' : '–'}</span>
+                <span class="muted" style="font-size:0.78rem;">Snittscore</span>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="card-title" style="font-size:1.3rem;">Min progresjon</h1>
+              ${lowSample ? `<p class="muted" style="margin-top:0.2rem;">Fargen er dempet fordi du har besvart færre enn 5 oppgaver (${practicedCount} hittil).</p>` : ''}
+
+              <div class="stats-row">
+                <div class="stat-tile">
+                  <div class="stat-val">${practicedCount} / ${totalTasks}</div>
+                  <div class="stat-lbl">Oppgaver øvd (${coveragePct} %)</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-val">${practicedCount > 0 ? avgPct + ' %' : '–'}</div>
+                  <div class="stat-lbl">Gjennomsnittlig score</div>
+                </div>
+                <div class="stat-tile">
+                  <div class="stat-val">${flaggedCount}</div>
+                  <div class="stat-lbl">Flaggede oppgaver 🚩</div>
+                </div>
+              </div>
+
+              <div class="bar-track mb-2">
+                <div class="bar-fill" style="width:${coveragePct}%; background:var(--accent);"></div>
+              </div>
+
+              <div class="flex-row">
+                <button class="btn btn-danger btn-sm" id="btnProgLow">Øv på bare feil / &lt; 70 %</button>
+                <button class="btn btn-secondary btn-sm" id="btnProgNew">Øv på bare nye</button>
+                <button class="btn btn-primary btn-sm" id="btnProgSmart">✨ Start smart repetisjon</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">Progresjon per tema</h2>
+            <div class="flex-row">
+              <button class="pill-btn ${ui.progressSort === 'all' ? 'active' : ''}" data-psort="all">Alle</button>
+              <button class="pill-btn ${ui.progressSort === 'weakest' ? 'active' : ''}" data-psort="weakest">Svakest resultat</button>
+              <button class="pill-btn ${ui.progressSort === 'unstarted' ? 'active' : ''}" data-psort="unstarted">Ikke påbegynt</button>
+            </div>
+          </div>
+
+          ${topicStats.length === 0 ? `<p class="muted">Ingen temaer matcher dette filteret.</p>` : `
+            <div class="topic-cards-grid">
+              ${topicStats.map(item => {
+                const barColor = item.pct === null ? '#d1d5db' : (item.pct >= 70 ? '#16a34a' : (item.pct >= 50 ? '#d97706' : '#dc2626'));
+                const pctWidth = Math.round((item.done / item.total) * 100);
+                return `
+                  <div class="topic-prog-card">
+                    <div>
+                      <div class="flex-between">
+                        <span class="muted" style="font-size:0.75rem; font-weight:600;">${esc(item.cat)}</span>
+                        <span class="badge ${item.pct === null ? '' : (item.pct >= 70 ? 'badge-green' : (item.pct >= 50 ? 'badge-yellow' : 'badge-red'))}">
+                          ${item.pct !== null ? item.pct + ' %' : 'Ikke startet'}
+                        </span>
+                      </div>
+                      <div style="font-weight:700; font-size:0.98rem; margin:0.2rem 0 0.45rem;">${esc(item.topic)}</div>
+                      <div class="bar-track">
+                        <div class="bar-fill" style="width:${pctWidth}%; background:${barColor};"></div>
+                      </div>
+                      <div class="muted" style="font-size:0.78rem; margin-top:0.3rem;">${item.done} av ${item.total} oppgaver øvd</div>
+
+                      ${item.subs.length > 0 ? `
+                        <div class="flex-row" style="margin-top:0.55rem; gap:0.3rem;">
+                          ${item.subs.map(sub => `
+                            <button class="btn btn-secondary btn-sm" style="padding:0.2rem 0.5rem; font-size:0.74rem;" data-start-sub="${esc(subtopicKey(item.cat, item.topic, sub))}">
+                              ▶ ${esc(sub)}
+                            </button>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                    <button class="btn btn-soft btn-sm" style="width:100%;" data-start-topic="${esc(topicKey(item.cat, item.topic))}">Øv på tema</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function bindProgressEvents() {
+      document.getElementById('btnProgLow')?.addEventListener('click', () => {
+        const list = state.tasks.filter(t => state.progress[t.id]?.attempts > 0 && state.progress[t.id].lastPct < 70);
+        startSession(list);
+      });
+      document.getElementById('btnProgNew')?.addEventListener('click', () => {
+        const list = state.tasks.filter(t => !state.progress[t.id] || !state.progress[t.id].attempts);
+        startSession(list);
+      });
+      document.getElementById('btnProgSmart')?.addEventListener('click', () => {
+        const list = state.tasks.slice().sort((a, b) => getSmartPriority(b).score - getSmartPriority(a).score);
+        startSession(list, { smartRepetition: true, keepOrder: true, limit: 15 });
+      });
+
+      document.querySelectorAll('[data-psort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.progressSort = btn.dataset.psort;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-start-topic]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [cat, topic] = btn.dataset.startTopic.split('||');
+          startSession(state.tasks.filter(t => t.category === cat && t.topic === topic));
+        });
+      });
+
+      document.querySelectorAll('[data-start-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [cat, topic, sub] = btn.dataset.startSub.split('||');
+          startSession(state.tasks.filter(t => t.category === cat && t.topic === topic && t.subtopic === sub));
+        });
+      });
+    }
+
+    /* ==========================================================================
+       12. MODAL: ADMINISTRER OPPGAVER OG DATA (4 FANER)
+       ========================================================================== */
+    function openManageModal(tab = 'import', editId = null) {
+      ui.manageTab = tab;
+      ui.editingTaskId = editId;
+      document.getElementById('manageModal').classList.remove('hidden');
+      renderManageModal();
+    }
+
+    function closeManageModal() {
+      document.getElementById('manageModal').classList.add('hidden');
+      ui.editingTaskId = null;
+      render();
+    }
+
+    function renderManageModal() {
+      document.querySelectorAll('#manageTabs .modal-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === ui.manageTab);
+      });
+      const body = document.getElementById('manageBody');
+      if (ui.manageTab === 'import') {
+        body.innerHTML = renderManageImport();
+        bindManageImport();
+      } else if (ui.manageTab === 'editor') {
+        body.innerHTML = renderManageEditor();
+        bindManageEditor();
+      } else if (ui.manageTab === 'topics') {
+        body.innerHTML = renderManageTopics();
+        bindManageTopics();
+      } else if (ui.manageTab === 'backup') {
+        body.innerHTML = renderManageBackup();
+        bindManageBackup();
+      }
+    }
+
+    const JSON_TEMPLATE = JSON.stringify([
+      {
+        id: "eksempel-kortsvar-1",
+        category: "Propedeutikk",
+        topic: "Brystsmerter",
+        subtopic: "Akutt brystsmerte",
+        type: "short",
+        title: "Eksempel kortsvarsoppgave",
+        tag: "Læringsmål",
+        maxPoints: 4,
+        prompt: "Oppgavetekst her...",
+        image: "",
+        solutionImage: "",
+        solution: [
+          {
+            heading: "a) Delspørsmål",
+            points: "2 p",
+            bullets: ["Punkt 1", "Punkt 2"]
+          }
+        ]
+      },
+      {
+        id: "eksempel-flervalg-1",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "mcq",
+        title: "Eksempel flervalgsoppgave",
+        tag: "Forelesning",
+        maxPoints: 1,
+        prompt: "Hvilket alternativ er riktig?",
+        image: "",
+        solutionImage: "",
+        options: [
+          { label: "A", text: "Alternativ A", explanation: "Forklaring på A" },
+          { label: "B", text: "Alternativ B", explanation: "Forklaring på B" },
+          { label: "C", text: "Alternativ C", explanation: "Forklaring på C" },
+          { label: "D", text: "Alternativ D", explanation: "Forklaring på D" }
+        ],
+        correct: "A"
+      }
+    ], null, 2);
+
+    function renderManageImport() {
+      return `
+        <p class="muted mb-2">Importer oppgaver fra JSON-tekst eller en <code>.json</code>-fil. Eksisterende kortsvarsoppgaver uten <code>type</code>-felt tolkes automatisk som kortsvar.</p>
+
+        <div class="flex-row mb-2">
+          <button class="btn btn-soft btn-sm" id="btnCopyTemplate">📋 Kopier JSON-mal</button>
+          <button class="btn btn-secondary btn-sm" id="btnFillTemplate">👁️ Fyll inn mal i feltet</button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            📁 Last opp .json-fil
+            <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;">
+          </label>
+        </div>
+
+        <div class="form-field">
+          <label for="importJsonText">Lim inn JSON (array av oppgaver)</label>
+          <textarea id="importJsonText" class="textarea" style="min-height:190px; font-family:monospace; font-size:0.82rem;" placeholder='[ { "id": "...", "category": "Propedeutikk", "topic": "Brystsmerter", ... } ]'></textarea>
+        </div>
+
+        <div class="flex-row mb-2">
+          <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.88rem; cursor:pointer;">
+            <input type="radio" name="importMode" value="merge" checked> Slå sammen med eksisterende (anbefalt – overskriver ved lik ID)
+          </label>
+          <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.88rem; cursor:pointer;">
+            <input type="radio" name="importMode" value="replace"> Erstatt alle oppgaver
+          </label>
+        </div>
+
+        <button class="btn btn-primary" id="btnRunImport">Importer oppgaver</button>
+      `;
+    }
+
+    function bindManageImport() {
+      document.getElementById('btnCopyTemplate')?.addEventListener('click', () => copyToClipboard(JSON_TEMPLATE, 'JSON-mal kopiert!'));
+      document.getElementById('btnFillTemplate')?.addEventListener('click', () => {
+        document.getElementById('importJsonText').value = JSON_TEMPLATE;
+      });
+      document.getElementById('importJsonFile')?.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          document.getElementById('importJsonText').value = ev.target.result;
+          showToast(`Lastet inn ${file.name}`);
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById('btnRunImport')?.addEventListener('click', () => {
+        const raw = document.getElementById('importJsonText').value.trim();
+        if (!raw) { showToast('Lim inn JSON først.'); return; }
+        try {
+          const parsed = JSON.parse(raw);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.tasks) ? parsed.tasks : [parsed]);
+          const normalized = arr.map((item, idx) => normalizeTask(item, idx));
+          const mode = document.querySelector('input[name="importMode"]:checked')?.value || 'merge';
+
+          if (mode === 'replace') {
+            state.tasks = normalized;
+          } else {
+            const byId = new Map(state.tasks.map(t => [t.id, t]));
+            normalized.forEach(t => byId.set(t.id, t));
+            state.tasks = Array.from(byId.values());
+          }
+          saveState();
+          showToast(`Importerte ${normalized.length} oppgaver!`);
+          render();
+        } catch (err) {
+          showToast('Ugyldig JSON-format: ' + err.message);
+        }
+      });
+    }
+
+    // Fane 2: Legg til / rediger oppgave
+    function renderManageEditor() {
+      const existing = ui.editingTaskId ? state.tasks.find(t => t.id === ui.editingTaskId) : null;
+      const task = existing ? JSON.parse(JSON.stringify(existing)) : {
+        id: '',
+        category: 'Grunnkurs klinikk',
+        topic: 'Kardiologi',
+        subtopic: '',
+        type: 'short',
+        title: '',
+        tag: 'Læringsmål',
+        maxPoints: 3,
+        prompt: '',
+        image: '',
+        solutionImage: '',
+        solution: [{ heading: 'a) Delspørsmål', points: '3 p', bullets: [''] }],
+        options: [
+          { label: 'A', text: '', explanation: '' },
+          { label: 'B', text: '', explanation: '' },
+          { label: 'C', text: '', explanation: '' },
+          { label: 'D', text: '', explanation: '' }
+        ],
+        correct: 'A'
+      };
+
+      const structure = getStructure();
+      const allTopics = Array.from(new Set(Object.values(structure).flat()));
+      const allSubs = Array.from(new Set(state.tasks.map(t => t.subtopic).filter(Boolean)));
+
+      return `
+        <div class="flex-between mb-2">
+          <h3 class="card-title">${existing ? 'Rediger oppgave' : 'Opprett ny oppgave'}</h3>
+          ${existing ? `<button class="btn btn-secondary btn-sm" id="btnNewBlankTask">+ Ny tom oppgave</button>` : ''}
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Oppgavetype</label>
+            <select class="select" id="edType">
+              <option value="short" ${task.type === 'short' ? 'selected' : ''}>Kortsvar</option>
+              <option value="mcq" ${task.type === 'mcq' ? 'selected' : ''}>Flervalg (A–D)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Overkategori</label>
+            <select class="select" id="edCategory">
+              ${Object.keys(structure).map(c => `<option value="${esc(c)}" ${task.category === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Tema (velg eller skriv nytt)</label>
+            <input class="input" id="edTopic" list="topicDatalist" value="${esc(task.topic)}" placeholder="F.eks. Kardiologi">
+            <datalist id="topicDatalist">${allTopics.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
+          </div>
+          <div class="form-field">
+            <label>Underemne (valgfritt)</label>
+            <input class="input" id="edSubtopic" list="subtopicDatalist" value="${esc(task.subtopic)}" placeholder="F.eks. EKG, Hjertesvikt">
+            <datalist id="subtopicDatalist">${allSubs.map(s => `<option value="${esc(s)}">`).join('')}</datalist>
+          </div>
+          <div class="form-field">
+            <label>Tittel</label>
+            <input class="input" id="edTitle" value="${esc(task.title)}" placeholder="Kort beskrivende tittel">
+          </div>
+          <div class="form-grid" style="gap:0.5rem;">
+            <div class="form-field">
+              <label>Tag</label>
+              <input class="input" id="edTag" value="${esc(task.tag)}" placeholder="Læringsmål">
+            </div>
+            <div class="form-field">
+              <label>Makspoeng</label>
+              <input class="input" type="number" step="0.5" min="0.5" id="edMaxPoints" value="${task.maxPoints}">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Oppgavetekst</label>
+          <textarea class="textarea" id="edPrompt" placeholder="Skriv selve oppgaveteksten...">${esc(task.prompt)}</textarea>
+        </div>
+
+        <!-- Bildeopplasting (oppgave & fasit) -->
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Oppgavebilde (URL eller last opp, f.eks. EKG)</label>
+            <div class="flex-row">
+              <input class="input" id="edImage" value="${esc(task.image)}" placeholder="https://... eller last opp" style="flex:1;">
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">📷 Last opp<input type="file" id="edImageFile" accept="image/*" style="display:none;"></label>
+              <button class="btn btn-danger btn-sm" id="edClearImage" title="Fjern bilde">✕</button>
+            </div>
+            <div id="edImagePreview" class="mt-1">${task.image ? `<img src="${esc(task.image)}" style="max-height:90px; border-radius:6px; border:1px solid var(--border);">` : ''}</div>
+          </div>
+          <div class="form-field">
+            <label>Fasitbilde (valgfritt)</label>
+            <div class="flex-row">
+              <input class="input" id="edSolImage" value="${esc(task.solutionImage)}" placeholder="https://... eller last opp" style="flex:1;">
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer;">📷 Last opp<input type="file" id="edSolImageFile" accept="image/*" style="display:none;"></label>
+              <button class="btn btn-danger btn-sm" id="edClearSolImage" title="Fjern bilde">✕</button>
+            </div>
+            <div id="edSolImagePreview" class="mt-1">${task.solutionImage ? `<img src="${esc(task.solutionImage)}" style="max-height:90px; border-radius:6px; border:1px solid var(--border);">` : ''}</div>
+          </div>
+        </div>
+
+        <!-- Kortsvar-editor -->
+        <div id="edShortWrap" class="${task.type === 'short' ? '' : 'hidden'}">
+          <div class="flex-between mb-1">
+            <label style="font-size:0.85rem; font-weight:700;">Sensorveiledning (delpunkter)</label>
+            <button class="btn btn-soft btn-sm" id="btnAddSolSection">+ Legg til delpunkt</button>
+          </div>
+          <div id="edSolSections">
+            ${(task.solution || []).map((sec, idx) => renderSolSectionEditor(sec, idx)).join('')}
+          </div>
+        </div>
+
+        <!-- Flervalg-editor -->
+        <div id="edMcqWrap" class="${task.type === 'mcq' ? '' : 'hidden'}">
+          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:0.5rem;">Svaralternativer (marker riktig svar)</label>
+          ${['A', 'B', 'C', 'D'].map((lbl, idx) => {
+            const opt = (task.options && task.options[idx]) || { label: lbl, text: '', explanation: '' };
+            return `
+              <div style="border:1px solid var(--border); border-radius:10px; padding:0.7rem; margin-bottom:0.55rem; background:var(--surface-subtle);">
+                <div class="flex-row mb-1">
+                  <label style="display:flex; align-items:center; gap:0.35rem; font-weight:700; cursor:pointer;">
+                    <input type="radio" name="edMcqCorrect" value="${lbl}" ${task.correct === lbl ? 'checked' : ''}> ${lbl} (Riktig)
+                  </label>
+                  <input class="input" data-mcq-text="${lbl}" value="${esc(opt.text)}" placeholder="Tekst for alternativ ${lbl}" style="flex:1;">
+                </div>
+                <input class="input" data-mcq-expl="${lbl}" value="${esc(opt.explanation)}" placeholder="Forklaring for alternativ ${lbl} (valgfritt)">
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="flex-row mt-2">
+          <button class="btn btn-primary" id="btnSaveTask">${existing ? 'Lagre endringer' : 'Opprett oppgave'}</button>
+        </div>
+      `;
+    }
+
+    function renderSolSectionEditor(sec, idx) {
+      return `
+        <div class="sol-sec-row" style="border:1px solid var(--border); border-radius:10px; padding:0.75rem; margin-bottom:0.6rem; background:var(--surface-subtle);">
+          <div class="flex-row mb-1">
+            <input class="input sol-heading" value="${esc(sec.heading || '')}" placeholder="Overskrift (f.eks. a) Differensialdiagnoser)" style="flex:1;">
+            <input class="input sol-points" value="${esc(sec.points || '')}" placeholder="Poeng (f.eks. 2 p)" style="width:110px;">
+            <button class="btn btn-danger btn-sm btn-remove-sec">✕</button>
+          </div>
+          <textarea class="textarea sol-bullets" style="min-height:70px;" placeholder="Ett kulepunkt per linje...">${esc((sec.bullets || []).join('\n'))}</textarea>
+        </div>
+      `;
+    }
+
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1200;
+          let w = img.width, h = img.height;
+          if (w > maxW) {
+            h = Math.round(h * (maxW / w));
+            w = maxW;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          callback(dataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function bindManageEditor() {
+      document.getElementById('btnNewBlankTask')?.addEventListener('click', () => {
+        ui.editingTaskId = null;
+        renderManageModal();
+      });
+
+      document.getElementById('edType')?.addEventListener('change', e => {
+        const isMcq = e.target.value === 'mcq';
+        document.getElementById('edShortWrap').classList.toggle('hidden', isMcq);
+        document.getElementById('edMcqWrap').classList.toggle('hidden', !isMcq);
+        if (isMcq) document.getElementById('edMaxPoints').value = 1;
+      });
+
+      // Bildeopplasting med komprimering
+      document.getElementById('edImageFile')?.addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        compressImageFile(f, url => {
+          document.getElementById('edImage').value = url;
+          document.getElementById('edImagePreview').innerHTML = `<img src="${url}" style="max-height:90px; border-radius:6px; border:1px solid var(--border);">`;
+          showToast('Oppgavebilde komprimert og klart!');
+        });
+      });
+      document.getElementById('edClearImage')?.addEventListener('click', () => {
+        document.getElementById('edImage').value = '';
+        document.getElementById('edImagePreview').innerHTML = '';
+      });
+
+      document.getElementById('edSolImageFile')?.addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        compressImageFile(f, url => {
+          document.getElementById('edSolImage').value = url;
+          document.getElementById('edSolImagePreview').innerHTML = `<img src="${url}" style="max-height:90px; border-radius:6px; border:1px solid var(--border);">`;
+          showToast('Fasitbilde komprimert og klart!');
+        });
+      });
+      document.getElementById('edClearSolImage')?.addEventListener('click', () => {
+        document.getElementById('edSolImage').value = '';
+        document.getElementById('edSolImagePreview').innerHTML = '';
+      });
+
+      document.getElementById('btnAddSolSection')?.addEventListener('click', () => {
+        const wrap = document.getElementById('edSolSections');
+        const div = document.createElement('div');
+        div.innerHTML = renderSolSectionEditor({ heading: '', points: '', bullets: [] }, 0);
+        wrap.appendChild(div.firstElementChild);
+        bindRemoveSecButtons();
+      });
+
+      function bindRemoveSecButtons() {
+        document.querySelectorAll('.btn-remove-sec').forEach(btn => {
+          btn.onclick = () => btn.closest('.sol-sec-row')?.remove();
+        });
+      }
+      bindRemoveSecButtons();
+
+      document.getElementById('btnSaveTask')?.addEventListener('click', () => {
+        const type = document.getElementById('edType').value;
+        const category = document.getElementById('edCategory').value;
+        const topic = document.getElementById('edTopic').value.trim() || 'Generelt';
+        const subtopic = document.getElementById('edSubtopic').value.trim();
+        const title = document.getElementById('edTitle').value.trim();
+        const tag = document.getElementById('edTag').value.trim();
+        const maxPoints = Math.max(0.5, Number(document.getElementById('edMaxPoints').value) || 1);
+        const prompt = document.getElementById('edPrompt').value.trim();
+        const image = document.getElementById('edImage').value.trim();
+        const solutionImage = document.getElementById('edSolImage').value.trim();
+
+        if (!title || !prompt) {
+          showToast('Fyll inn både tittel og oppgavetekst.');
+          return;
+        }
+
+        const taskObj = {
+          id: ui.editingTaskId || ('custom-' + Date.now()),
+          category, topic, subtopic, type, title, tag, maxPoints, prompt, image, solutionImage
+        };
+
+        if (type === 'short') {
+          const secs = [];
+          document.querySelectorAll('.sol-sec-row').forEach(row => {
+            const heading = row.querySelector('.sol-heading').value.trim();
+            const points = row.querySelector('.sol-points').value.trim();
+            const bullets = row.querySelector('.sol-bullets').value.split('\n').map(x => x.trim()).filter(Boolean);
+            if (heading || bullets.length) secs.push({ heading, points, bullets });
+          });
+          taskObj.solution = secs;
+        } else {
+          const opts = ['A', 'B', 'C', 'D'].map(lbl => ({
+            label: lbl,
+            text: document.querySelector(`[data-mcq-text="${lbl}"]`).value.trim(),
+            explanation: document.querySelector(`[data-mcq-expl="${lbl}"]`).value.trim()
+          }));
+          taskObj.options = opts;
+          taskObj.correct = document.querySelector('input[name="edMcqCorrect"]:checked')?.value || 'A';
+        }
+
+        const normalized = normalizeTask(taskObj);
+        const idx = state.tasks.findIndex(t => t.id === normalized.id);
+        if (idx >= 0) state.tasks[idx] = normalized;
+        else state.tasks.unshift(normalized);
+
+        saveState();
+        showToast(idx >= 0 ? 'Oppgaven ble oppdatert!' : 'Ny oppgave ble opprettet!');
+        ui.editingTaskId = null;
+        renderManageModal();
+      });
+    }
+
+    // Fane 3: Administrer temaer & oppgaver
+    function renderManageTopics() {
+      const topics = Array.from(new Set(state.tasks.map(t => t.topic))).sort((a, b) => a.localeCompare(b, 'nb'));
+      const subtopics = Array.from(new Set(state.tasks.map(t => t.subtopic).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'nb'));
+      const q = ui.topicManageSearch.toLowerCase();
+      const matchingTasks = state.tasks.filter(t => !q || `${t.title} ${t.topic} ${t.subtopic} ${t.category}`.toLowerCase().includes(q));
+
+      return `
+        <div class="form-grid mb-2">
+          <div style="border:1px solid var(--border); border-radius:12px; padding:0.9rem; background:var(--surface-subtle);">
+            <h4 style="font-size:0.9rem; font-weight:700; margin-bottom:0.5rem;">Gi nytt navn / slå sammen tema</h4>
+            <div class="form-field">
+              <label>Fra tema</label>
+              <select class="select" id="renameTopicFrom">
+                ${topics.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Til nytt eller eksisterende tema</label>
+              <input class="input" id="renameTopicTo" placeholder="Skriv nytt eller eksisterende navn">
+            </div>
+            <button class="btn btn-soft btn-sm" id="btnRenameTopic">Oppdater tema</button>
+          </div>
+
+          <div style="border:1px solid var(--border); border-radius:12px; padding:0.9rem; background:var(--surface-subtle);">
+            <h4 style="font-size:0.9rem; font-weight:700; margin-bottom:0.5rem;">Gi nytt navn / slå sammen underemne</h4>
+            <div class="form-field">
+              <label>Fra underemne</label>
+              <select class="select" id="renameSubFrom">
+                ${subtopics.length ? subtopics.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('') : '<option value="">(Ingen underemner)</option>'}
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Til nytt eller eksisterende underemne</label>
+              <input class="input" id="renameSubTo" placeholder="Skriv nytt navn (tomt fjerner underemne)">
+            </div>
+            <button class="btn btn-soft btn-sm" id="btnRenameSub" ${subtopics.length === 0 ? 'disabled' : ''}>Oppdater underemne</button>
+          </div>
+        </div>
+
+        <div class="flex-between mb-1">
+          <h4 style="font-size:0.92rem; font-weight:700;">Alle oppgaver (${matchingTasks.length})</h4>
+          <input class="input" id="manageTaskSearch" style="max-width:260px;" placeholder="Filtrer oppgaver..." value="${esc(ui.topicManageSearch)}">
+        </div>
+
+        <div style="max-height:280px; overflow-y:auto; border:1px solid var(--border); border-radius:10px;">
+          ${matchingTasks.map(t => `
+            <div class="flex-between" style="padding:0.6rem 0.8rem; border-bottom:1px solid var(--border);">
+              <div style="min-width:0; flex:1;">
+                <div style="font-weight:600; font-size:0.88rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(t.title)}</div>
+                <div class="muted" style="font-size:0.76rem;">${esc(t.category)} › ${esc(t.topic)}${t.subtopic ? ' › ' + esc(t.subtopic) : ''} • ${t.type === 'mcq' ? 'Flervalg' : 'Kortsvar'}</div>
+              </div>
+              <div class="flex-row">
+                <button class="btn btn-secondary btn-sm" data-edit-task="${esc(t.id)}">Rediger</button>
+                <button class="btn btn-danger btn-sm" data-del-task="${esc(t.id)}">Slett</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function bindManageTopics() {
+      document.getElementById('btnRenameTopic')?.addEventListener('click', () => {
+        const from = document.getElementById('renameTopicFrom').value;
+        const to = document.getElementById('renameTopicTo').value.trim();
+        if (!from || !to) { showToast('Velg gammelt og skriv inn nytt temanavn.'); return; }
+        let count = 0;
+        state.tasks.forEach(t => { if (t.topic === from) { t.topic = to; count++; } });
+        saveState();
+        showToast(`Oppdaterte ${count} oppgaver til «${to}».`);
+        renderManageModal();
+      });
+
+      document.getElementById('btnRenameSub')?.addEventListener('click', () => {
+        const from = document.getElementById('renameSubFrom').value;
+        const to = document.getElementById('renameSubTo').value.trim();
+        if (!from) return;
+        let count = 0;
+        state.tasks.forEach(t => { if (t.subtopic === from) { t.subtopic = to; count++; } });
+        saveState();
+        showToast(`Oppdaterte underemne på ${count} oppgaver.`);
+        renderManageModal();
+      });
+
+      const sEl = document.getElementById('manageTaskSearch');
+      if (sEl) {
+        sEl.addEventListener('input', e => {
+          ui.topicManageSearch = e.target.value;
+          const pos = e.target.selectionStart;
+          renderManageModal();
+          const n = document.getElementById('manageTaskSearch');
+          if (n) { n.focus(); n.setSelectionRange(pos, pos); }
+        });
+      }
+
+      document.querySelectorAll('[data-edit-task]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.editingTaskId = btn.dataset.editTask;
+          ui.manageTab = 'editor';
+          renderManageModal();
+        });
+      });
+
+      document.querySelectorAll('[data-del-task]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delTask;
+          openConfirm('Slett oppgave?', 'Er du sikker på at du vil slette denne oppgaven permanent?', () => {
+            state.tasks = state.tasks.filter(t => t.id !== id);
+            delete state.progress[id];
+            delete state.flags[id];
+            delete state.notes[id];
+            saveState();
+            showToast('Oppgaven ble slettet.');
+            renderManageModal();
+          }, 'Slett');
+        });
+      });
+    }
+
+    // Fane 4: Backup & data
+    function renderManageBackup() {
+      return `
+        <div class="card" style="box-shadow:none; background:var(--surface-subtle);">
+          <h4 style="font-weight:700; margin-bottom:0.35rem;">Komplett sikkerhetskopi</h4>
+          <p class="muted mb-2">Eksporter eller importer alle oppgaver, progresjon, historikk, flagg og egne notater som én <code>.json</code>-fil.</p>
+          <div class="flex-row">
+            <button class="btn btn-primary" id="btnExportBackup">⬇ Eksporter backup (.json)</button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              ⬆ Importer backup (.json)
+              <input type="file" id="inputImportBackup" accept=".json,application/json" style="display:none;">
+            </label>
+          </div>
+        </div>
+
+        <div class="card mt-2" style="box-shadow:none; border-color:#fecaca; background:#fff5f5;">
+          <h4 style="font-weight:700; color:var(--red-text); margin-bottom:0.35rem;">Nullstilling</h4>
+          <p class="muted mb-2">Nullstill kun din egen progresjon, eller gjenopprett appen til standard medisinske demoppgaver.</p>
+          <div class="flex-row">
+            <button class="btn btn-danger btn-sm" id="btnResetProgress">Nullstill progresjon (behold oppgaver)</button>
+            <button class="btn btn-danger btn-sm" id="btnResetAll">Gjenopprett standard demodata</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindManageBackup() {
+      document.getElementById('btnExportBackup')?.addEventListener('click', () => {
+        const dateStr = new Date().toISOString().slice(0, 10);
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `eksamenstrening-backup-${dateStr}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Sikkerhetskopi lastet ned!');
+      });
+
+      document.getElementById('inputImportBackup')?.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.tasks)) throw new Error('Mangler tasks-liste');
+            state = {
+              tasks: parsed.tasks.map(normalizeTask),
+              progress: parsed.progress || {},
+              flags: parsed.flags || {},
+              notes: parsed.notes || {},
+              customStructure: parsed.customStructure || {},
+              activeSession: parsed.activeSession || null
+            };
+            saveState();
+            showToast('Sikkerhetskopi gjenopprettet!');
+            render();
+          } catch (err) {
+            showToast('Kunne ikke lese backup-fil: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btnResetProgress')?.addEventListener('click', () => {
+        openConfirm('Nullstill progresjon?', 'Dette sletter all øvingshistorikk og poengsummer, men beholder oppgavene dine.', () => {
+          state.progress = {};
+          state.activeSession = null;
+          saveState();
+          showToast('Progresjonen ble nullstilt.');
+          render();
+        }, 'Nullstill');
+      });
+
+      document.getElementById('btnResetAll')?.addEventListener('click', () => {
+        openConfirm('Gjenopprett standard demodata?', 'Dette erstatter alle oppgaver, notater og progresjon med standard demodata.', () => {
+          state = createEmptyState();
+          saveState();
+          showToast('Standard demodata gjenopprettet.');
+          closeManageModal();
+        }, 'Gjenopprett');
+      });
+    }
+
+    /* ==========================================================================
+       13. LIGHTBOX & GLOBALE HURTIGTASTER
+       ========================================================================== */
+    function openLightbox(src, caption = 'Bildevisning') {
+      ui.lightboxZoom = 1;
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      img.style.transform = 'scale(1)';
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+    }
+
+    function setLightboxZoom(z) {
+      ui.lightboxZoom = Math.max(0.5, Math.min(3.5, z));
+      document.getElementById('lightboxImg').style.transform = `scale(${ui.lightboxZoom})`;
+    }
+
+    // Globale hendelser
+    document.getElementById('btnBrandHome').addEventListener('click', () => { ui.view = 'home'; render(); });
+    document.getElementById('navHome').addEventListener('click', () => { ui.view = 'home'; render(); });
+    document.getElementById('navProgress').addEventListener('click', () => { ui.view = 'progress'; render(); });
+    document.getElementById('btnOpenManage').addEventListener('click', () => openManageModal('import'));
+    document.getElementById('btnCloseManage').addEventListener('click', closeManageModal);
+
+    document.querySelectorAll('#manageTabs .modal-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.manageTab = btn.dataset.tab;
+        renderManageModal();
+      });
+    });
+
+    document.getElementById('confirmCancel').addEventListener('click', closeConfirm);
+    document.getElementById('confirmOk').addEventListener('click', () => {
+      const cb = confirmCallback;
+      closeConfirm();
+      if (cb) cb();
+    });
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbZoomIn').addEventListener('click', () => setLightboxZoom(ui.lightboxZoom + 0.35));
+    document.getElementById('lbZoomOut').addEventListener('click', () => setLightboxZoom(ui.lightboxZoom - 0.35));
+    document.getElementById('lbZoomReset').addEventListener('click', () => setLightboxZoom(1));
+    document.getElementById('lightboxImg').addEventListener('click', () => setLightboxZoom(ui.lightboxZoom > 1 ? 1 : 2));
+
+    // Hurtigtaster: Ctrl/Cmd + Enter for fasit, A-D for flervalg, Enter for neste, Esc for lightbox/modal
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('lightbox').classList.contains('hidden')) { closeLightbox(); return; }
+        if (!document.getElementById('confirmModal').classList.contains('hidden')) { closeConfirm(); return; }
+        if (!document.getElementById('manageModal').classList.contains('hidden')) { closeManageModal(); return; }
+      }
+
+      if (ui.view !== 'practice' || !state.activeSession || state.activeSession.completed || state.activeSession.examSubmitted) return;
+      if (!document.getElementById('manageModal').classList.contains('hidden')) return;
+
+      const s = state.activeSession;
+      const task = state.tasks.find(t => t.id === s.taskIds[s.currentIndex]);
+      if (!task) return;
+      const resp = s.responses[task.id] || {};
+      const activeTag = document.activeElement?.tagName;
+      const inInput = (activeTag === 'TEXTAREA' || activeTag === 'INPUT');
+
+      // Ctrl/Cmd + Enter -> Vis fasit
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        if (!s.examMode && (task.type === 'short' || s.hideMcqOptions) && !resp.revealed) {
+          e.preventDefault();
+          document.getElementById('btnRevealSolution')?.click();
+        }
+        return;
+      }
+
+      if (inInput) return;
+
+      // A-D for flervalg
+      const upper = e.key.toUpperCase();
+      if (task.type === 'mcq' && !s.hideMcqOptions && ['A', 'B', 'C', 'D'].includes(upper)) {
+        const btn = document.querySelector(`[data-mcq="${upper}"]:not(:disabled)`);
+        if (btn) { e.preventDefault(); btn.click(); }
+      }
+
+      // Enter for neste oppgave etter besvart flervalg
+      if (e.key === 'Enter' && !s.examMode && resp.scored) {
+        e.preventDefault();
+        document.getElementById('btnNextTask')?.click();
+      }
+    });
+
+    // Initial oppstart
+    render();
+  </script>
+</body>
+</html>
