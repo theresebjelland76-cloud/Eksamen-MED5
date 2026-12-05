@@ -9318,6 +9318,1956 @@
     ];
 
     /* ==========================================================================
+       2B. MED6 KATEGORIER OG OPPGAVER (56 STK: 31 MCQ + 25 KORTSVAR)
+       ========================================================================== */
+    const MED6_DEFAULT_CATEGORIES = {
+      "MED6 – Fagområder": [
+        "00 Hovedoppgave",
+        "01 Anestesiologi, akutt- og intensivmedisin",
+        "02 Endokrinologi og Bryst- og endokrinkirurgi",
+        "03 Farmakologi",
+        "04 Fysikalsk medisin og rehabilitering",
+        "05 Gastrokirurgi",
+        "06 Gastromedisin",
+        "07 Geriatri",
+        "08 Hematologi",
+        "09 Infeksjonsmedisin",
+        "10 Kardiologi",
+        "11 Karkirurgi",
+        "12 Kommunikasjonskurs",
+        "13 Lungemedisin",
+        "14 Medisinsk biokjemi",
+        "15 Nefrologi",
+        "16 Ortopedi",
+        "17 Patologi",
+        "18 Radiologi",
+        "19 Småkirurgi og plastikkirurgi",
+        "20 Thoraxkirurgi",
+        "21 Transfusjonsmedisin",
+        "22 Urologi"
+      ]
+    };
+
+    const MED6_DEFAULT_TASKS = [
+      {
+        "id": "med6-00-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "00 Hovedoppgave",
+        "subtopic": "Litteratursøk og kunnskapsvurdering",
+        "type": "mcq",
+        "title": "PICO-modellen og hierarki av forskningsdesign",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Du skal formulere et strukturert klinisk forskningsspørsmål i hovedoppgaven om effekt av en ny behandling hos pasienter med hjertesvikt. Hvilket studiedesign gir som hovedregel sterkest evidens for årsakssammenheng (effekt av intervensjon), og hva står PICO for?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Systematisk oversikt av randomiserte kontrollerte studier (RCT) – PICO står for Population/Patient, Intervention, Comparison, Outcome",
+            "explanation": "Riktig! Randomisering balanserer både kjente og ukjente konfunderende faktorer, og en systematisk oversikt/metaanalyse av gode RCT-er ligger øverst i evidenshierarkiet for effektspørsmål. PICO strukturerer litteratursøket."
+          },
+          {
+            "label": "B",
+            "text": "Tverrsnittsstudie – PICO står for Prosedyre, Indikasjon, Kontroll, Observasjon",
+            "explanation": "Feil. Tverrsnittsstudier måler eksponering og utfall samtidig (kan ikke vise kausalitet), og PICO-forklaringen er feil."
+          },
+          {
+            "label": "C",
+            "text": "Kasus-kontroll-studie – PICO står for Pasient, Informasjon, Consent, Oppfølging",
+            "explanation": "Feil. Kasus-kontroll-studier er observasjonelle og sårbare for recall bias og seleksjonsbias."
+          },
+          {
+            "label": "D",
+            "text": "Kasusrapporter (case reports) – PICO står for Problem, Idé, Casus, Oppsummering",
+            "explanation": "Feil. Kasusrapporter ligger nederst i evidenshierarkiet og kan ikke bevise behandlingseffekt."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-00-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "00 Hovedoppgave",
+        "subtopic": "Forskningsetikk og litteratursøk",
+        "type": "short",
+        "title": "Forskningsetiske prinsipper og strukturert litteratursøk i hovedoppgaven",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "Du planlegger en klinisk hovedoppgave som involverer journaldata og blodprøver fra pasienter ved Haukeland universitetssjukehus.\n\na) Hvilke sentrale forskningsetiske krav og godkjenninger må vurderes før oppstart (inkl. helseforskningsloven og Helsinkideklarasjonen)?\nb) Beskriv kort hvordan du gjennomfører et systematisk litteratursøk i PubMed (inkl. MeSH-termer og boolske operatorer).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Forskningsetikk og godkjenninger",
+            "points": "2 p",
+            "bullets": [
+              "Forhåndsgodkjenning fra REK (Regional komité for medisinsk og helsefaglig forskningsetikk) ved medisinsk og helsefaglig forskning på mennesker/helseopplysninger/biologisk materiale.",
+              "Informert, frivillig og dokumentert samtykke fra deltakerne (hovedregel etter helseforskningsloven og Helsinkideklarasjonen), samt rett til å trekke seg uten konsekvenser.",
+              "Ivareta personvern/taushetsplikt, datasikkerhet (f.eks. avidentifisering, sikker lagring, DPIA/personvernombud) og vurdering av nytte opp mot risiko/belastning for deltakerne."
+            ]
+          },
+          {
+            "heading": "b) Systematisk litteratursøk i PubMed",
+            "points": "2 p",
+            "bullets": [
+              "Bryt problemstillingen ned i søkeblokker (f.eks. ved bruk av PICO).",
+              "Kombiner kontrollerte emneord (MeSH-termer) med relevante fritekstord/synonymer i hver blokk.",
+              "Bruk boolske operatorer riktig: OR mellom synonymer innen samme blokk (utvider søket), AND mellom ulike blokker (innsnevrer søket)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-01-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "01 Anestesiologi, akutt- og intensivmedisin",
+        "subtopic": "Akuttmedisin",
+        "type": "mcq",
+        "title": "Traneksamsyre og blødningskontroll ved alvorlig traume",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 34 år gammel motorsyklist ankommer traumemottaket 45 minutter etter en høyenergiulykke med tegn på alvorlig blødningssjokk (puls 132/min, BT 78/48 mmHg, ustabilt bekken). Hvilken påstand om initial traumebehandling er RIKTIG?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Man bør gi minst 4 liter kald 0,9 % NaCl raskt før man vurderer blodprodukter eller bekkenslynge",
+            "explanation": "Feil. Store mengder kalde krystalloider gir fortynningskoagulopati, hypotermi og acidose («den dødelige triaden») og øker blødningen."
+          },
+          {
+            "label": "B",
+            "text": "Traneksamsyre (1 g i.v.) bør gis så tidlig som mulig (innen 3 timer etter skaden) parallelt med mekanisk blødningskontroll (f.eks. bekkenslynge), varmetapforebygging og balansert blodtransfusjon",
+            "explanation": "Riktig! Tidlig traneksamsyre (< 3 t, størst effekt < 1 t) reduserer blødningsdødelighet ved alvorlig traume. Samtidig sikres blødningskontroll (bekkenslynge ved ustabilt bekken), hypotermiprofylakse og balansert blodproduktbehandling (unngå store mengder krystalloid)."
+          },
+          {
+            "label": "C",
+            "text": "Traneksamsyre skal først gis etter 6 timer når alle CT-bilder er ferdig vurdert",
+            "explanation": "Feil. Etter 3 timer kan traneksamsyre ved traume faktisk øke blødningsdødeligheten – det må gis tidlig (< 3 t)."
+          },
+          {
+            "label": "D",
+            "text": "Bekkenet bør «vugges» gjentatte ganger kraftig for å bekrefte bekkenfraktur før man legger på bekkenslynge",
+            "explanation": "Feil. Gjentatt manipulering av et ustabilt bekken kan løsne blodpropper og forverre livstruende blødning kraftig."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-01-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "01 Anestesiologi, akutt- og intensivmedisin",
+        "subtopic": "Intensivmedisin",
+        "type": "mcq",
+        "title": "Inndeling av de fire hovedtypene sirkulasjonssjokk",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 68 år gammel pasient med lungeemboli får plutselig BT 72/45 mmHg, puls 128/min, kalde ekstremiteter og tydelig halsvenestuvning. Hvilken hovedtype sjokk representerer dette, og hvilke andre tilstander hører til samme sjokk-kategori?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Distributivt sjokk – samme gruppe som sepsis og anafylaksi",
+            "explanation": "Feil. Distributivt sjokk skyldes perifer vasodilatasjon (ofte varme ekstremiteter tidlig i forløpet, lav perifer motstand) og gir typisk ikke halsvenestuvning."
+          },
+          {
+            "label": "B",
+            "text": "Hypovolemisk sjokk – samme gruppe som stor GI-blødning",
+            "explanation": "Feil. Ved hypovolemisk sjokk er venetrykket lavt (flate halsvener), ikke halsvenestuvning."
+          },
+          {
+            "label": "C",
+            "text": "Obstruktivt sjokk – samme gruppe som trykkpneumothorax og hjertetamponade",
+            "explanation": "Riktig! Massiv lungeemboli, trykkpneumothorax og hjertetamponade hindrer fysisk fylling eller utpumping av blod (obstruktivt sjokk) og gir klassisk hypotensjon, takykardi og halsvenestuvning."
+          },
+          {
+            "label": "D",
+            "text": "Kardiogent sjokk – utelukkende forårsaket av anafylaksi",
+            "explanation": "Feil. Anafylaksi gir distributivt sjokk, og kardiogent sjokk skyldes primær svikt i hjertets pumpefunksjon (f.eks. stort hjerteinfarkt)."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-01-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "01 Anestesiologi, akutt- og intensivmedisin",
+        "subtopic": "Akuttmedisin",
+        "type": "short",
+        "title": "Primærundersøkelse (ABCDE), trykkpneumothorax og ISBAR i traumemottak",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 5,
+        "prompt": "En 42 år gammel bilfører bringes til traumemottak etter frontkollisjon. Han er urolig, har RF 34/min, SpO2 84 %, opphevet respirasjonslyd og hypersonor perkusjonslyd på høyre side, halsvenestuvning og BT 75/45 mmHg.\n\na) Hvilken umiddelbart livstruende tilstand har pasienten, og hvilket strakstiltak utføres før røntgen thorax?\nb) Gjør kort rede for hensikten med primær- vs. sekundærundersøkelse samt hva ISBAR står for ved overlevering i traumeteamet.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Diagnose og strakstiltak",
+            "points": "2 p",
+            "bullets": [
+              "Høyresidig trykkpneumothorax (tensjonspneumothorax) med obstruktivt sjokk – dette er en klinisk diagnose som IKKE skal vente på røntgen.",
+              "Umiddelbart tiltak: Nåleavlasting/dekompresjon (eller fingerthorakostomi) på høyre side for å avlaste overtrykket, fulgt av innleggelse av thoraxdren og høydose O2."
+            ]
+          },
+          {
+            "heading": "b) Primær-/sekundærundersøkelse og ISBAR",
+            "points": "3 p",
+            "bullets": [
+              "Primærundersøkelse (ABCDE): Rask identifikasjon og parallell behandling av umiddelbart livstruende tilstander («treat first what kills first»), med gjentatt revurdering ved endring.",
+              "Sekundærundersøkelse: Systematisk topp-til-tå-undersøkelse og AMPLE-anamnese først NÅR livstruende ABCDE-problemer er stabilisert.",
+              "ISBAR: Identification (identitet), Situation (aktuell situasjon/skademekanisme), Background (bakgrunn/tidligere sykdom), Assessment (funn/ABCDE-vurdering), Recommendation (tiltak/behov)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-01-short-2",
+        "category": "MED6 – Fagområder",
+        "topic": "01 Anestesiologi, akutt- og intensivmedisin",
+        "subtopic": "Perioperativ medisin",
+        "type": "short",
+        "title": "Preoperativ risikovurdering (ASA), multimodal analgesi og postoperative komplikasjoner",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 79 år gammel pasient med KOLS, atrieflimmer (bruker apiksaban) og redusert funksjonsnivå skal til planlagt tykktarmsoperasjon.\n\na) Hva er formålet med ASA-klassifikasjon og vurdering av skrøpelighet (frailty) før kirurgi, og hvorfor må antikoagulasjon vurderes spesielt?\nb) Forklar prinsippet bak multimodal analgesi og nevn minst fire vanlige postoperative komplikasjoner du skal se etter ved ABCDE-vurdering på sengepost.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Preoperativ vurdering og antikoagulasjon",
+            "points": "2 p",
+            "bullets": [
+              "ASA-klassifikasjon (I–V) graderer pasientens preoperative somatiske sykdomsbyrde og bidrar til risikovurdering og anestesiplanlegging; skrøpelighet (frailty) er en sterk uavhengig prediktor for komplikasjoner, delirium og funksjonstap.",
+              "Antikoagulasjon (DOAK/apiksaban) gir økt perioperativ blødningsrisiko og er kontraindikasjon mot spinal-/epiduralanestesi uten tilstrekkelig pause; må midlertidig nulles etter prosedyrens blødningsrisiko og nyrefunksjon, avveid mot tromboserisiko."
+            ]
+          },
+          {
+            "heading": "b) Multimodal analgesi og postoperative komplikasjoner",
+            "points": "2 p",
+            "bullets": [
+              "Multimodal analgesi kombinerer ulike smertestillende med forskjellige virkningsmekanismer (f.eks. paracetamol + NSAID/COX-2-hemmer hvis ikke kontraindisert + regional-/lokalanestesi + opioider kun ved behov) for bedre smertelindring med lavere opioiddoser og færre bivirkninger.",
+              "Vanlige postoperative komplikasjoner: blødning/hypotensjon, respirasjonssvikt/atelektaser/pneumoni, postoperativt delirium, kvalme/oppkast (PONV), urinretensjon, sårinfeksjon/anastomoselekkasje og venøs tromboembolisme (DVT/LE)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-02-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "02 Endokrinologi og Bryst- og endokrinkirurgi",
+        "subtopic": "Hypofyse og binyre",
+        "type": "mcq",
+        "title": "Primær vs. sekundær binyrebarksvikt og stressdosering",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 44 år gammel kvinne oppsøker lege med uttalt slapphet, vekttap, svimmelhet ved reising, salthunger og hyperpigmentering i håndflater og gamle arr. Blodprøver viser lav morgen-kortisol, kraftig forhøyet ACTH, hyponatremi og hyperkalemi. Hva er diagnosen og det viktigste prinsippet ved interkurrent febersykdom?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Sekundær binyrebarksvikt pga. hypofysetumor – behandles med kun aldosteron",
+            "explanation": "Feil. Ved sekundær (hypofysær) binyrebarksvikt er ACTH lav/upassende normal, det foreligger ikke hyperpigmentering, og mineralokortikoidaksen (renin–aldosteron) er bevart (normal kalium)."
+          },
+          {
+            "label": "B",
+            "text": "Primær hyperaldosteronisme – gir hyperkalemi og lavt blodtrykk",
+            "explanation": "Feil. Primær hyperaldosteronisme gir hypertensjon og ofte hypokalemi (ikke hyperkalemi og hypotensjon)."
+          },
+          {
+            "label": "C",
+            "text": "Cushings syndrom – behandles med brå seponering av alle steroider",
+            "explanation": "Feil. Cushings syndrom er kortisoloverskudd, ikke kortisolmangel."
+          },
+          {
+            "label": "D",
+            "text": "Primær binyrebarksvikt (Addisons sykdom) – substitusjon med både glukokortikoid og mineralokortikoid, samt økt stressdosering av glukokortikoid ved feber/infeksjon/kirurgi",
+            "explanation": "Riktig! Lav kortisol + høy ACTH (som stimulerer melanocytter → hyperpigmentering) + hyperkalemi/hyponatremi (aldosteronmangel) er klassisk for primær binyrebarksvikt. Pasienten må ha både kortison/hydrokortison og fludrokortison, og ALLTID øke kortisondosen ved feber/stress for å hindre livstruende binyrekrise."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "med6-02-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "02 Endokrinologi og Bryst- og endokrinkirurgi",
+        "subtopic": "Bryst- og endokrinkirurgi",
+        "type": "mcq",
+        "title": "Preoperativ forberedelse ved feokromocytom og prinsipp ved sentinel node",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En pasient med tilfeldig oppdaget binyretumor (insidentalom) utredes med anfallsvelvise hjertebank, svette, hodepine og kraftig blodtrykksstigning, og får påvist forhøyede metanefriner (feokromocytom). Hvilken preoperativ forberedelse er helt avgjørende før adrenalektomi?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Preoperativ alfablokade (og væske-/salttilførsel) i tilstrekkelig tid FØR eventuell betablokade og kirurgi",
+            "explanation": "Riktig! Ved feokromocytom må pasienten alltid forbehandles med alfareseptorantagonist (f.eks. doksazosin/fenoksybenzamin) og god væskefylling før kirurgi; betablokker legges eventuelt først til ETTER etablert alfablokade ved takykardi."
+          },
+          {
+            "label": "B",
+            "text": "Ingen medikamentell forberedelse er nødvendig så lenge operasjonen gjøres laparoskopisk",
+            "explanation": "Feil. Manipulering av tumor under kirurgi frigjør massive mengder katekolaminer – uten alfablokade er perioperativ dødelighet høy."
+          },
+          {
+            "label": "C",
+            "text": "Start høydose ublokkert betablokker som eneste forberedelse før operasjon",
+            "explanation": "Feil. Ublokkert betablokade ved feokromocytom blokkerer beta-2-mediert vasodilatasjon og etterlater uimotsatt alfa-1-vasokonstriksjon, som kan utløse livstruende hypertensiv krise!"
+          },
+          {
+            "label": "D",
+            "text": "Finnenålsbiopsi av binyretumoren før hormonprøver foreligger",
+            "explanation": "Feil. Biopsi av et udiagnostisert feokromocytom kan utløse fatal katekolaminkrise og er strengt kontraindisert."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-02-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "02 Endokrinologi og Bryst- og endokrinkirurgi",
+        "subtopic": "Endokrinologi",
+        "type": "short",
+        "title": "Hyperkortisolisme og akromegali – utredning og hormonakser",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 5,
+        "prompt": "a) Beskriv hvordan du utreder en pasient ved mistanke om endogen hyperkortisolisme (Cushings syndrom), inkludert hvordan ACTH skiller mellom ACTH-avhengig og ACTH-uavhengig årsak.\nb) Hvilken blodprøve er førstevalgs screening ved mistanke om akromegali, hvordan bekreftes diagnosen biokjemisk, og hvilket typisk synsfeltutfall kan en stor hypofysetumor gi?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Utredning av hyperkortisolisme",
+            "points": "3 p",
+            "bullets": [
+              "Initial biokjemisk påvisning av kortisoloverskudd (minst to tester): lavdose deksametason-suppresjonstest (1 mg over natt – manglende suppresjon), spyttkortisol sent på kvelden (opphevet døgnvariasjon) eller 24-timers urinkortisol.",
+              "Mål deretter ACTH: Lav/supprimert ACTH → ACTH-uavhengig (adrenal årsak: binyreadenom/-karsinom → CT binyrer).",
+              "Normal eller forhøyet ACTH → ACTH-avhengig (hypofysært ACTH-produserende adenom / Cushings sykdom eller ektopisk ACTH-produksjon → MR hypofyse og spesialistutredning)."
+            ]
+          },
+          {
+            "heading": "b) Akromegali og hypofysetumor",
+            "points": "2 p",
+            "bullets": [
+              "Screening: Serum IGF-1 (forhøyet; stabilt gjennom døgnet i motsetning til pulsatilt veksthormon). Biokjemisk bekreftelse: peroral glukosebelastning (OGTT) der veksthormon (GH) IKKE supprimeres normalt, fulgt av MR hypofyse.",
+              "Masseffekt på chiasma opticum gir typisk bitemporal hemianopsi."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-02-short-2",
+        "category": "MED6 – Fagområder",
+        "topic": "02 Endokrinologi og Bryst- og endokrinkirurgi",
+        "subtopic": "Brystkreft",
+        "type": "short",
+        "title": "Brystkreft – kirurgiske prinsipper, aksillevurdering og multimodal behandling",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 59 år gammel kvinne har via trippeldiagnostikk fått påvist et 1,8 cm invasivt brystkarsinom (ER-positiv, HER2-negativ) uten palpabel lymfeknutespredning i aksillen.\n\na) Forklar prinsippet for brystbevarende kirurgi (inkludert betydningen av frie reseksjonsrender og etterfølgende strålebehandling) vs. mastektomi.\nb) Hva er hensikten med vaktpostlymfeknutebiopsi (sentinel node-biopsi), og hvordan påvirker tumorens biologiske egenskaper (ER/PR/HER2) den systemiske behandlingen?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Brystbevarende kirurgi vs. mastektomi",
+            "points": "2 p",
+            "bullets": [
+              "Brystbevarende kirurgi fjerner tumor med frie reseksjonsrender (ingen tumorceller i snittflaten) for å minimere lokal residivrisiko, og kombineres som hovedregel med postoperativ strålebehandling mot gjenværende brystvev (gir likeverdig overlevelse som mastektomi).",
+              "Mastektomi velges ved bl.a. stor/multifokal tumor i forhold til bryststørrelse, manglende mulighet for frie render eller kontraindikasjon mot strålebehandling (ofte med tilbud om onkoplastikk/rekonstruksjon)."
+            ]
+          },
+          {
+            "heading": "b) Sentinel node-biopsi og systemisk behandling",
+            "points": "2 p",
+            "bullets": [
+              "Sentinel node-biopsi identifiserer og undersøker den/de første drenerende lymfeknutene i aksillen for å kartlegge spredning (stadieinndeling) og unngå unødvendig full aksilledisseksjon (som gir økt risiko for lymfødem og nerveskade).",
+              "Tumors reseptorstatus styrer systemisk tilleggsbehandling (MDT-beslutning): ER/PR-positive svulster får endokrin terapi (f.eks. aromatasehemmer/tamoksifen), HER2-positive får anti-HER2-rettet behandling, og kjemoterapi vurderes ut fra stadium og biologisk risiko."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-03-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "03 Farmakologi",
+        "subtopic": "Rasjonell legemiddelbehandling",
+        "type": "mcq",
+        "title": "Legemiddelinteraksjoner og nyrefunksjon hos multimorbide pasienter",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 78 år gammel pasient med stabil atrieflimmer og kronisk nyresykdom (eGFR 28 mL/min) bruker dabigatran (DOAK som skilles ~80 % renalt ut), digoksin og ramipril. Hvilken vurdering er mest korrekt ved oppstart av tilleggsbehandling eller ved akutt dehydrering?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Nyrefunksjonen påvirker bare absorpsjonen i magesekken, ikke utskillelsen av legemidler",
+            "explanation": "Feil. Nyrefunksjonen påvirker først og fremst renal clearance og eliminasjon (halveringstid)."
+          },
+          {
+            "label": "B",
+            "text": "Renalt utskilte legemidler med smalt terapeutisk vindu (som digoksin og dabigatran) har betydelig økt risiko for akkumulering, blødning og toksisitet ved fall i eGFR – sjekk alltid nyrefunksjon, interaksjoner og dosejustering",
+            "explanation": "Riktig! Redusert GFR gir redusert clearance og kraftig forlenget halveringstid for renalt utskilte legemidler som dabigatran (kontraindisert ved eGFR < 30!) og digoksin. Kritisk legemiddelgjennomgang og interaksjonssøk er avgjørende i klinisk praksis."
+          },
+          {
+            "label": "C",
+            "text": "Man bør legge til ibuprofen fast for å beskytte nyrene",
+            "explanation": "Feil. NSAIDs forverrer nyrefunksjonen kraftig (spesielt sammen med ramipril) og øker i tillegg blødningsrisikoen sammen med antikoagulasjon."
+          },
+          {
+            "label": "D",
+            "text": "Dabigatran er førstevalg ved eGFR < 30 mL/min fordi det skilles ut 100 % i leveren",
+            "explanation": "Feil. Dabigatran har høyest renal utskillelse av DOAK-ene (~80 %) og er kontraindisert ved eGFR < 30 mL/min."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-03-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "03 Farmakologi",
+        "subtopic": "Rasjonell forskrivning og interaksjoner",
+        "type": "short",
+        "title": "Farmakokinetiske vs. farmakodynamiske interaksjoner i klinisk praksis",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Forklar forskjellen mellom farmakokinetiske og farmakodynamiske legemiddelinteraksjoner, og gi ett konkret klinisk eksempel på hver.\nb) Nevn tre sentrale prinsipper for rasjonell legemiddelbehandling og legemiddelgjennomgang hos en pasient som bruker mange faste legemidler.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Farmakokinetiske vs. farmakodynamiske interaksjoner",
+            "points": "2 p",
+            "bullets": [
+              "Farmakokinetisk interaksjon: Ett legemiddel endrer absorpsjon, distribusjon, metabolisme (f.eks. CYP450-hemming/induksjon) eller utskillelse av et annet, og endrer dermed plasmakonsentrasjonen (eks.: klaritromycin hemmer CYP3A4 → økt konsentrasjon og toksisitet av simvastatin/apiksaban; eller karbamazepin induserer CYP → terapisvikt).",
+              "Farmakodynamisk interaksjon: To legemidler forsterker eller motvirker hverandres effekt på samme eller tilknyttede mål/fysiologiske systemer uten å endre plasmakonsentrasjonen (eks.: NSAID + DOAK → kraftig økt blødningsrisiko; ACE-hemmer + spironolakton → hyperkalemi; opioid + benzodiazepin → respirasjonsdepresjon)."
+            ]
+          },
+          {
+            "heading": "b) Prinsipper for rasjonell legemiddelbehandling",
+            "points": "2 p",
+            "bullets": [
+              "Kontroller at hvert legemiddel har en tydelig, oppdatert indikasjon (samstemming av legemiddelliste) og avmedisiner unødvendige eller uhensiktsmessige preparater.",
+              "Tilpass valg og dose til pasientens alder, nyre-/leverfunksjon, komorbiditet og interaksjoner (bruk norske kilder som Felleskatalogen, Norsk legemiddelhåndbok, interaksjoner.no).",
+              "Sikre god pasientinformasjon, tydelig oppfølgingsplan og monitorering av både effekt og bivirkninger."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-04-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "04 Fysikalsk medisin og rehabilitering",
+        "subtopic": "Biopsykososial modell og gule flagg",
+        "type": "mcq",
+        "title": "Gule flagg og «Kloke valg» ved uspesifikke korsryggsmerter",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 39 år gammel kontorarbeider oppsøker lege etter 3 uker med uspesifikke korsryggsmerter uten utstråling og uten nevrologiske utfall eller røde flagg. Han er svært redd for at «ryggen skal knekke» hvis han beveger seg, og har holdt sengen siste uken. Hva er viktigste vurdering og håndtering?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Bestill øyeblikkelig MR lumbalcolumna for å berolige pasienten og anbefal fortsatt sengeleie i 2 uker",
+            "explanation": "Feil. «Kloke valg» fraråder rutinemessig MR ved uspesifikke korsryggsmerter uten røde flagg/operasjonsindikasjon, fordi tilfeldige degenerative funn kan øke sykdomsfrykt og unødvendige inngrep. Sengeleie forverrer prognosen."
+          },
+          {
+            "label": "B",
+            "text": "Henvis direkte til ryggkirurg for avstivningsoperasjon",
+            "explanation": "Feil. Uspesifikke korsryggsmerter har ikke operasjonsindikasjon."
+          },
+          {
+            "label": "C",
+            "text": "Identifiser «gule flagg» (bevegelsesfrykt/katastrofetanker), gi god trygging/forklaring om god prognose, anbefal gradvis retur til normal aktivitet og fysisk trening (biopsykososial tilnærming)",
+            "explanation": "Riktig! Bevegelsesfrykt, katastrofetenkning og passiv mestring er klassiske «gule flagg» som øker risikoen for langvarige plager og arbeidsuførhet. Trygging, informasjon og aktiv tilnærming er førstelinjebehandling."
+          },
+          {
+            "label": "D",
+            "text": "Start fast behandling med sterke opioider inntil smerten er helt borte",
+            "explanation": "Feil. Opioider skal som hovedregel unngås ved uspesifikke muskel- og skjelettsmerter."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-04-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "04 Fysikalsk medisin og rehabilitering",
+        "subtopic": "ICF og rehabilitering",
+        "type": "short",
+        "title": "Biopsykososial modell, ICF-rammeverket og gule flagg",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 48 år gammel pasient har hatt langvarige nakke- og skuldersmerter i 5 måneder og har vært sykmeldt fra lagerjobben sin i 8 uker.\n\na) Gjør kort rede for komponentene i ICF-modellen (Internasjonal klassifikasjon av funksjon, funksjonshemming og helse) og hvordan den brukes i en funksjonsvurdering.\nb) Forklar forskjellen på røde flagg og gule flagg, og gi tre eksempler på gule flagg ved muskel- og skjelettplager.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) ICF-rammeverket",
+            "points": "2 p",
+            "bullets": [
+              "Kartlegger pasientens funksjon helhetlig utover selve diagnosen: (1) Kroppsfunksjoner og kroppsstrukturer (f.eks. smerte, redusert styrke/bevegelighet), (2) Aktivitet (hva pasienten klarer i hverdagen – løfte, kle på seg), (3) Deltakelse (arbeid, familie, fritid).",
+              "Inkluderer også kontekstuelle faktorer: miljøfaktorer (tilrettelegging på jobb, sosialt nettverk) og personlige faktorer (motivasjon, mestringstro)."
+            ]
+          },
+          {
+            "heading": "b) Røde vs. gule flagg",
+            "points": "2 p",
+            "bullets": [
+              "Røde flagg er varseltegn på alvorlig somatisk patologi (f.eks. kreft, infeksjon, fraktur, cauda equina) som krever rask utredning/henvisning. Gule flagg er psykososiale risikofaktorer for langvarig smerte og funksjonstap/kronifisering.",
+              "Eksempler på gule flagg: bevegelsesfrykt (kinesiofobi), katastrofetenkning, tro på at smerte betyr farlig vevsskade, passiv mestring/forventning om passiv «fiks», lav jobbtilfredshet/konflikt på jobb, depresjon/angst og sosial isolasjon."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-05-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "05 Gastrokirurgi",
+        "subtopic": "Akutt abdomen og perforasjon",
+        "type": "mcq",
+        "title": "Ulcus perforatum og akutt mesenterisk iskemi",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 79 år gammel kvinne med atrieflimmer (som glemte å ta antikoagulasjon siste 2 uker) innlegges med plutselige, ekstremt intense magesmerter. Ved palpasjon er buken overraskende bløt og uøm i forhold til hvor kraftige smertene er («pain out of proportion»), og arteriell blodgass viser økende laktat. Hvilken diagnose må mistenkes umiddelbart?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ukomplisert obstipasjon",
+            "explanation": "Feil. Obstipasjon gir ikke plutselige ekstreme smerter med stigende laktat hos en pasient med ubehandlet atrieflimmer."
+          },
+          {
+            "label": "B",
+            "text": "Ukomplisert gallesteinsanfall",
+            "explanation": "Feil. Gallesteinsanfall gir smerte under høyre kostalbue etter måltid, ikke ekstrem smerte ute av proporsjon med funn og laktacidose ved ubehandlet atrieflimmer."
+          },
+          {
+            "label": "C",
+            "text": "Kronisk funksjonell dyspepsi",
+            "explanation": "Feil. Funksjonell dyspepsi er en kronisk, benign tilstand uten akutt laktatstigning."
+          },
+          {
+            "label": "D",
+            "text": "Akutt mesenterisk (visceral) iskemi (arteriell embolus til a. mesenterica superior) – krever øyeblikkelig CT-angiografi og karkirurgisk/gastrokirurgisk vurdering",
+            "explanation": "Riktig! «Pain out of proportion» (intense smerter med sparsomme bukfunn tidlig i forløpet) + atrieflimmer (embolikilde) + stigende laktat/metabolsk acidose er klassisk for akutt mesenterisk iskemi, som har svært høy dødelighet ved forsinket diagnostikk."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "med6-05-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "05 Gastrokirurgi",
+        "subtopic": "Akutte gastrokirurgiske tilstander",
+        "type": "short",
+        "title": "Ulcus perforatum, akutt kolangitt og kirurgisk sepsis",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Beskriv typisk klinisk presentasjon, bildediagnostisk hovedfunn og hovedprinsipp for behandling ved perforert magesår (ulcus perforatum).\nb) Hva er Charcots triade ved akutt kolangitt, og hva menes med «kildekontroll» ved kirurgisk sepsis?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Ulcus perforatum",
+            "points": "2 p",
+            "bullets": [
+              "Klinikk: Brått innsettende, knivstikkende intense smerter i epigastriet som brer seg til hele buken, pasienten ligger helt stille, brettstiv buk (generalisert peritonitt/défense) og etter hvert tegn til sepsis/sjokk.",
+              "Diagnostikk og behandling: CT abdomen (eller stående røntgen thorax/abdomen) viser fri intraperitoneal luft (pneumoperitoneum). Behandling: akutt stabilisering (væske, i.v. antibiotika, PPI, ventrikkelsonde) og rask kirurgisk lukking/raforafi (ofte laparoskopisk)."
+            ]
+          },
+          {
+            "heading": "b) Akutt kolangitt og kildekontroll",
+            "points": "2 p",
+            "bullets": [
+              "Charcots triade: Feber/frostanfall, ikterus og smerter under høyre kostalbue (med tillegg av hypotensjon + mental påvirkning = Reynolds pentade ved alvorlig kolangitt/sepsis).",
+              "Kildekontroll (source control): Fysisk fjerning eller avlastning av selve infeksjonsfokuset i tillegg til antibiotika – f.eks. ERCP med steinuthenting/stent ved kolangitt, drenasje av abscess eller reseksjon/lukking ved perforasjon."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-06-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "06 Gastromedisin",
+        "subtopic": "Levercirrhose og malabsorpsjon",
+        "type": "mcq",
+        "title": "Komplikasjoner ved dekompensert levercirrhose",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 61 år gammel mann med kjent alkoholisk levercirrhose og ascites innlegges med økende forvirring, søvnforstyrrelser, asterixis («flapping tremor»), magesmerter og feber 38,5 °C. Hvilke to alvorlige cirrhosekomplikasjoner må du umiddelbart utrede og behandle?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Spontan bakteriell peritonitt (SBP – diagnostisk ascitespunksjon + i.v. antibiotika) og hepatisk encefalopati (laktulose + behandling av utløsende infeksjon)",
+            "explanation": "Riktig! Feber/magesmerter/forverring hos en cirrhosepasient med ascites krever øyeblikkelig diagnostisk ascitespunksjon (nøytrofile ≥ 0,25 × 10^9/L bekrefter SBP) og rask i.v. antibiotika. Asterixis og forvirring er klassisk for hepatisk encefalopati, ofte utløst av nettopp SBP eller GI-blødning."
+          },
+          {
+            "label": "B",
+            "text": "Akutt appendisitt og hypokalemi",
+            "explanation": "Feil. Asterixis og feber hos en cirrhosepasient med ascites peker primært mot SBP og hepatisk encefalopati."
+          },
+          {
+            "label": "C",
+            "text": "Cøliaki og funksjonell dyspepsi",
+            "explanation": "Feil. Disse gir ikke asterixis, feber og akutt forvirring ved ascites."
+          },
+          {
+            "label": "D",
+            "text": "Ulcerøs kolitt og laktoseintoleranse",
+            "explanation": "Feil. Forklarer ikke hepatisk encefalopati eller mistenkt SBP."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-06-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "06 Gastromedisin",
+        "subtopic": "Inflammatoriske tarmsykdommer (IBD)",
+        "type": "short",
+        "title": "Utredning av inflammatorisk tarmsykdom vs. funksjonell tarmlidelse (IBS)",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 24 år gammel mann oppsøker fastlegen med 3 måneders sykehistorie med magesmerter, løs avføring 5–6 ganger daglig (av og til om natten) og 3 kg vekttap.\n\na) Hvilke sentrale opplysninger i anamnesen og hvilke ikke-invasive prøver bruker du for å skille inflammatorisk tarmsykdom (IBD) fra irritabel tarmsyndrom (IBS) og andre differensialdiagnoser (f.eks. cøliaki/infeksjon)?\nb) Hvilke supplerende undersøkelser er nødvendige for endelig diagnostikk og kartlegging av IBD?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Anamnese og ikke-invasive prøver",
+            "points": "2 p",
+            "bullets": [
+              "Anamnese: Synlig blod/slim, nattlig diaré, vekttap, feber, artralgier/ekstraintestinale manifestasjoner (hud, øye, ledd), perianale plager, arvelighet for IBD og røyking.",
+              "Prøver: Fekal kalprotektin (sterkt forhøyet ved IBD, normalt ved IBS), avføringsprøver for patogene mikrober/C. difficile, blodprøver (Hb, MCV, ferritin, CRP/SR, albumin, vitamin B12/folat/D, leverprøver) og cøliakiserologi (anti-tTG IgA + total IgA)."
+            ]
+          },
+          {
+            "heading": "b) Endelig diagnostikk ved IBD",
+            "points": "2 p",
+            "bullets": [
+              "Ileokoloskopi med trinnvise biopsier (gullstandard for å bekrefte kronisk inflammasjon og skille mellom ulcerøs kolitt og Crohns sykdom).",
+              "Ved mistanke om Crohns sykdom i tynntarm eller fistler: MR tynntarm (MR-enterografi) / MR bekken (og ev. øvre endoskopi/ultralyd)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-07-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "07 Geriatri",
+        "subtopic": "Kognisjon og demensformer",
+        "type": "mcq",
+        "title": "Kliniske særtrekk ved Lewylegemedemens vs. Alzheimers sykdom",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 77 år gammel mann utredes for kognitiv svikt siste 1,5 år. Ektefellen forteller om tydelig svingende våkenhet og oppmerksomhet fra dag til dag, tilbakevendende detaljerte synshallusinasjoner (små barn og dyr i stuen), urolig søvn med utagering av drømmer (REM-søvnforstyrrelse) samt lett stivhet og langsomme bevegelser. Hvilken demensform passer best, og hvilken medikamentgruppe må man være SVÆRT forsiktig med?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Alzheimers sykdom – bør startes direkte på høydose haloperidol",
+            "explanation": "Feil. Alzheimers sykdom debuterer typisk med gradvis episodisk hukommelsessvikt uten tidlige synshallusinasjoner/parkinsonisme."
+          },
+          {
+            "label": "B",
+            "text": "Lewylegemedemens – svært høy følsomhet for antipsykotika (særlig klassiske nevroleptika som haloperidol, som kan gi alvorlig forverring/malignt nevroleptikasyndrom)",
+            "explanation": "Riktig! Fluktuerende kognisjon, tidlige velformede synshallusinasjoner, REM-søvnforstyrrelse og parkinsonisme er kjernekarakteristika ved Lewylegemedemens. Pasientene er ekstremt sårbare for antipsykotika!"
+          },
+          {
+            "label": "C",
+            "text": "Frontotemporallappsdemens – kjennetegnes kun av isolert tap av syn",
+            "explanation": "Feil. Frontotemporallappsdemens kjennetegnes primært av tidlig personlighets-/atferdsendring (tap av hemninger/empati) eller språkvansker (afasi)."
+          },
+          {
+            "label": "D",
+            "text": "Ren vaskulær demens – kan alltid helbredes med antibiotika",
+            "explanation": "Feil. Vaskulær demens skyldes cerebrovaskulær skade (ofte trinnvis forløp/eksekutiv svikt) og har ikke denne klassiske Lewy-triaden."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-07-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "07 Geriatri",
+        "subtopic": "Funksjon og geriatriske syndromer",
+        "type": "mcq",
+        "title": "Tolkning av ortostatisk blodtrykksmåling og PADL vs. IADL",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 84 år gammel pasient som bruker tiazid og betablokker har hatt to episoder med svimmelhet og fall når hun reiser seg fra sengen. Du utfører ortostatisk blodtrykksmåling: liggende BT er 142/84 mmHg, og 1 minutt etter oppreising faller BT til 114/68 mmHg med svimmelhet. Hva viser målingen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Normal fysiologisk respons uten ortostatisk hypotensjon",
+            "explanation": "Feil. Et systolisk blodtrykksfall på 28 mmHg (≥ 20 mmHg) og diastolisk fall på 16 mmHg (≥ 10 mmHg) oppfyller tydelig kriteriene for ortostatisk hypotensjon."
+          },
+          {
+            "label": "B",
+            "text": "Hypertensiv krise – krever dobling av blodtrykksmedisinene",
+            "explanation": "Feil. Å øke antihypertensiva vil forverre ortostatismen og øke fallrisikoen drastisk."
+          },
+          {
+            "label": "C",
+            "text": "Signifikant ortostatisk hypotensjon (fall ≥ 20 mmHg systolisk og/eller ≥ 10 mmHg diastolisk innen 3 minutter) – vurder legemiddelgjennomgang (antihypertensiva/diuretika) og væskestatus",
+            "explanation": "Riktig! Ortostatisk hypotensjon defineres som systolisk BT-fall ≥ 20 mmHg eller diastolisk fall ≥ 10 mmHg innen 3 minutter etter oppreising. Det er en svært vanlig, behandlingsbar årsak til fall hos eldre."
+          },
+          {
+            "label": "D",
+            "text": "Ortostatisk blodtrykk måles kun hvis pasienten har diabetes type 1",
+            "explanation": "Feil. Ortostatisk blodtrykksmåling er en sentral del av fallutredning hos eldre."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-07-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "07 Geriatri",
+        "subtopic": "Funksjon, skrøpelighet og delirium",
+        "type": "short",
+        "title": "PADL/IADL, Clinical Frailty Scale (CFS) og 4AT ved delirium",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 82 år gammel mann innlegges med akutt funksjonssvikt etter å ha falt hjemme.\n\na) Forklar forskjellen mellom PADL og IADL, og hvordan disse brukes for å skåre Clinical Frailty Scale (CFS) – samt hva slags vurdering du skal gjøre to uker tilbake i tid.\nb) Hva er 4AT, og hvilke fire elementer inngår i verktøyet for å oppdage delirium?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) PADL, IADL og Clinical Frailty Scale (CFS)",
+            "points": "2 p",
+            "bullets": [
+              "PADL (personnær ADL): Grunnleggende egenomsorg som påkledning, bading/hygiene, toalettbesøk, forflytning og spising.",
+              "IADL (instrumentell ADL): Mer komplekse hverdagsaktiviteter som innkjøp, matlaging, medisinadministrasjon, økonomi og transport.",
+              "CFS (1–9) vurderer pasientens habituell skrøpelighet slik funksjonsnivået var ca. 2 uker FØR den akutte sykdommen (ikke midt i akuttfasen), og brukes til å tilpasse utredning, behandling og rehabilitering."
+            ]
+          },
+          {
+            "heading": "b) 4AT for screening av delirium",
+            "points": "2 p",
+            "bullets": [
+              "4AT er et raskt (< 2 min) validert screeningverktøy for delirium og kognitiv svikt (skår ≥ 4 taler sterkt for delirium).",
+              "De fire elementene: (1) Årvåkenhet/våkenhetsgrad, (2) AMT4 (alder, fødselsdato, sted, nåværende år), (3) Oppmerksomhet (si årets måneder baklengs fra desember), (4) Akutt endring eller fluktuerende forløp (ofte via komparentopplysninger)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-08-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "08 Hematologi",
+        "subtopic": "Hemostase og VTE",
+        "type": "mcq",
+        "title": "Primær vs. sekundær hemostasedefekt og blødningsfenotype",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 36 år gammel kvinne oppsøker lege med nyoppståtte punktformede, ikke-avblekbare hudblødninger på leggene (petekkier), hyppig neseblødning og kraftige menstruasjonsblødninger. Hvilken del av hemostasen er mest sannsynlig affisert?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Isolert mangel på vitamin B12",
+            "explanation": "Feil. Selv om alvorlig B12-mangel kan gi pancytopeni, er det primære prinsippet som testes her sammenhengen mellom mukokutane blødninger/petekkier og primær hemostase."
+          },
+          {
+            "label": "B",
+            "text": "Sekundær hemostase (hemofili A – faktor VIII-mangel) – gir utelukkende petekkier uten dype blødninger",
+            "explanation": "Feil. Hemofili A/B (sekundær hemostasedefekt) gir typisk dype blødninger i ledd og muskler samt forsinket reblødning, sjelden petekkier."
+          },
+          {
+            "label": "C",
+            "text": "Fibrinolysehemming – gir kun dyp venetrombose",
+            "explanation": "Feil. Pasienten presenterer med en klassisk mukokutan blødningsfenotype, ikke trombose."
+          },
+          {
+            "label": "D",
+            "text": "Primær hemostase (trombocytopeni, trombocyttfunksjonsdefekt eller von Willebrands sykdom) – kjennetegnes av mukokutane blødninger (petekkier, ekkymoser, slimhinneblødning)",
+            "explanation": "Riktig! Defekter i primær hemostase (blodplater / vWF) gir typisk umiddelbare overfladiske hud- og slimhinneblødninger (petekkier, epistaksis, menoragi), mens sekundær hemostasedefekt (koagulasjonsfaktormangel) gir dype ledd- (hemartros) og muskelblødninger."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "med6-08-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "08 Hematologi",
+        "subtopic": "Venøs tromboembolisme (VTE)",
+        "type": "short",
+        "title": "Diagnostisk utredning av mistenkt DVT/lungeemboli og koagulasjonsprøver",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 56 år gammel mann kommer til akuttmottaket med akutt dyspné og brystsmerter 10 dager etter en kneoperasjon.\n\na) Beskriv trinnvis hvordan klinisk sannsynlighetsvurdering (f.eks. Wells-skår) kombineres med D-dimer og bildediagnostikk ved mistanke om lungeemboli (LE).\nb) Hva er de viktigste hovedgruppene av antikoagulasjonsmidler ved VTE (DOAK, LMWH, warfarin), og hvilke grunnleggende koagulasjonsprøver påvirkes av henholdsvis warfarin og ufraksjonert heparin?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Diagnostisk algoritme ved mistenkt LE",
+            "points": "2 p",
+            "bullets": [
+              "Gjør alltid klinisk pretest-sannsynlighetsvurdering (Wells-skår eller Geneva-skår) FØR rekvirering av D-dimer.",
+              "Lav/moderat sannsynlighet + negativ (aldersjustert) D-dimer utelukker LE med høy sikkerhet (høy sensitivitet / høy NPV). Positiv D-dimer → CT-angiografi av lungearteriene (CT-thorax m/LE-protokoll).",
+              "Høy klinisk sannsynlighet: Gå direkte til CT-angiografi (ikke bruk D-dimer for å utelukke LE; vurder oppstart antikoagulasjon i påvente av bilde ved høy mistanke)."
+            ]
+          },
+          {
+            "heading": "b) Antikoagulasjon og koagulasjonsprøver",
+            "points": "2 p",
+            "bullets": [
+              "Hovedgrupper: DOAK (f.eks. apiksaban, rivaroksaban, dabigatran – ofte førstevalg ved ukomplisert VTE), lavmolekylært heparin (LMWH, s.c. – bl.a. ved graviditet/visse krefttyper/akutt oppstart) og warfarin (vitamin K-antagonist – bl.a. ved mekanisk hjerteklaff eller alvorlig nyresvikt).",
+              "Koagulasjonsprøver: Warfarin forlenger INR (PT – ekstrinsisk/felles vei), mens ufraksjonert heparin forlenger APTT (intrinsisk/felles vei)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-09-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "09 Infeksjonsmedisin",
+        "subtopic": "Kroniske bakterielle infeksjoner",
+        "type": "mcq",
+        "title": "Diagnostikk og behandling av erythema migrans (tidlig borreliose)",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 41 år gammel kvinne oppsøker fastlegen i juli med et 8 cm stort, rødt, ringformet utslett på låret som gradvis har utvidet seg over 10 dager etter et flåttbitt. Hun er ellers i god form. Hva er riktig diagnostikk og behandling?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Erythema migrans er en ren klinisk diagnose – start direkte med peroral fenoksymetylpenicillin (eller amoksicillin/doksycyklin) uten å ta borrelia-serologi",
+            "explanation": "Riktig! Et ekspanderende utslett > 5 cm etter flåttbitt er diagnostisk for erythema migrans (lokalisert borreliose). Behandles direkte med penicillin V (eller doksycyklin ved penicillinallergi/nevroborreliose) uten serologisk testing."
+          },
+          {
+            "label": "B",
+            "text": "Ta borrelia-serologi (IgM/IgG) og avvent antibiotika i 2 uker til prøvesvaret foreligger",
+            "explanation": "Feil. Antistoffer dannes ofte først etter flere uker, så serologi er ofte falskt negativ ved erythema migrans – og serologi skal IKKE tas for å stille diagnosen."
+          },
+          {
+            "label": "C",
+            "text": "Gi intravenøst vankomycin i 4 uker på sykehus",
+            "explanation": "Feil. Ukomplisert erythema migrans behandles poliklinisk med smalspektret peroral antibiotika (typisk 10–14 dager)."
+          },
+          {
+            "label": "D",
+            "text": "Ingen behandling er nødvendig fordi borreliose alltid går over av seg selv uten senkomplikasjoner",
+            "explanation": "Feil. Ubehandlet borreliose kan spre seg og gi nevroborreliose, borreliaartritt eller karditt."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-09-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "09 Infeksjonsmedisin",
+        "subtopic": "Virale infeksjoner",
+        "type": "mcq",
+        "title": "Tolkning av hepatitt B-serologi",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En pasient screenes for virushepatitt og får følgende prøvesvar: HBsAg negativ, anti-HBs positiv (høy titer) og anti-HBc negativ. Hvordan tolker du dette serologiske mønsteret?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Akutt hepatitt B-infeksjon",
+            "explanation": "Feil. Ved akutt infeksjon er HBsAg positiv og anti-HBc IgM positiv."
+          },
+          {
+            "label": "B",
+            "text": "Immunitet etter hepatitt B-vaksinasjon",
+            "explanation": "Riktig! Hepatitt B-vaksinen inneholder kun overflateantigenet (HBsAg), så vaksinerte utvikler isolert anti-HBs (uten anti-HBc og med negativ HBsAg)."
+          },
+          {
+            "label": "C",
+            "text": "Immunitet etter gjennomgått naturlig hepatitt B-infeksjon",
+            "explanation": "Feil. Etter naturlig gjennomgått infeksjon er BÅDE anti-HBs OG anti-HBc positive."
+          },
+          {
+            "label": "D",
+            "text": "Kronisk hepatitt B-bærerstatus",
+            "explanation": "Feil. Kronisk infeksjon kjennetegnes av vedvarende positiv HBsAg (> 6 mnd) og positiv anti-HBc."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-09-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "09 Infeksjonsmedisin",
+        "subtopic": "Hud-/bløtdelsinfeksjoner og parasitter",
+        "type": "short",
+        "title": "Erysipelas vs. nekrotiserende bløtdelsinfeksjon og parasittbegreper",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Skille klinisk mellom ukomplisert erysipelas og mistenkt nekrotiserende bløtdelsinfeksjon (nekrotiserende fasciitt), inkludert mikrobiologisk etiologi og hastegrad/behandling.\nb) Definer begrepene hovedvert (endelig vert), mellomvert og vektor med malaria som eksempel.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Erysipelas vs. nekrotiserende bløtdelsinfeksjon",
+            "points": "2,5 p",
+            "bullets": [
+              "Erysipelas: Skarpt avgrenset, varmt, rødt, hevet huderytem (ofte legg/ansikt), akutt feber; skyldes oftest beta-hemolytiske streptokokker (gruppe A/C/G). Behandles med smalspektret penicillin.",
+              "Nekrotiserende bløtdelsinfeksjon (ofte GAS eller polymikrobiell): Ekstreme smerter ute av proporsjon med hudfunn, rask spredning, blemmer/hemoragiske bullae, livid misfarging, krepitasjon og rask sepsis/sjokkutvikling. Krever ØYEBLIKKELIG kirurgisk eksplorasjon/revisjon (kildekontroll) + bredspektret i.v. antibiotika (penicillin/meropenem + klindamycin for toksinhemming)."
+            ]
+          },
+          {
+            "heading": "b) Vert, mellomvert og vektor (malaria)",
+            "points": "1,5 p",
+            "bullets": [
+              "Vektor: Organisme som overfører parasitten mellom verter (Anopheles-mygg ved malaria).",
+              "Hovedvert (endelig vert): Verten der parasittens kjønnede formering skjer (Anopheles-myggen ved malaria!).",
+              "Mellomvert: Verten der parasittens ukjønnede formering/larvestadier skjer (mennesket ved malaria – lever- og erytrocyttfasen)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-10-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "10 Kardiologi",
+        "subtopic": "Diagnostikk og hjertesvikt",
+        "type": "mcq",
+        "title": "Bruk av NT-proBNP og ekkokardiografi ved mistenkt hjertesvikt",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 72 år gammel kvinne oppsøker fastlegen med 3 måneders økende anstrengelsesdyspné og bilaterale ankelødemer. NT-proBNP er tydelig forhøyet (1850 ng/L) og EKG viser venstre grenblokk. Hva er den viktigste neste undersøkelsen for å stille hjertesviktdiagnosen og bestemme behandlingsstrategi?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Arteriell blodgass er tilstrekkelig for å skille HFrEF fra HFpEF",
+            "explanation": "Feil. Blodgass kan ikke måle ejeksjonsfraksjon eller hjerteklafffunksjon."
+          },
+          {
+            "label": "B",
+            "text": "Kun gjentatt måling av troponin uten bildediagnostikk",
+            "explanation": "Feil. Troponin alene kartlegger ikke ejeksjonsfraksjon eller klaffefeil."
+          },
+          {
+            "label": "C",
+            "text": "Transtorakal ekkokardiografi for å vurdere venstre ventrikkels ejeksjonsfraksjon (LVEF – HFrEF vs. HFpEF), klaffefeil og strukturell hjertesykdom",
+            "explanation": "Riktig! NT-proBNP er en svært sensitiv regel-ut-test (høy negativ prediktiv verdi), mens ekkokardiografi er nøkkelundersøkelsen for å bekrefte diagnosen, klassifisere LVEF (avgjørende for medikamentvalg) og påvise klaffesykdom."
+          },
+          {
+            "label": "D",
+            "text": "Ingen videre utredning – forhøyet NT-proBNP er spesifikt nok til å utelukke klaffefeil",
+            "explanation": "Feil. NT-proBNP kan være forhøyet ved mange tilstander (klaffefeil, atrieflimmer, nyresvikt, alder), og ekkokardiografi er obligatorisk."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-10-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "10 Kardiologi",
+        "subtopic": "Kardiovaskulær utredning",
+        "type": "short",
+        "title": "Strukturert utredning av synkope og kardiovaskulær risikovurdering",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 65 år gammel mann oppsøker lege etter et kortvarig bevissthetstap (synkope) mens han gikk raskt i motbakke.\n\na) Nevn tre «røde flagg» i anamnese/EKG ved synkope som gir sterk mistanke om kardiogen synkope og krever rask utredning/innleggelse.\nb) Hvilke sentrale modifiserbare risikofaktorer inngår i en samlet kardiovaskulær risikovurdering (f.eks. NORRISK 2)?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Røde flagg for kardiogen synkope",
+            "points": "2 p",
+            "bullets": [
+              "Synkope under fysisk anstrengelse eller i liggende stilling (tenk aortastenose, arytmi, hypertrofisk kardiomyopati).",
+              "Forutgående hjertebank eller brystsmerter, eller synkope helt uten prodromer («drop attack» med skade).",
+              "Kjent strukturell hjertesykdom/hjertesvikt, familiehistorie med plutselig uforklarlig død hos unge, ny systolisk bilyd eller patologisk EKG (AV-blokk, grenblokk, forlenget QT, tegn til iskemi/arytmi)."
+            ]
+          },
+          {
+            "heading": "b) Modifiserbare kardiovaskulære risikofaktorer",
+            "points": "2 p",
+            "bullets": [
+              "Røyking (sterk enkeltfaktor), hypertensjon (systolisk BT), dyslipidemi (totalkolesterol/LDL/HDL).",
+              "Diabetes mellitus, fysisk inaktivitet, ugunstig kosthold og abdominal overvekt (i tillegg til ikke-modifiserbare faktorer som alder, kjønn og arv)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-11-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "11 Karkirurgi",
+        "subtopic": "AAI og kronisk PAD",
+        "type": "mcq",
+        "title": "Måling og tolkning av ankel-arm-indeks (AAI) etter ESVS 2024",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Du måler ankel-arm-indeks (AAI) med håndholdt Doppler hos en 67 år gammel mann med langvarig diabetes type 2 og fotsår. Høyeste systoliske armtrykk er 140 mmHg, og ankeltrykket på høyre ben er 220 mmHg (AAI = 1,57). Hvordan skal du tolke dette resultatet?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Helt normal og utmerket blodsirkulasjon – PAD kan utelukkes sikkert",
+            "explanation": "Feil. En AAI ≥ 1,40 skyldes stive, forkalkede, ikke-komprimerbare arterier (mediesklerose, svært vanlig ved diabetes og nyresvikt) og utelukker IKKE PAD!"
+          },
+          {
+            "label": "B",
+            "text": "AAI skal beregnes med laveste ankeltrykk delt på laveste armtrykk",
+            "explanation": "Feil. AAI beregnes som høyeste ankeltrykk (av a. dorsalis pedis og a. tibialis posterior) delt på høyeste systoliske armtrykk (av høyre og venstre a. brachialis)."
+          },
+          {
+            "label": "C",
+            "text": "Bevis på akutt dyp venetrombose",
+            "explanation": "Feil. AAI vurderer arteriell sirkulasjon, ikke venøs trombose."
+          },
+          {
+            "label": "D",
+            "text": "Ikke-komprimerbare (forkalkede) kar – AAI er ikke diagnostisk, og pasienten må utredes videre med tåtrykk / tå-arm-indeks (TBI < 0,70 er patologisk)",
+            "explanation": "Riktig! Etter ESVS 2024 er AAI 0,91–1,39 normalt, ≤ 0,90 forenlig med PAD, ≤ 0,50 kritisk PAD, og ≥ 1,40 tegn på ikke-komprimerbare kar som krever tåtrykk/TBI for å vurdere sirkulasjonen."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "med6-11-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "11 Karkirurgi",
+        "subtopic": "Aneurismesykdom og akutt iskemi",
+        "type": "mcq",
+        "title": "Poplitealaneurisme, AAA og ekte vs. pseudoaneurisme",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 72 år gammel mann (storrøyker) har en pulserende oppfylning i høyre knehase (poplitealaneurisme). Hvilken komplikasjon truer først og fremst underekstremiteten ved poplitealaneurisme, og hvilken tilleggsundersøkelse anbefales alltid (ESVS 2024)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Trombose og distal embolisering med fare for akutt ekstremitetsiskemi – og pasienten skal alltid undersøkes med ultralyd for abdominalt aortaaneurisme (AAA) og kontralateralt poplitealaneurisme",
+            "explanation": "Riktig! Poplitealaneurismer truer primært benet gjennom trombose/embolisering, er ofte bilaterale og opptrer hyppig sammen med AAA (≥ 30 mm) – pasienter med perifert aneurisme skal derfor undersøkes for AAA (og omvendt)."
+          },
+          {
+            "label": "B",
+            "text": "Ruptur med fatal blødning er nesten alltid eneste problem – ingen andre kar trenger å undersøkes",
+            "explanation": "Feil. I motsetning til AAA er det trombose og distal embolisering (akutt iskemi) – ikke ruptur – som er hovedrisikoen ved poplitealaneurisme."
+          },
+          {
+            "label": "C",
+            "text": "Poplitealaneurismer er alltid ufarlige pseudoaneurismer etter venepunksjon",
+            "explanation": "Feil. Pseudoaneurisme oppstår typisk i a. femoralis etter arteriell kateterpunksjon (mangler alle tre karveggslagene), mens poplitealaneurisme oftest er et ekte aneurisme."
+          },
+          {
+            "label": "D",
+            "text": "Tilstanden behandles utelukkende med kompresjonsstrømpe",
+            "explanation": "Feil. Kompresjonsstrømpe behandler ikke arterielle aneurismer og kan forverre iskemi."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-11-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "11 Karkirurgi",
+        "subtopic": "Kronisk PAD, akutt iskemi og AAA",
+        "type": "short",
+        "title": "Fontaine-klassifikasjon, «de 6 P-ene» og rupturert abdominalt aortaaneurisme",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 5,
+        "prompt": "a) Gjør rede for Fontaine-klassifikasjonen (stadium I–IV) ved kronisk perifer arteriell sykdom (PAD), og nevn hvilke funn som definerer kronisk ekstremitetstruende iskemi (CLTI).\nb) List opp «de 6 P-ene» ved akutt ekstremitetsiskemi, og beskriv typisk klinisk presentasjon ved rupturert abdominalt aortaaneurisme (AAA) samt hvorfor begge er øyeblikkelig hjelp.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Fontaine-klassifikasjon og CLTI",
+            "points": "2 p",
+            "bullets": [
+              "Stadium I: Asymptomatisk PAD. Stadium II: Claudicatio intermittens (gangsmerter som gir seg i hvile; IIa > 200 m, IIb < 200 m).",
+              "Stadium III: Iskemiske hvilesmerter (ofte nattlige i forfot, lindres ved å henge benet over sengekanten). Stadium IV: Iskemisk sår (som ikke gror > 2 uker) eller gangren.",
+              "CLTI (kronisk ekstremitetstruende iskemi) tilsvarer stadium III–IV og krever henvisning til karkirurg for revaskularisering for å redde ekstremiteten."
+            ]
+          },
+          {
+            "heading": "b) De 6 P-ene og rupturert AAA",
+            "points": "3 p",
+            "bullets": [
+              "De 6 P-ene ved akutt ekstremitetsiskemi (< 2 uker, oftest emboli fra atrieflimmer eller trombose): Pain (smerte), Pallor (blekhet), Pulselessness (pulsløshet), Poikilotermi (kaldhet), Parestesi (nummenhet), Paralyse (lammelse). Tidskritisk øyeblikkelig hjelp – nerve/muskel går i nekrose innen få timer uten revaskularisering.",
+              "Rupturert AAA (diameter ≥ 30 mm definerer AAA): Plutselige sterke buk- eller ryggsmerter, hypotensjon/sjokk (ev. synkope og pulserende oppfylning i buken). Svært høy dødelighet – krever øyeblikkelig karkirurgisk kontakt/behandling."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-12-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "12 Kommunikasjonskurs",
+        "subtopic": "Kommunikasjon via tolk",
+        "type": "mcq",
+        "title": "Prinsipper for profesjonell og pasientsikker kommunikasjon gjennom tolk",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 68 år gammel pasient som kun snakker somali møter på poliklinikken for å få beskjed om en nyoppdaget kreftdiagnose. Pasientens 15 år gamle datter tilbyr seg å tolke. Hva er faglig og juridisk riktig håndtering?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "La den 15 år gamle datteren tolke for å spare tid og penger",
+            "explanation": "Feil. Barn skal ALDRI brukes som tolk i helsetjenesten (forbudt etter tolkeloven § 4, unntatt absolutte nødssituasjoner), og pårørende er ikke kvalifiserte, nøytrale tolker."
+          },
+          {
+            "label": "B",
+            "text": "Bestill kvalifisert tolk (oppmøte- eller video-/telefontolk), snakk direkte til pasienten (ikke til tolken), bruk korte og tydelige setninger og sjekk pasientens forståelse",
+            "explanation": "Riktig! Helsepersonell har plikt til å bruke kvalifisert tolk når språket ikke strekker til for forsvarlig helsehjelp. Legen skal henvende seg direkte i «du»-form til pasienten, unngå sjargong og gi tid til pauser og spørsmål."
+          },
+          {
+            "label": "C",
+            "text": "Snakk i tredje person til tolken («Si til henne at hun har kreft») og unngå øyekontakt med pasienten",
+            "explanation": "Feil. Legen skal alltid ha blikkontakt med og snakke direkte til pasienten for å bevare relasjon og respekt."
+          },
+          {
+            "label": "D",
+            "text": "Skriv kun et brev på norsk med medisinske fagtermer og send pasienten hjem",
+            "explanation": "Feil. Pasienten har rett til tilpasset informasjon på et språk hun forstår (PBRL § 3-5)."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-12-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "12 Kommunikasjonskurs",
+        "subtopic": "Alvorlige beskjeder og åpenhet om feil",
+        "type": "short",
+        "title": "Formidling av alvorlig beskjed, samvalg og håndtering av feil",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Beskriv sentrale prinsipper for en empatisk og strukturert samtale når du skal formidle en alvorlig beskjed (f.eks. en kreftdiagnose) til en pasient.\nb) Hvordan bør du som lege kommunisere dersom det har skjedd en uønsket hendelse / feil i pasientbehandlingen?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Formidling av alvorlig beskjed",
+            "points": "2 p",
+            "bullets": [
+              "Forberedelse og rammer: Uforstyrret rom, god tid, avklar hvem pasienten ønsker å ha med (pårørende) og utforsk hva pasienten allerede vet/tenker.",
+              "Gi et kort varselskudd før selve hovedbudskapet, lever beskjeden tydelig og uten vanskelig medisinsk sjargong, og gi rom for stillhet.",
+              "Møt og valider pasientens emosjonelle reaksjoner med empati før du gir mye ny informasjon; avslutt med oppsummering, konkret plan for neste steg og åpenhet for spørsmål."
+            ]
+          },
+          {
+            "heading": "b) Kommunikasjon om feil / uønskede hendelser",
+            "points": "2 p",
+            "bullets": [
+              "Vær åpen, ærlig og uforbeholdent beklagende overfor pasienten/pårørende (pasienten har også rett til informasjon etter PBRL § 3-2) – unngå å bortforklare eller skylde på andre.",
+              "Forklar konkret hva som har skjedd, hvilke konsekvenser det har og hva som gjøres nå for å ivareta pasienten, samt hvordan hendelsen meldes i avvikssystemet for læring og pasientsikkerhet."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-13-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "13 Lungemedisin",
+        "subtopic": "Lungekreft og tuberkulose",
+        "type": "mcq",
+        "title": "Småcellet (SCLC) vs. ikke-småcellet lungekreft (NSCLC) og behandlingsprinsipper",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 66 år gammel storrøyker utredes for hoste, hemoptyse og 6 kg vekttap. CT thorax og bronkoskopibiopsi viser ikke-småcellet lungekreft (adenokarsinom) i tidlig stadium (T1bN0M0). Hvilket utsagn om utredning og behandling av lungekreft er riktig?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Lungekreft gir aldri paraneoplastiske syndromer eller hemoptyse",
+            "explanation": "Feil. Hemoptyse er et klassisk alarmsymptom, og særlig SCLC gir ofte paraneoplastiske syndromer (f.eks. SIADH, ektopisk ACTH)."
+          },
+          {
+            "label": "B",
+            "text": "Småcellet lungekreft behandles nesten alltid med kun kirurgi uten kjemoterapi",
+            "explanation": "Feil. SCLC har som regel mikrometastaser allerede ved diagnosetidspunktet og behandles primært med kjemoterapi (+ stråling/immunterapi)."
+          },
+          {
+            "label": "C",
+            "text": "Tidlig stadium ikke-småcellet lungekreft (NSCLC) vurderes primært for kurativ kirurgi (eller stereotaktisk strålebehandling ved inoperabilitet), mens småcellet lungekreft (SCLC) nesten alltid er systemisk ved diagnose og behandles primært med kjemoterapi (+ ev. stråling/immunterapi)",
+            "explanation": "Riktig! NSCLC (ca. 85 %) i tidlig stadium kan kureres med kirurgisk reseksjon (eller SBRT); ved avansert NSCLC gjøres molekylærgenetisk testing (EGFR, ALK m.fl.) og PD-L1 for målrettet behandling/immunterapi. SCLC (~15 %) vokser svært raskt og behandles nesten alltid med kjemo-/stråle-/immunterapi."
+          },
+          {
+            "label": "D",
+            "text": "Molekylær testing (EGFR/ALK) og PD-L1 har ingen betydning for valg av behandling ved avansert lungekreft",
+            "explanation": "Feil. Målrettet behandling (tyrosinkinasehemmere) og immunterapi (sjekkpunkthemmere) har revolusjonert behandlingen av avansert NSCLC."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-13-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "13 Lungemedisin",
+        "subtopic": "Lungetuberkulose og røntgen thorax",
+        "type": "short",
+        "title": "Lungetuberkulose – klinikk, smittevern/diagnostikk og behandlingsprinsipper",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 33 år gammel pasient som nylig flyttet til Norge fra et høyendemisk område har hatt produktiv hoste i 6 uker, nattesvette, subfebrilitet og vekttap. Røntgen thorax viser en kavernøs fortetning i høyre overlapp.\n\na) Hvordan sikrer du den mikrobiologiske diagnosen ved mistanke om smittsom lungetuberkulose, og hvilket umiddelbart smitteverntiltak gjelder?\nb) Gjør kort rede for hovedprinsippene ved medikamentell behandling av ukomplisert lungetuberkulose (varighet og hvorfor flere medikamenter kombineres).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Diagnostikk og smittevern",
+            "points": "2 p",
+            "bullets": [
+              "Smittevern: Luftsmitteisolering (undertrykksrom, åndedrettsvern FFP3 for personale, kirurgisk munnbind på pasient under transport) inntil smittefare er avklart/opphevet.",
+              "Mikrobiologi: Indusert ekspektorat (3 prøver) til direkte mikroskopi (syrefaste staver – vurderer smittsomhet), PCR (rask påvisning av M. tuberculosis + rifampicinresistens) og dyrkning (gullstandard + full resistensbestemmelse). IGRA/Mantoux påviser kun latent/tidligere eksponering, ikke aktiv sykdom alene."
+            ]
+          },
+          {
+            "heading": "b) Behandlingsprinsipper ved lungetuberkulose",
+            "points": "2 p",
+            "bullets": [
+              "Kombinasjonsbehandling for å hindre resistensutvikling: Standard 6 måneders kur – 2 måneder intensivfase med 4 medikamenter (isoniazid, rifampicin, pyrazinamid, etambutol) etterfulgt av 4 måneder med 2 medikamenter (isoniazid + rifampicin).",
+              "Tett oppfølging av etterlevelse (DOT – direkte observert terapi), bivirkningskontroll (levertoksisitet, nevropati → pyridoksin/vit B6, synsnerve ved etambutol) og meldeplikt til MSIS/kommuneoverlege for smittesporing."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-14-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "14 Medisinsk biokjemi",
+        "subtopic": "Preanalytiske feilkilder og prøverør",
+        "type": "mcq",
+        "title": "Preanalytisk feilkilde – pseudohyperkalemi og valg av blodprøverør",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En symptomfri pasient med normal nyrefunksjon får målt serum-kalium 6,4 mmol/L på et legekontor der blodprøven sto i 6 timer før sentrifugering (og prøven var lett hemolysert). EKG er helt normalt. Hva er den mest sannsynlige forklaringen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Alvorlig akutt nyresvikt som krever umiddelbar dialyse uten kontrollprøve",
+            "explanation": "Feil. Normal nyrefunksjon, helt normalt EKG og lang henstand/hemolyse taler sterkt for en preanalytisk feilkilde."
+          },
+          {
+            "label": "B",
+            "text": "Hemolyse senker alltid kaliumverdien kraftig",
+            "explanation": "Feil. Hemolyse ØKER kalium (og LD/ASAT) kraftig."
+          },
+          {
+            "label": "C",
+            "text": "EDTA-røret ble tatt først og fjernet alt kalium fra blodet",
+            "explanation": "Feil. EDTA-rør inneholder kaliumsalter (K2/K3-EDTA) – kontaminasjon fra EDTA-rør gir falskt HØY kalium og falskt svært LAV kalsium!"
+          },
+          {
+            "label": "D",
+            "text": "Pseudohyperkalemi pga. lekkasje av intracellulært kalium fra erytrocytter ved hemolyse, lang stase/knytting av neve eller forsinket sentrifugering – kontroller med ny prøve uten stase",
+            "explanation": "Riktig! Erytrocytter inneholder svært høye konsentrasjoner kalium (~150 mmol/L). Hemolyse, lang henstand før sentrifugering (særlig kaldt), kraftig stase eller forurensning fra EDTA-rør (kalium-EDTA!) gir falskt forhøyet kalium (pseudohyperkalemi)."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "med6-14-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "14 Medisinsk biokjemi",
+        "subtopic": "Diagnostiske tester og ROC-kurve",
+        "type": "mcq",
+        "title": "Kritisk differanse (RCV), biologisk variasjon og ROC-kurve",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvordan tolker du en ROC-kurve (Receiver Operating Characteristic) når du sammenligner to ulike biomarkører for samme sykdom?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Kurven viser sensitivitet (y-akse) mot 1 − spesifisitet / falsk-positiv-rate (x-akse) ved ulike grenseverdier; jo større areal under kurven (AUC nærmere 1,0), desto bedre diagnostisk evne har testen",
+            "explanation": "Riktig! ROC-kurven illustrerer avveiningen mellom sensitivitet og spesifisitet på tvers av alle mulige cut-off-verdier. En ideell test går opp i øvre venstre hjørne med AUC = 1,0."
+          },
+          {
+            "label": "B",
+            "text": "Jo nærmere diagonalen (AUC = 0,5) kurven ligger, desto bedre skiller testen mellom syke og friske",
+            "explanation": "Feil. AUC = 0,5 tilsvarer ren gjetting (myntkast) og betyr at testen ikke har diagnostisk verdi."
+          },
+          {
+            "label": "C",
+            "text": "ROC-kurven viser kun pasientens alder mot vekt",
+            "explanation": "Feil. ROC-kurven måler en diagnostisk tests diskriminerende evne (sensitivitet vs. 1 − spesifisitet)."
+          },
+          {
+            "label": "D",
+            "text": "Hvis to prøvesvar på samme pasient ligger innenfor referanseområdet, er det alltid en sikker klinisk endring",
+            "explanation": "Feil. For å avgjøre om en endring mellom to målinger hos samme pasient er reell (og ikke kun biologisk + analytisk variasjon), brukes kritisk differanse (RCV)."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-14-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "14 Medisinsk biokjemi",
+        "subtopic": "Organspesifikk biokjemi",
+        "type": "short",
+        "title": "Biokjemisk utredning av hyperkalsemi og myelomatose",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 71 år gammel kvinne oppsøker lege med ryggsmerter, slapphet og tørste. Blodprøver viser Hb 9,6 g/dL, kreatinin 168 µmol/L, korrigert/fritt kalsium tydelig forhøyet og høy SR (88 mm).\n\na) Hvordan skiller du biokjemisk mellom de to vanligste årsakene til hyperkalsemi (primær hyperparatyreoidisme vs. malignitet) ved hjelp av PTH?\nb) Hvilke sentrale biokjemiske analyser rekvirerer du ved mistanke om myelomatose, og hva står huskeregelen CRAB for?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Hyperkalsemi og PTH",
+            "points": "2 p",
+            "bullets": [
+              "Mål fritt/ionisert kalsium (eller albuminkorrigert kalsium) og intakt PTH samtidig.",
+              "Forhøyet (eller upassende normal) PTH ved hyperkalsemi → primær hyperparatyreoidisme (ofte lav/lav-normal fosfat).",
+              "Lav/supprimert PTH ved hyperkalsemi → ikke-PTH-mediert årsak, først og fremst malignitet (PTHrP, osteolytiske metastaser/myelomatose) eller granulomatøs sykdom/vitamin D-intoksikasjon."
+            ]
+          },
+          {
+            "heading": "b) Biokjemi ved myelomatose og CRAB",
+            "points": "2 p",
+            "bullets": [
+              "Biokjemi: Serum-proteinelektroforese + immunfiksasjon (påvisning av monoklonal M-komponent), frie lette immunglobulinkjeder i serum (kappa/lambda + ratio), samt evt. urin-elektroforese (Bence Jones-protein), i tillegg til Hb, kreatinin, kalsium og SR.",
+              "CRAB-kriterier (organskade ved myelomatose): C = Calcium (hyperkalsemi), R = Renal failure (nyresvikt), A = Anemia (anemi), B = Bone lesions (osteolytiske skjelettlesjoner/patologiske frakturer)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-15-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "15 Nefrologi",
+        "subtopic": "Urinfunn og glomerulær sykdom",
+        "type": "mcq",
+        "title": "Skille mellom glomerulær og ikke-glomerulær hematuri/proteinuri",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 32 år gammel mann får påvist 3+ blod og 3+ protein på urinstiks, forhøyet urin-albumin/kreatinin-ratio (u-AKR 240 mg/mmol), stigende kreatinin og nyoppstått hypertensjon og ødemer. Urinmikroskopi viser dysmorfe erytrocytter og erytrocyttsylindere. Hva tyder funnene sterkt på?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ukomplisert nedre urinveisinfeksjon (cystitt)",
+            "explanation": "Feil. Dysmorfe erytrocytter, erytrocyttsylindere, kraftig albuminuri og nyoppstått hypertensjon/kreatininstigning peker mot glomerulær sykdom, ikke cystitt."
+          },
+          {
+            "label": "B",
+            "text": "Glomerulær sykdom / nefrittisk syndrom (glomerulonefritt) – krever rask nefrologisk vurdering",
+            "explanation": "Riktig! Erytrocyttsylindere, dysmorfe røde blodceller (formet under passasje gjennom skadet glomerulær basalmembran), markert albuminuri (u-AKR) og hypertensjon/ødemer er kardinalsymptomer på glomerulonefritt."
+          },
+          {
+            "label": "C",
+            "text": "Nyrestein i distale ureter uten nyreparenkymskade",
+            "explanation": "Feil. Nyrestein gir ikke-glomerulær hematuri (normale/isomorfe erytrocytter uten sylindere og uten kraftig albuminuri)."
+          },
+          {
+            "label": "D",
+            "text": "Isolert ortostatisk proteinuri uten klinisk betydning",
+            "explanation": "Feil. Ortostatisk proteinuri er benign, forekommer hos unge i stående stilling og gir ikke hematuri, sylindere, hypertensjon eller kreatininstigning."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-15-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "15 Nefrologi",
+        "subtopic": "Kronisk nyresykdom og trygg legemiddelbruk",
+        "type": "short",
+        "title": "Utredning av kronisk nyresykdom (CKD) og legemiddelsikkerhet ved lav eGFR",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En 69 år gammel pasient med diabetes type 2 og hypertensjon har stabilt redusert eGFR på 34 mL/min/1,73 m² og u-AKR på 45 mg/mmol over 6 måneder.\n\na) Hvordan defineres kronisk nyresykdom (CKD), og hvorfor er måling av både eGFR og urin-albumin/kreatinin-ratio (u-AKR) viktig for risikovurdering og behandling?\nb) Nevn fire viktige legemidler/legemiddelgrupper som enten er nefrotoksiske eller krever spesiell dosejustering/forsiktighet ved nedsatt nyrefunksjon.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Definisjon av CKD, eGFR og u-AKR",
+            "points": "2 p",
+            "bullets": [
+              "CKD defineres som vedvarende nedsatt nyrefunksjon (eGFR < 60 mL/min/1,73 m²) og/eller tegn på nyreskade (f.eks. albuminuri u-AKR ≥ 3 mg/mmol eller strukturell skade) i > 3 måneder.",
+              "Kombinasjonen av eGFR og u-AKR (KDIGO-matrisen) predikerer både progresjon til terminal nyresvikt og kardiovaskulær risiko, og styrer oppstart av nyrebeskyttende behandling (ACE-hemmer/ARB + SGLT2-hemmer, god BT-kontroll)."
+            ]
+          },
+          {
+            "heading": "b) Legemiddelsikkerhet ved lav eGFR",
+            "points": "2 p",
+            "bullets": [
+              "NSAIDs (unngås – reduserer nyreperfusjon/GFR og kan utløse AKI/hyperkalemi).",
+              "Metformin (dosereduksjon ved eGFR 30–45, kontraindisert ved eGFR < 30 grunnet laktacidosefare; pauses ved akutt sykdom).",
+              "Renalt utskilte antibiotika (f.eks. gentamicin – nefrotoksisk/ototoksisk, vankomycin) og antikoagulantia (DOAK – f.eks. dabigatran kontraindisert < 30, andre krever dosejustering).",
+              "Andre sentrale eksempler: litium, digoksin, morfin (aktive metabolitter akkumuleres!), kaliumsparende diuretika/ACE-hemmer (kaliumkontroll) og jodholdig røntgenkontrast."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-16-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "16 Ortopedi",
+        "subtopic": "Rygg og skoliose",
+        "type": "mcq",
+        "title": "Skoliose hos barn/ungdom (Adams test) og lumbal spinal stenose",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 13 år gammel jente kommer til kontroll fordi foreldrene har lagt merke til skjeve skuldre og asymmetrisk midje. Hvilken klinisk undersøkelse er den viktigste enkle testen for å påvise strukturell idiopatisk skoliose?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Lasègues test i ryggleie",
+            "explanation": "Feil. Lasègues test tester isjiasnerverotsirritasjon (prolaps), ikke strukturell skoliose."
+          },
+          {
+            "label": "B",
+            "text": "Lachmans test",
+            "explanation": "Feil. Lachmans test undersøker fremre korsbånd (ACL) i kneet."
+          },
+          {
+            "label": "C",
+            "text": "Adams foroverbøyningstest – pasienten bøyer seg fremover med strake knær mens man ser bakfra etter asymmetrisk ribbeinspukkel (gibbus)",
+            "explanation": "Riktig! Ved strukturell skoliose roterer virvlene slik at man ser en tydelig ensidig ribbeinspukkel/lumbal prominens ved Adams foroverbøyningstest (kan måles med skoliometer; ved mistanke tas stående røntgen totalcolumna og henvises til ortoped)."
+          },
+          {
+            "label": "D",
+            "text": "Phalens test",
+            "explanation": "Feil. Phalens test brukes ved karpaltunnelsyndrom i håndleddet."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-16-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "16 Ortopedi",
+        "subtopic": "Rygg, artrose og fotlidelser",
+        "type": "short",
+        "title": "Spinal stenose vs. vaskulær claudicatio og vanlige fotlidelser",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) En 73 år gammel mann får smerter og tyngdefølelse i begge bein etter 150 meters gange. Hvordan skiller du klinisk mellom nevrogen claudicatio (lumbal spinal stenose) og vaskulær claudicatio (PAD)?\nb) Beskriv kort kjennetegnene ved tre vanlige fotlidelser i MED6: hallux valgus, plantar fascitt og pes planus (plattfot).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Nevrogen vs. vaskulær claudicatio",
+            "points": "2 p",
+            "bullets": [
+              "Nevrogen claudicatio (spinal stenose): Lindres typisk av fleksjon i ryggen (lene seg over handlevogn, sykle, gå i oppoverbakke, sette seg ned), forverres ved ekstensjon (stå rett, gå i nedoverbakke); ofte utstråling/nummenhet og normale fotpulser.",
+              "Vaskulær claudicatio (PAD): Lindres raskt bare av å stoppe helt opp i stående stilling (uavhengig av ryggstilling), forverres i oppoverbakke/sykling (økt muskelarbeid); nedsatte/manglende fotpulser og patologisk AAI ≤ 0,90."
+            ]
+          },
+          {
+            "heading": "b) Vanlige fotlidelser",
+            "points": "2 p",
+            "bullets": [
+              "Hallux valgus: Lateral deviasjon (valgusfeilstilling) av stortåen i MTP-leddet med medial prominens («kul»/pseudoeksostose) og ofte smerter i trange sko.",
+              "Plantar fascitt: Smerter under hælen (medialt på tuber calcanei), klassisk verst ved de første skrittene om morgenen eller etter hvile (igangsettingssmerte).",
+              "Pes planus (plattfot): Avflatet mediale lengdebue (fleksibel plattfot gjenvinner buen ved tåhev / Jack's test, mens rigid plattfot forblir flat og bør utredes for f.eks. tarsal koalisjon)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-17-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "17 Patologi",
+        "subtopic": "Hudpatologi",
+        "type": "mcq",
+        "title": "Viktigste prognostiske histopatologiske faktor ved malignt melanom",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 54 år gammel mann får eksidert en uregelmessig, mørkt pigmentert hudlesjon på ryggen (ABCDE-kriteriene oppfylt), og histopatologi bekrefter kutant malignt melanom. Hvilken mikroskopisk parameter i patologisvaret er den aller viktigste enkeltstående prognostiske faktoren for metastaserisiko og overlevelse (og styrer utvidet eksisjonsmargin og sentinel node)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Pasientens hudfarge rundt lesjonen",
+            "explanation": "Feil. Prognosen ved primært melanom bestemmes først og fremst av histopatologiske tumorfaktorer."
+          },
+          {
+            "label": "B",
+            "text": "Antall hårsekker i preparatet",
+            "explanation": "Feil. Hårsekker har ingen prognostisk betydning for melanom."
+          },
+          {
+            "label": "C",
+            "text": "Lesjonens totale diameter på hudoverflaten i centimeter",
+            "explanation": "Feil. Vertikal invasjonsdybde (Breslow-tykkelse) er langt viktigere prognostisk enn horisontal diameter."
+          },
+          {
+            "label": "D",
+            "text": "Tumortykkelse målt i millimeter fra stratum granulosum til dypeste tumorcelle (Breslow-tykkelse) samt eventuell ulcerasjon",
+            "explanation": "Riktig! Breslow-tykkelse (mm) og forekomst av histologisk ulcerasjon er de viktigste prognostiske faktorene ved lokalisert malignt melanom (inngår direkte i T-stadium i TNM og avgjør bredde på utvidet eksisjon og indikasjon for vaktpostlymfeknutebiopsi)."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "med6-17-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "17 Patologi",
+        "subtopic": "Beinmargspatologi",
+        "type": "mcq",
+        "title": "Akutt leukemi vs. kronisk myeloproliferativ sykdom og myelodysplasi",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 64 år gammel mann utredes for slapphet, blåmerker og hyppige infeksjoner. Blodprøver viser pancytopeni, og beinmargsbiopsi viser hypercellulær marg med 38 % umodne myeloblaster (med Auer-staver). Hvilken hovedgruppe av neoplastisk beinmargssykdom foreligger?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Akutt myelogen leukemi (AML – ≥ 20 % blaster i beinmarg/blod med modningsstopp og fortrengning av normal hematopoese)",
+            "explanation": "Riktig! ≥ 20 % blaster i beinmarg eller perifert blod (og Auer-staver er patognomonisk for myeloblaster) definerer akutt myelogen leukemi (AML), der umodne celler fortrenger normal beinmargsfunksjon og gir anemi, trombocytopeni og nøytropeni."
+          },
+          {
+            "label": "B",
+            "text": "Myelodysplastisk syndrom (MDS) med normal modning uten blasteøkning",
+            "explanation": "Feil. MDS har dysplasi og ineffektiv hematopoese med < 20 % blaster."
+          },
+          {
+            "label": "C",
+            "text": "Jernmangelanemi",
+            "explanation": "Feil. Jernmangelanemi gir ikke 38 % myeloblaster med Auer-staver i beinmargen."
+          },
+          {
+            "label": "D",
+            "text": "Kronisk lymfatisk leukemi (KLL)",
+            "explanation": "Feil. KLL kjennetegnes av opphopning av små, modent utseende B-lymfocytter, ikke myeloblaster med Auer-staver."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-17-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "17 Patologi",
+        "subtopic": "Nefropatologi og hudpatologi",
+        "type": "short",
+        "title": "Nyrepatologi ved diabetes/amyloidose og skille mellom hudtumores",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Beskriv sentrale histopatologiske forandringer i nyrene ved diabetisk nefropati og ved nyreamyloidose (inkludert spesialfarging for amyloid).\nb) Sammenlign kort de tre vanligste maligne hudsvulstene (basalcellekarsinom, plateepitelkarsinom og malignt melanom) med hensyn til opprinnelsescelle og metastaseringspotensial.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Diabetisk nefropati og amyloidose",
+            "points": "2 p",
+            "bullets": [
+              "Diabetisk nefropati: Fortykkelse av glomerulær basalmembran, mesangial ekspansjon og karakteristisk nodulær glomerulosklerose (Kimmelstiel–Wilson-noduli), samt hyalin arteriolosklerose i både afferent og efferent arteriole.",
+              "Amyloidose: Ekstracellulær avleiring av amorft, eosinofilt proteinmateriale i glomeruli og karvegger; farges rødoransje med Kongorødt og gir karakteristisk eplegrønn dobbeltbrytning i polarisert lys."
+            ]
+          },
+          {
+            "heading": "b) De tre vanligste maligne hudsvulstene",
+            "points": "2 p",
+            "bullets": [
+              "Basalcellekarsinom (BCC): Utgår fra basale keratinocytter (vanligst), vokser lokalt infiltrerende/destruktivt (palisadestilte basaloide celler), men metastaserer nesten ALDRI.",
+              "Plateepitelkarsinom (SCC): Utgår fra epidermale keratinocytter (keratinperler/intercellulære broer, ofte fra aktinisk keratose), har et visst metastaseringspotensial (særlig ved dyp vekst/øre/leppe/immunsuppresjon).",
+              "Malignt melanom: Utgår fra melanocytter, har høyt metastaseringspotensial (avhengig av Breslow-tykkelse/ulcerasjon) og står for de fleste hudkreftdødsfall."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-18-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "18 Radiologi",
+        "subtopic": "Abdominal radiologi",
+        "type": "mcq",
+        "title": "Valg av riktig bildediagnostisk modalitet ved abdominale problemstillinger",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilken kombinasjon av klinisk problemstilling og førstevalgs bildediagnostisk modalitet er MEST hensiktsmessig etter MED6-læringsmålene i radiologi?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Mistenkt gallestein → ERCP som første undersøkelse før ultralyd",
+            "explanation": "Feil. ERCP er en invasiv prosedyre med risiko for pankreatitt og skal ikke brukes rent diagnostisk der ultralyd eller MRCP kan brukes."
+          },
+          {
+            "label": "B",
+            "text": "Mistenkt gallestein/akutt kolecystitt → Ultralyd abdomen; mistenkt akutt divertikulitt/fri luft/ileus hos voksen → CT abdomen; kartlegging av galleveier uten intervensjon → MRCP",
+            "explanation": "Riktig! Ultralyd er førstevalg ved galleveissykdom, smerter i øvre høyre kvadrant, hydronefrose og appendisitt hos barn/gravide (ingen stråling). CT (ofte med i.v. kontrast) er førstevalg ved akutt abdomen hos voksne (fri luft, ileus, divertikulitt, abscess, pankreatittkomplikasjoner). MRCP kartlegger galleveier ikke-invasivt (mens ERCP brukes ved behov for intervensjon/prøvetaking)."
+          },
+          {
+            "label": "C",
+            "text": "Mistenkt appendisitt hos 7 år gammelt barn → Høydose CT abdomen med 3 kontrastfaser som førstevalg",
+            "explanation": "Feil. Hos barn og unge (og gravide) er ultralyd (ev. MR) førstevalg for å unngå unødvendig ioniserende stråling."
+          },
+          {
+            "label": "D",
+            "text": "Stadieinndeling av rektumkreft og perianale fistler → Røntgen oversikt abdomen",
+            "explanation": "Feil. MR bekken/rektum er gullstandard for lokal stadieinndeling av rektumkreft og kartlegging av perianale fistler."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-18-mcq-2",
+        "category": "MED6 – Fagområder",
+        "topic": "18 Radiologi",
+        "subtopic": "Muskel- og skjelettradiologi",
+        "type": "mcq",
+        "title": "Styrker og begrensninger ved røntgen, CT, MR og ultralyd i muskel- og skjelettsystemet",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 31 år gammel fotballspiller har vedvarende smerter og låsninger i kneet 3 uker etter et vridningstraume. Vanlig røntgen kne viste ingen fraktur. Hvilken bildediagnostisk modalitet er best egnet til å vurdere menisker, korsbånd, leddbrusk og beinmargsødem?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "CT kne uten kontrast",
+            "explanation": "Feil. CT er overlegen på komplekse beinstrukturer/intraartikulære frakturer, men har langt dårligere bløtvevskontrast enn MR for menisker, ligamenter og beinmargsødem."
+          },
+          {
+            "label": "B",
+            "text": "Skjelettscintigrafi",
+            "explanation": "Feil. Nukleærmedisin er ikke egnet til detaljert vurdering av menisker og korsbånd."
+          },
+          {
+            "label": "C",
+            "text": "MR kne",
+            "explanation": "Riktig! MR har suveren bløtvevskontrast, bruker ikke ioniserende stråling og er gullstandard for å fremstille menisker, korsbånd, brusk, sener og okkulte frakturer/beinmargsødem."
+          },
+          {
+            "label": "D",
+            "text": "Gjentatt vanlig røntgen i samme projeksjon",
+            "explanation": "Feil. Vanlig røntgen fremstiller ikke menisker eller korsbånd."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-18-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "18 Radiologi",
+        "subtopic": "Abdominal radiologi og tolkning",
+        "type": "short",
+        "title": "Radiologiske kjennetegn ved ileus, fri luft og kontrastmidler på CT",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Hvilke sentrale bildefunn skiller mekanisk tynntarmsileus fra kolonileus (og volvulus) på CT abdomen / røntgen oversikt abdomen?\nb) Hva er hensikten med å gi intravenøst kontrastmiddel ved CT abdomen, og hvilke to pasientforhold må du alltid sjekke før pasienten får jodholdig i.v. kontrast?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Bildefunn ved ileus og volvulus",
+            "points": "2 p",
+            "bullets": [
+              "Tynntarmsileus: Dilaterte tynntarmsslynger (> 3 cm) med væske-luft-speil og sirkulære slimhinnefolder (plicae circulares / Kerckrings folder) som går helt over tarmlumen, samt kalibersprang/overgangssone med kollabert tarm distalt.",
+              "Kolonileus: Dilatert kolon (> 6 cm; cøkum > 9 cm med perforasjonsfare) med haustreringer som ikke krysser hele lumen. Ved sigmoideumvolvulus ses klassisk kraftig dilatert, omvendt U-formet («kaffebønne») tarmslynge og vridd krøs («whirl sign» på CT)."
+            ]
+          },
+          {
+            "heading": "b) Intravenøs kontrast ved CT abdomen",
+            "points": "2 p",
+            "bullets": [
+              "Hensikt: Fremhever blodkar (arterier/vener), parenkymatøse organer, inflammasjon, abscesser, tumores, tarmveggssirkulasjon (iskemi) og aktiv blødning (kontrastekstravasering).",
+              "Sjekk før i.v. jodkontrast: (1) Nyrefunksjon (eGFR/kreatinin – risiko for kontrastassosiert nyreskade, samt pause metformin ved lav eGFR/AKI), (2) Tidligere alvorlig kontrastmiddelallergi (samt ev. graviditet/hypertyreose)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-19-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "19 Småkirurgi og plastikkirurgi",
+        "subtopic": "Lokalanestesi og håndskader",
+        "type": "mcq",
+        "title": "Håndundersøkelse før lokalanestesi og systemisk toksisitet (LAST)",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 29 år gammel kokk kommer til legevakten med et dypt kuttsår på volarsiden (håndflatesiden) av pekefingeren. Hva MÅ du alltid undersøke og dokumentere FØR du setter fingerblokk (lokalanestesi)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Kun om pasienten har spist siste 6 timer",
+            "explanation": "Feil. Faste er ikke nødvendig for lokal fingerblokk, mens nevrologisk og funksjonell status er helt avgjørende før bedøvelse."
+          },
+          {
+            "label": "B",
+            "text": "Ingenting trenger å undersøkes før såret er ferdig sydd",
+            "explanation": "Feil. Oversett bøyesene- eller digitalnerveskade kan gi varig invalidiserende funksjonstap i hånden."
+          },
+          {
+            "label": "C",
+            "text": "At du bruker maksimal mulig konsentrasjon lokalanestesi uten å regne på maksimaldose",
+            "explanation": "Feil. Man skal alltid holde seg godt under maksimaldoser (f.eks. lidokain uten adrenalin ~4–4,5 mg/kg, med adrenalin ~7 mg/kg) for å unngå systemisk toksisitet (LAST: perioral nummenhet, metallsmak, tinnitus, kramper, arytmi)."
+          },
+          {
+            "label": "D",
+            "text": "Distal sensibilitet (to-punktsdiskriminering på begge sider av fingeren), kapillærfylling/sirkulasjon og aktiv senefunksjon (både dype og overfladiske bøyesener – FDP og FDS)",
+            "explanation": "Riktig! Setter du fingerblokk før du tester sensibilitet og motorikk/senefunksjon, mister du muligheten til å oppdage nerveskade og gjør det vanskeligere å vurdere delvise/komplette seneskader (som krever rask henvisning til håndkirurg)."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "med6-19-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "19 Småkirurgi og plastikkirurgi",
+        "subtopic": "Lokalanestesi, sår og trykksår",
+        "type": "short",
+        "title": "Systemisk toksisitet av lokalanestesi (LAST) og forebygging av kroniske sår/trykksår",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Nevn tidlige og alvorlige symptomer på systemisk toksisitet av lokalanestetika (LAST), og hvordan du forebygger dette ved infiltrasjonsanestesi.\nb) Nevn de tre viktigste årsaksgruppene bak kroniske leggsår samt sentrale prinsipper for forebygging av trykksår hos sengeliggende pasienter.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Systemisk toksisitet (LAST) og forebygging",
+            "points": "2 p",
+            "bullets": [
+              "Tidlige CNS-symptomer: Perioral nummenhet/prikking rundt munn og tunge, metallsmak, øresus (tinnitus), svimmelhet, uro/taleforstyrrelse. Alvorlige tegn: kramper, bevisstløshet, respirasjonsstans og alvorlige hjertearytmier/hjertestans.",
+              "Forebygging: Beregn maksimaldose ut fra pasientens vekt (f.eks. lidokain maks ca. 4–4,5 mg/kg uten adrenalin, ~7 mg/kg med adrenalin), aspirer før injeksjon for å unngå intravaskulær injeksjon, og injiser langsomt med lavest effektive volum."
+            ]
+          },
+          {
+            "heading": "b) Kroniske sår og trykksår",
+            "points": "2 p",
+            "bullets": [
+              "Hovedårsaker til kroniske leggsår: Venøse sår (vanligst – mediale malleol, behandles med kompresjon ETTER at PAD er utelukket med AAI!), arterielle sår (PAD) og nevropatiske/diabetiske fotsår (husk også malignitet ved ikke-tilhelende sår → biopsi).",
+              "Trykksårforebygging: Systematisk trykkavlastning og hyppig stillingsendring/snuing, trykkavlastende madrass/hælbeskyttelse, god ernæring og væske, tørr og hel hud (unngå fukt/friksjon/skyvekrefter) og daglig hudinspeksjon over trykkutsatte punkter (sacrum, hæler, trochanter)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-20-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "20 Thoraxkirurgi",
+        "subtopic": "Pneumothorax og thoraxdren",
+        "type": "mcq",
+        "title": "Indikasjon for thoraxdren og vurdering av operabilitet ved lungekreft",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva er det viktigste prinsippet for hvordan et thoraxdren (koblet til vannlås/sug) fungerer ved pneumothorax, og hvilke hovedfaktorer avgjør om en pasient med lokalisert lungekreft er «operabel»?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Vannlåsen fungerer som en enveisventil som slipper luft/væske UT av pleurahulen ved ekspirasjon og hindrer luft i å suges INN igjen ved inspirasjon; operabilitet avgjøres av både TNM-stadium (resektabilitet) og pasientens lungefunksjon (FEV1/DLCO), hjerte-/somatisk og kognitiv funksjon",
+            "explanation": "Riktig! Thoraxdrenets vannlås gjenoppretter negativt intrapleuralt trykk slik at lungen folder seg ut. Operabilitet ved lungekreft vurderer både tumorutbredelse (TNM) og om pasienten tåler tapet av lungevev (spirometri/DLCO, komorbiditet og funksjonsnivå)."
+          },
+          {
+            "label": "B",
+            "text": "Thoraxdrenet blåser aktivt luft INN i pleurahulen for å holde lungen sammenklappet",
+            "explanation": "Feil. Hensikten med thoraxdrenet er å evakuere luft/blod UT av pleurahulen så lungen ekspanderer."
+          },
+          {
+            "label": "C",
+            "text": "Kun pasientens alder avgjør operabilitet ved lungekreft, ikke lungefunksjon eller TNM",
+            "explanation": "Feil. Biologisk/fysiologisk funksjon (FEV1, DLCO, komorbiditet) og TNM-stadium er avgjørende, ikke kronologisk alder alene."
+          },
+          {
+            "label": "D",
+            "text": "Alle pasienter med enkle costafrakturer uten pneumothorax eller hemothorax skal ha thoraxdren",
+            "explanation": "Feil. Ukompliserte costafrakturer behandles primært med god smertelindring og lungefysioterapi/mobilisering for å hindre atelektaser og pneumoni – ikke thoraxdren."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "med6-20-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "20 Thoraxkirurgi",
+        "subtopic": "Thoraxtraumer og kirurgiske tilganger",
+        "type": "short",
+        "title": "Enkle thoraxtraumer (costafrakturer/hemothorax) og VATS vs. thorakotomi",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) En 62 år gammel mann faller fra en stige og pådrar seg fire costafrakturer på venstre side. Hva er viktigste mål med behandlingen av ukompliserte costafrakturer, og hvilke to intrathorakale komplikasjoner må du alltid utelukke?\nb) Forklar kort forskjellen mellom thorakoskopi (VATS) og åpen thorakotomi.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Costafrakturer og komplikasjoner",
+            "points": "2 p",
+            "bullets": [
+              "Behandling av ukompliserte costafrakturer: Effektiv multimodal smertelindring (inkl. ev. epidural/regional blokade ved flere brudd), dype pusteøvelser/lungefysioterapi og tidlig mobilisering – hovedmålet er å forebygge overfladisk respirasjon, sekretstagnasjon, atelektaser og pneumoni.",
+              "Komplikasjoner å utelukke: Pneumothorax (inkl. trykkpneumothorax), hemothorax, lungekontusjon og skade på underliggende bukorganer (milt/lever ved nedre costafrakturer)."
+            ]
+          },
+          {
+            "heading": "b) VATS (thorakoskopi) vs. thorakotomi",
+            "points": "2 p",
+            "bullets": [
+              "VATS (videoassistert thorakoskopisk kirurgi): Mini-invasiv kikkehullskirurgi gjennom små porter mellom ribbeina – gir mindre postoperativ smerte, bedre bevaring av pustefunksjon, færre komplikasjoner og kortere sykehusopphold (standard ved mange lungereseksjoner og pleurainngrep).",
+              "Thorakotomi: Åpen tilgang gjennom brystveggen – brukes ved store/sentrale svulster, komplekse rekonstruksjoner eller akutte alvorlige blødninger/traumer der man trenger maksimal oversikt og rask kontroll."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-21-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "21 Transfusjonsmedisin",
+        "subtopic": "Blodvalg og transfusjonsreaksjoner",
+        "type": "mcq",
+        "title": "Kriseblod, bestrålte blodprodukter og strakstiltak ved transfusjonsreaksjon",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Ti minutter etter oppstart av erytrocyttkonsentrat på sengepost får en pasient plutselig frysninger, feberstigning, rygg-/flankesmerter, dyspné og blodtrykksfall. Hva er det ALLER FØRSTE tiltaket du skal iverksette?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Skru opp infusjonshastigheten slik at posen blir raskere ferdig",
+            "explanation": "Feil. Fortsatt transfusjon ved mistenkt akutt hemolytisk transfusjonsreaksjon kan være dødelig!"
+          },
+          {
+            "label": "B",
+            "text": "Stopp transfusjonen umiddelbart, hold venetilgangen åpen med nytt infusjonssett og 0,9 % NaCl, vurder ABCDE, kontroller pasient-ID mot blodpose og meld/send prøve + blodpose til blodbanken",
+            "explanation": "Riktig! Ved enhver mistanke om alvorlig transfusjonsreaksjon (f.eks. ABO-uforlikelig akutt hemolytisk reaksjon, bakteriell kontaminasjon, TRALI eller anafylaksi) skal transfusjonen STOPPES ØYEBLIKKELIG, venetilgang holdes åpen med fysiologisk saltvann i nytt sett, vitale parametere stabiliseres, identitet/pose dobbeltsjekkes og blodbanken varsles."
+          },
+          {
+            "label": "C",
+            "text": "Gi kun 1 g paracetamol og la resten av blodposen gå inn over 4 timer",
+            "explanation": "Feil. Alvorlige tegn som flankesmerter, dyspné og hypotensjon krever umiddelbar stans av transfusjonen."
+          },
+          {
+            "label": "D",
+            "text": "Fjerne venekanylen helt og kaste blodposen i søppelbøtten",
+            "explanation": "Feil. Venekanylen må beholdes (nytt sett med NaCl) for akutt behandling, og blodposen + slangesett må tas vare på og sendes til blodbanken for utredning."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "med6-21-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "21 Transfusjonsmedisin",
+        "subtopic": "Hemoterapi og blodkomponenter",
+        "type": "short",
+        "title": "Valg av blod ved kritisk blødning, ABO/RhD og bestrålte blodprodukter",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Hvilken blodtype erytrocyttkonsentrat brukes som «kriseblod» ved livstruende blødning før pasientens blodtype er kjent (særlig hos kvinner i fertil alder), og hvorfor gir man balansert transfusjon (erytrocytter, plasma og blodplater) ved massiv blødning?\nb) Hva er hensikten med å gi bestrålte blodprodukter, og hvilken pasientgruppe trenger dette?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Kriseblod og balansert transfusjon",
+            "points": "2 p",
+            "bullets": [
+              "Kriseblod (erytrocytter): Blodtype O RhD negativ (universalgiver for erytrocytter – mangler A-, B- og D-antigener; særlig viktig med RhD negativ til kvinner i fertil alder for å hindre anti-D-immunisering og hemolytisk sykdom hos foster/nyfødt).",
+              "Balansert transfusjon (f.eks. 1:1:1 eller fullblod) ved massiv blødning erstatter både oksygentransport (erytrocytter), koagulasjonsfaktorer (plasma/fibrinogen) og trombocytter, og forebygger fortynningskoagulopati."
+            ]
+          },
+          {
+            "heading": "b) Bestrålte blodprodukter",
+            "points": "2 p",
+            "bullets": [
+              "Hensikt: Gammabestråling inaktiverer levedyktige donor-T-lymfocytter i cellulære blodprodukter (erytrocytter, trombocytter, fullblod) for å forebygge transfusjonsassosiert graft-versus-host-sykdom (TA-GvHD), som er nesten alltid fatal.",
+              "Pasientgrupper: Sterkt immunsupprimerte pasienter (f.eks. etter stamcelletransplantasjon, medfødt alvorlig T-celle-immunsvikt, behandling med purinanaloger/sterkt T-cellehemmende medikamenter, intrauterin transfusjon eller transfusjon fra nære slektninger)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "med6-22-mcq-1",
+        "category": "MED6 – Fagområder",
+        "topic": "22 Urologi",
+        "subtopic": "Alarmsymptomer og resturin",
+        "type": "mcq",
+        "title": "Makroskopisk hematuri og tolkning av blæreskanning/resturin",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 63 år gammel tidligere røyker forteller om to episoder med smertefri, synlig rød urin (makroskopisk hematuri) siste måneden. Urinstiks viser 3+ blod, negativ leukocytter og negativ nitritt. Hva er den viktigste kliniske vurderingen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "En normal blæreskanning (0 mL resturin) utelukker blærekreft og nyrekreft",
+            "explanation": "Feil. Blæreskanning måler kun urinvolum/resturin i blæren og kan verken påvise eller utelukke svulster i urinveiene."
+          },
+          {
+            "label": "B",
+            "text": "Gi en 3-dagers kur med antibiotika og avslutt uten videre kontroll hvis urinen blir klar igjen",
+            "explanation": "Feil. Blærekreft blør ofte intermitterende – at urinen blir klar igjen betyr IKKE at årsaken er ufarlig, og negativ nitritt/leukocytter taler dessuten mot UVI."
+          },
+          {
+            "label": "C",
+            "text": "Smertefri makroskopisk hematuri hos voksne (> 50 år) er et klassisk alarmsymptom på malignitet i urinveiene (særlig blærekreft eller nyrekreft) – krever rask urologisk utredning (pakkeforløp med cystoskopi og CT urinveier)",
+            "explanation": "Riktig! Smertefri makroskopisk hematuri hos pasienter over 50 år (spesielt røykere) skal alltid utredes raskt for urinveiskreft (cystoskopi + CT urografi), selv om blødningen stopper av seg selv."
+          },
+          {
+            "label": "D",
+            "text": "Makroskopisk hematuri uten smerter trenger bare utredning hvis pasienten har feber",
+            "explanation": "Feil. Fravær av smerter og feber gjør tvert imot mistanken om malignitet enda viktigere å utrede raskt."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "med6-22-short-1",
+        "category": "MED6 – Fagområder",
+        "topic": "22 Urologi",
+        "subtopic": "Urologisk anamnese og diagnostikk",
+        "type": "short",
+        "title": "Strukturert urologisk anamnese (LUTS), blæreskanning og urologiske ø-hjelpstilstander",
+        "tag": "MED6 · Læringsmål",
+        "maxPoints": 5,
+        "prompt": "a) Hvordan deler vi inn nedre urinveissymptomer (LUTS) i anamnesen, og gi to konkrete eksempler på hver hovedgruppe.\nb) Forklar hva måling av resturin med blæreskanner kan fortelle deg – og gi to begrensninger for hva resturin IKKE kan forklare alene.\nc) Nevn to urologiske tilstander (utover testikkeltorsjon) som krever umiddelbar sykehus-/spesialistvurdering.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Inndeling av LUTS",
+            "points": "2 p",
+            "bullets": [
+              "Lagringssymptomer (irritative): Hyppig vannlating (pollakisuri), nattlig vannlating (nokturi), sterk/plutselig vannlatingstrang (urgency) og urgeinkontinens.",
+              "Tømmingssymptomer (obstruktive): Startvansker, svak stråle, avbrutt stråle, pressing og følelse av ufullstendig blæretømming (samt etterdrypp post-miksjon)."
+            ]
+          },
+          {
+            "heading": "b) Blæreskanning / resturin – nytte og begrensninger",
+            "points": "1,5 p",
+            "bullets": [
+              "Nytte: Rask, ikke-invasiv måling av blærevolum for å påvise urinretensjon eller betydelig resturin etter vannlating.",
+              "Begrensninger: Skiller ikke mellom årsaken til dårlig tømming (mekanisk avløpshinder som BPH vs. svak detrusor/nevrogen blære), kan gi feilmåling ved ascites/ovarialcyster, og utelukker ikke infeksjon, stein eller malignitet."
+            ]
+          },
+          {
+            "heading": "c) Urologiske øyeblikkelig hjelp-tilstander",
+            "points": "1,5 p",
+            "bullets": [
+              "Akutt urinretensjon (smertefull manglende vannlating med full blære → avlastning med kateter).",
+              "Obstruert pyelonefritt / urosepsis (f.eks. avklemt nyrestein med feber/infeksjon → øyeblikkelig avlastning med JJ-stent eller nefrostomi + i.v. antibiotika).",
+              "Andre eksempler: Priapisme (> 4 t), Fourniers gangren (nekrotiserende fasciitt i genitalia/perineum), parafimose eller alvorlig urogenitalt traume."
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
     const DEFAULT_TASKS_VERSION = 4;
@@ -9335,11 +11285,11 @@
       MED6: {
         id: 'MED6',
         title: 'MED6',
-        subtitle: '6. semester · Klar for oppgaver (fylles inn etter hvert)',
+        subtitle: '6. semester · 23 fagområder (skriftlig eksamen & OSKE)',
         storageKey: 'eksamenstrening_v2_state_med6',
-        defaultCategories: {},
-        defaultTasks: [],
-        seedVersion: 1
+        defaultCategories: MED6_DEFAULT_CATEGORIES,
+        defaultTasks: MED6_DEFAULT_TASKS,
+        seedVersion: 2
       }
     };
 
