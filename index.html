@@ -1590,8 +1590,267 @@
       </svg>
     `);
 
+    const ECG_AFLUTTER_IMAGE = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 188" width="820" height="188">
+        <defs>
+          <pattern id="sg_flut" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_flut" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_flut)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="188" fill="#fff8f8"/>
+        <rect width="820" height="188" fill="url(#g_flut)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Rytmestrimmel – Avledning II (25 mm/s, 10 mm/mV)</text>
+        <text x="16" y="126" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 35 122 L 42 116 L 76 142 L 91 116 L 97 128 L 103 62 L 109 140 L 116 116 L 144 144 L 156 115 L 184 144 L 195 116 L 197 128 L 203 62 L 209 140 L 216 116 L 244 144 L 256 115 L 284 144 L 295 116 L 297 128 L 303 62 L 309 140 L 316 116 L 344 144 L 356 115 L 384 144 L 395 116 L 397 128 L 403 62 L 409 140 L 416 116 L 444 144 L 456 115 L 484 144 L 495 116 L 497 128 L 503 62 L 509 140 L 516 116 L 544 144 L 556 115 L 584 144 L 595 116 L 597 128 L 603 62 L 609 140 L 616 116 L 644 144 L 656 115 L 684 144 L 695 116 L 697 128 L 703 62 L 709 140 L 716 116 L 744 144 L 756 115 L 784 144 L 795 116 L 780 144 L 795 116" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_AFLUTTER_SOLUTION = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 188" width="820" height="188">
+        <defs>
+          <pattern id="sg_flut_sol" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_flut_sol" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_flut_sol)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="188" fill="#fff8f8"/>
+        <rect width="820" height="188" fill="url(#g_flut_sol)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">FASIT: Atrieflutter med fast 2:1-overledning (atriefrekvens ~300/min, puls 150/min)</text>
+        <rect x="214" y="106" width="84" height="44" rx="6" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="210" y="158" width="314" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="216" y="172" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">↑ 2 sagtannbølger (F-bølger ~300/min) per QRS</text>
+        <line x1="403" y1="48" x2="503" y2="48" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="403" y1="42" x2="403" y2="54" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="503" y1="42" x2="503" y2="54" stroke="#6d28d9" stroke-width="2"/>
+        <rect x="508" y="38" width="300" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="514" y="52" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#6d28d9">RR = 2 store ruter (0,40 s) → 150/min (2:1)</text>
+        <text x="16" y="126" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 35 122 L 42 116 L 76 142 L 91 116 L 97 128 L 103 62 L 109 140 L 116 116 L 144 144 L 156 115 L 184 144 L 195 116 L 197 128 L 203 62 L 209 140 L 216 116 L 244 144 L 256 115 L 284 144 L 295 116 L 297 128 L 303 62 L 309 140 L 316 116 L 344 144 L 356 115 L 384 144 L 395 116 L 397 128 L 403 62 L 409 140 L 416 116 L 444 144 L 456 115 L 484 144 L 495 116 L 497 128 L 503 62 L 509 140 L 516 116 L 544 144 L 556 115 L 584 144 L 595 116 L 597 128 L 603 62 L 609 140 L 616 116 L 644 144 L 656 115 L 684 144 L 695 116 L 697 128 L 703 62 L 709 140 L 716 116 L 744 144 L 756 115 L 784 144 L 795 116 L 780 144 L 795 116" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_ANT_STEMI_IMAGE = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 315" width="820" height="315">
+        <defs>
+          <pattern id="sg_ant" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_ant" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_ant)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="315" fill="#fff8f8"/>
+        <rect width="820" height="315" fill="url(#g_ant)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">EKG – 25 mm/s, 10 mm/mV (Avledning V2, V3 og V4)</text>
+        <text x="16" y="96" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V2</text>
+        <path d="M 48 102 L 52 102 Q 63 92 74 102 L 90 102 L 96 84 L 102 114 L 109 68 Q 134 56 158 102 L 252 102 Q 263 92 274 102 L 290 102 L 296 84 L 302 114 L 309 68 Q 334 56 358 102 L 452 102 Q 463 92 474 102 L 490 102 L 496 84 L 502 114 L 509 68 Q 534 56 558 102 L 652 102 Q 663 92 674 102 L 690 102 L 696 84 L 702 114 L 709 68 Q 734 56 758 102 L 795 102" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="16" y="190" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V3</text>
+        <path d="M 48 196 L 52 196 Q 63 186 74 196 L 90 196 L 93 200 L 101 158 L 108 156 Q 136 144 162 196 L 252 196 Q 263 186 274 196 L 290 196 L 293 200 L 301 158 L 308 156 Q 336 144 362 196 L 452 196 Q 463 186 474 196 L 490 196 L 493 200 L 501 158 L 508 156 Q 536 144 562 196 L 652 196 Q 663 186 674 196 L 690 196 L 693 200 L 701 158 L 708 156 Q 736 144 762 196 L 795 196" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="16" y="284" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V4</text>
+        <path d="M 48 290 L 52 290 Q 63 280 74 290 L 90 290 L 93 294 L 101 240 L 108 260 Q 136 248 162 290 L 252 290 Q 263 280 274 290 L 290 290 L 293 294 L 301 240 L 308 260 Q 336 248 362 290 L 452 290 Q 463 280 474 290 L 490 290 L 493 294 L 501 240 L 508 260 Q 536 248 562 290 L 652 290 Q 663 280 674 290 L 690 290 L 693 294 L 701 240 L 708 260 Q 736 248 762 290 L 795 290" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_ANT_STEMI_SOLUTION = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 315" width="820" height="315">
+        <defs>
+          <pattern id="sg_ant_sol" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_ant_sol" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_ant_sol)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="315" fill="#fff8f8"/>
+        <rect width="820" height="315" fill="url(#g_ant_sol)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">FASIT: Anterior (fremreveggs-) STEMI – ST-elevasjon i V2–V4 (okklusjon i LAD)</text>
+        <text x="16" y="96" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V2</text>
+        <path d="M 48 102 L 52 102 Q 63 92 74 102 L 90 102 L 96 84 L 102 114 L 109 68 Q 134 56 158 102 L 252 102 Q 263 92 274 102 L 290 102 L 296 84 L 302 114 L 309 68 Q 334 56 358 102 L 452 102 Q 463 92 474 102 L 490 102 L 496 84 L 502 114 L 509 68 Q 534 56 558 102 L 652 102 Q 663 92 674 102 L 690 102 L 696 84 L 702 114 L 709 68 Q 734 56 758 102 L 795 102" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="16" y="190" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V3</text>
+        <path d="M 48 196 L 52 196 Q 63 186 74 196 L 90 196 L 93 200 L 101 158 L 108 156 Q 136 144 162 196 L 252 196 Q 263 186 274 196 L 290 196 L 293 200 L 301 158 L 308 156 Q 336 144 362 196 L 452 196 Q 463 186 474 196 L 490 196 L 493 200 L 501 158 L 508 156 Q 536 144 562 196 L 652 196 Q 663 186 674 196 L 690 196 L 693 200 L 701 158 L 708 156 Q 736 144 762 196 L 795 196" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="16" y="284" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V4</text>
+        <path d="M 48 290 L 52 290 Q 63 280 74 290 L 90 290 L 93 294 L 101 240 L 108 260 Q 136 248 162 290 L 252 290 Q 263 280 274 290 L 290 290 L 293 294 L 301 240 L 308 260 Q 336 248 362 290 L 452 290 Q 463 280 474 290 L 490 290 L 493 294 L 501 240 L 508 260 Q 536 248 562 290 L 652 290 Q 663 280 674 290 L 690 290 L 693 294 L 701 240 L 708 260 Q 736 248 762 290 L 795 290" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="104" y="54" width="60" height="52" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="168" y="56" width="260" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="174" y="70" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">← Konveks ST-elevasjon (~3,5 mm i V2)</text>
+        <rect x="304" y="142" width="64" height="58" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="372" y="144" width="321" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="378" y="158" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">← Uttalt «tombstone» ST-elevasjon (~4 mm i V3)</text>
+        <rect x="504" y="242" width="64" height="52" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="572" y="244" width="260" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="578" y="258" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">← ST-elevasjon i V4 → LAD-territorium</text>
+      </svg>
+    `);
+
+    const ECG_WENCKEBACH_IMAGE = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 188" width="820" height="188">
+        <defs>
+          <pattern id="sg_wenck" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_wenck" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_wenck)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="188" fill="#fff8f8"/>
+        <rect width="820" height="188" fill="url(#g_wenck)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Rytmestrimmel – Avledning II (25 mm/s, 10 mm/mV)</text>
+        <text x="16" y="126" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 35 122 L 50 122 Q 62 107 74 122 L 95 122 L 99 129 L 105 60 L 111 132 L 115 122 L 127 122 Q 143 102 159 122 L 210 122 Q 222 107 234 122 L 275 122 L 279 129 L 285 60 L 291 132 L 295 122 L 307 122 Q 323 102 339 122 L 370 122 Q 382 107 394 122 L 455 122 L 459 129 L 465 60 L 471 132 L 475 122 L 487 122 Q 503 102 519 122 L 530 122 Q 542 107 554 122 L 690 122 Q 702 107 714 122 L 735 122 L 739 129 L 745 60 L 751 132 L 755 122 L 767 122 Q 783 102 799 122 L 805 122" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_WENCKEBACH_SOLUTION = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 188" width="820" height="188">
+        <defs>
+          <pattern id="sg_wenck_sol" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_wenck_sol" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_wenck_sol)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="188" fill="#fff8f8"/>
+        <rect width="820" height="188" fill="url(#g_wenck_sol)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">FASIT: AV-blokk grad II, Mobitz type 1 (Wenckebach) – gradvis lengre PQ før bortfalt QRS</text>
+        <line x1="50" y1="150" x2="95" y2="150" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="50" y1="145" x2="50" y2="155" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="95" y1="145" x2="95" y2="155" stroke="#6d28d9" stroke-width="2"/>
+        <rect x="42" y="157.5" width="65" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="46" y="171" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9">PQ 0,18 s</text>
+        <line x1="210" y1="150" x2="275" y2="150" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="210" y1="145" x2="210" y2="155" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="275" y1="145" x2="275" y2="155" stroke="#6d28d9" stroke-width="2"/>
+        <rect x="212" y="157.5" width="65" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="216" y="171" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9">PQ 0,26 s</text>
+        <line x1="370" y1="150" x2="455" y2="150" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="370" y1="145" x2="370" y2="155" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="455" y1="145" x2="455" y2="155" stroke="#6d28d9" stroke-width="2"/>
+        <rect x="382" y="157.5" width="65" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="386" y="171" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9">PQ 0,34 s</text>
+        <rect x="524" y="98" width="90" height="40" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="515" y="72" width="124" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="520" y="86" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">P-bølge uten QRS!</text>
+        <line x1="690" y1="150" x2="735" y2="150" stroke="#16a34a" stroke-width="2"/>
+        <line x1="690" y1="145" x2="690" y2="155" stroke="#16a34a" stroke-width="2"/>
+        <line x1="735" y1="145" x2="735" y2="155" stroke="#16a34a" stroke-width="2"/>
+        <rect x="670" y="157.5" width="123" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="674" y="171" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#16a34a">Nullstilt (0,18 s)</text>
+        <text x="16" y="126" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 35 122 L 50 122 Q 62 107 74 122 L 95 122 L 99 129 L 105 60 L 111 132 L 115 122 L 127 122 Q 143 102 159 122 L 210 122 Q 222 107 234 122 L 275 122 L 279 129 L 285 60 L 291 132 L 295 122 L 307 122 Q 323 102 339 122 L 370 122 Q 382 107 394 122 L 455 122 L 459 129 L 465 60 L 471 132 L 475 122 L 487 122 Q 503 102 519 122 L 530 122 Q 542 107 554 122 L 690 122 Q 702 107 714 122 L 735 122 L 739 129 L 745 60 L 751 132 L 755 122 L 767 122 Q 783 102 799 122 L 805 122" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_VT_IMAGE = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 202" width="820" height="202">
+        <defs>
+          <pattern id="sg_vt" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_vt" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_vt)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="202" fill="#fff8f8"/>
+        <rect width="820" height="202" fill="url(#g_vt)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">Rytmestrimmel – Avledning II (25 mm/s, 10 mm/mV)</text>
+        <text x="16" y="122" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 38 134 C 50 110, 54 60, 62 58 C 67 57, 70 68, 74 64 C 80 62, 84 124, 90 160 C 96 172, 108 162, 120 134 C 130 110, 134 60, 142 58 C 147 57, 150 68, 154 64 C 160 62, 164 124, 170 160 C 176 172, 188 162, 200 134 C 210 110, 214 60, 222 58 C 227 57, 230 68, 234 64 C 240 62, 244 124, 250 160 C 256 172, 268 162, 280 134 C 290 110, 294 60, 302 58 C 307 57, 310 68, 314 64 C 320 62, 324 124, 330 160 C 336 172, 348 162, 360 134 C 370 110, 374 60, 382 58 C 387 57, 390 68, 394 64 C 400 62, 404 124, 410 160 C 416 172, 428 162, 440 134 C 450 110, 454 60, 462 58 C 467 57, 470 68, 474 64 C 480 62, 484 124, 490 160 C 496 172, 508 162, 520 134 C 530 110, 534 60, 542 58 C 547 57, 550 68, 554 64 C 560 62, 564 124, 570 160 C 576 172, 588 162, 600 134 C 610 110, 614 60, 622 58 C 627 57, 630 68, 634 64 C 640 62, 644 124, 650 160 C 656 172, 668 162, 680 134 C 690 110, 694 60, 702 58 C 707 57, 710 68, 714 64 C 720 62, 724 124, 730 160 C 736 172, 748 162, 760 134" fill="none" stroke="#111827" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_VT_SOLUTION = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 202" width="820" height="202">
+        <defs>
+          <pattern id="sg_vt_sol" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_vt_sol" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_vt_sol)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="202" fill="#fff8f8"/>
+        <rect width="820" height="202" fill="url(#g_vt_sol)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">FASIT: Monomorf ventrikkeltakykardi (VT) – regelmessig bredkomplekstakykardi (~188/min)</text>
+        <rect x="120" y="54" width="46" height="108" rx="6" fill="rgba(220,38,38,0.15)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="84" y="172" width="233" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="90" y="186" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">↑ Bredt QRS (~0,18 s &gt; 0,12 s)</text>
+        <line x1="382" y1="46" x2="462" y2="46" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="382" y1="40" x2="382" y2="52" stroke="#6d28d9" stroke-width="2"/>
+        <line x1="462" y1="40" x2="462" y2="52" stroke="#6d28d9" stroke-width="2"/>
+        <rect x="468" y="36" width="240" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="474" y="50" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#6d28d9">Regelmessig RR = 0,32 s (~188/min)</text>
+        <text x="16" y="122" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">II</text>
+        <path d="M 38 134 C 50 110, 54 60, 62 58 C 67 57, 70 68, 74 64 C 80 62, 84 124, 90 160 C 96 172, 108 162, 120 134 C 130 110, 134 60, 142 58 C 147 57, 150 68, 154 64 C 160 62, 164 124, 170 160 C 176 172, 188 162, 200 134 C 210 110, 214 60, 222 58 C 227 57, 230 68, 234 64 C 240 62, 244 124, 250 160 C 256 172, 268 162, 280 134 C 290 110, 294 60, 302 58 C 307 57, 310 68, 314 64 C 320 62, 324 124, 330 160 C 336 172, 348 162, 360 134 C 370 110, 374 60, 382 58 C 387 57, 390 68, 394 64 C 400 62, 404 124, 410 160 C 416 172, 428 162, 440 134 C 450 110, 454 60, 462 58 C 467 57, 470 68, 474 64 C 480 62, 484 124, 490 160 C 496 172, 508 162, 520 134 C 530 110, 534 60, 542 58 C 547 57, 550 68, 554 64 C 560 62, 564 124, 570 160 C 576 172, 588 162, 600 134 C 610 110, 614 60, 622 58 C 627 57, 630 68, 634 64 C 640 62, 644 124, 650 160 C 656 172, 668 162, 680 134 C 690 110, 694 60, 702 58 C 707 57, 710 68, 714 64 C 720 62, 724 124, 730 160 C 736 172, 748 162, 760 134" fill="none" stroke="#111827" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_HYPERK_IMAGE = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 266" width="820" height="266">
+        <defs>
+          <pattern id="sg_hk" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_hk" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_hk)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="266" fill="#fff8f8"/>
+        <rect width="820" height="266" fill="url(#g_hk)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#111827">EKG – 25 mm/s, 10 mm/mV (Avledning V3 og V4)</text>
+        <text x="16" y="116" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V3</text>
+        <path d="M 46 122 L 45 122 Q 59 118 73 122 L 95 122 L 99 128 L 107 76 L 116 136 L 122 122 L 137 122 C 147 118, 151 52, 157 46 C 163 52, 167 118, 177 122 L 245 122 Q 259 118 273 122 L 295 122 L 299 128 L 307 76 L 316 136 L 322 122 L 337 122 C 347 118, 351 52, 357 46 C 363 52, 367 118, 377 122 L 445 122 Q 459 118 473 122 L 495 122 L 499 128 L 507 76 L 516 136 L 522 122 L 537 122 C 547 118, 551 52, 557 46 C 563 52, 567 118, 577 122 L 645 122 Q 659 118 673 122 L 695 122 L 699 128 L 707 76 L 716 136 L 722 122 L 737 122 C 747 118, 751 52, 757 46 C 763 52, 767 118, 777 122 L 805 122" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="16" y="230" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V4</text>
+        <path d="M 46 236 L 45 236 Q 59 232 73 236 L 95 236 L 99 242 L 107 182 L 116 250 L 122 236 L 137 236 C 147 232, 151 170, 157 164 C 163 170, 167 232, 177 236 L 245 236 Q 259 232 273 236 L 295 236 L 299 242 L 307 182 L 316 250 L 322 236 L 337 236 C 347 232, 351 170, 357 164 C 363 170, 367 232, 377 236 L 445 236 Q 459 232 473 236 L 495 236 L 499 242 L 507 182 L 516 250 L 522 236 L 537 236 C 547 232, 551 170, 557 164 C 563 170, 567 232, 577 236 L 645 236 Q 659 232 673 236 L 695 236 L 699 242 L 707 182 L 716 250 L 722 236 L 737 236 C 747 232, 751 170, 757 164 C 763 170, 767 232, 777 236 L 805 236" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    const ECG_HYPERK_SOLUTION = svgToDataUrl(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 266" width="820" height="266">
+        <defs>
+          <pattern id="sg_hk_sol" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#f8d7da" stroke-width="0.6"/>
+          </pattern>
+          <pattern id="g_hk_sol" width="50" height="50" patternUnits="userSpaceOnUse">
+            <rect width="50" height="50" fill="url(#sg_hk_sol)"/>
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/>
+          </pattern>
+        </defs>
+        <rect width="820" height="266" fill="#fff8f8"/>
+        <rect width="820" height="266" fill="url(#g_hk_sol)"/>
+        <text x="16" y="24" font-family="Inter, sans-serif" font-size="14" font-weight="700" fill="#6d28d9">FASIT: Hyperkalemi – spisse («teltformede») T-bølger og avflatede P-bølger (gi kalsiumglukonat i.v.)</text>
+        <text x="16" y="116" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V3</text>
+        <path d="M 46 122 L 45 122 Q 59 118 73 122 L 95 122 L 99 128 L 107 76 L 116 136 L 122 122 L 137 122 C 147 118, 151 52, 157 46 C 163 52, 167 118, 177 122 L 245 122 Q 259 118 273 122 L 295 122 L 299 128 L 307 76 L 316 136 L 322 122 L 337 122 C 347 118, 351 52, 357 46 C 363 52, 367 118, 377 122 L 445 122 Q 459 118 473 122 L 495 122 L 499 128 L 507 76 L 516 136 L 522 122 L 537 122 C 547 118, 551 52, 557 46 C 563 52, 567 118, 577 122 L 645 122 Q 659 118 673 122 L 695 122 L 699 128 L 707 76 L 716 136 L 722 122 L 737 122 C 747 118, 751 52, 757 46 C 763 52, 767 118, 777 122 L 805 122" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <text x="16" y="230" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#111827">V4</text>
+        <path d="M 46 236 L 45 236 Q 59 232 73 236 L 95 236 L 99 242 L 107 182 L 116 250 L 122 236 L 137 236 C 147 232, 151 170, 157 164 C 163 170, 167 232, 177 236 L 245 236 Q 259 232 273 236 L 295 236 L 299 242 L 307 182 L 316 250 L 322 236 L 337 236 C 347 232, 351 170, 357 164 C 363 170, 367 232, 377 236 L 445 236 Q 459 232 473 236 L 495 236 L 499 242 L 507 182 L 516 250 L 522 236 L 537 236 C 547 232, 551 170, 557 164 C 563 170, 567 232, 577 236 L 645 236 Q 659 232 673 236 L 695 236 L 699 242 L 707 182 L 716 250 L 722 236 L 737 236 C 747 232, 751 170, 757 164 C 763 170, 767 232, 777 236 L 805 236" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+        <rect x="134" y="40" width="46" height="86" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="184" y="44" width="395" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="190" y="58" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">← Høye, smale, symmetrisk spisse («teltformede») T-bølger</text>
+        <rect x="334" y="156" width="46" height="84" rx="6" fill="rgba(220,38,38,0.16)" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>
+        <rect x="384" y="160" width="388" height="19" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="390" y="174" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#dc2626">← T-bølge høyere enn R-bølgen (klassisk ved hyperkalemi)</text>
+        <rect x="242" y="110" width="34" height="20" rx="4" fill="rgba(109,40,217,0.14)" stroke="#6d28d9" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <rect x="191" y="133.5" width="209" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/>
+        <text x="196" y="147" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9">↑ Avflatet P-bølge / PQ ~0,20 s</text>
+      </svg>
+    `);
+
     /* ==========================================================================
-       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (133 STK: 14 V2 + 119 FRA BACKUP)
+       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (138 STK: 19 V2 + 119 FRA BACKUP)
        ========================================================================== */
     const DEFAULT_TASKS = [
       {
@@ -1754,6 +2013,106 @@
           { label: "D", text: "Ventrikkeltakykardi", explanation: "Feil. Ventrikkeltakykardi kjennetegnes av brede QRS-komplekser og høy frekvens." }
         ],
         correct: "B"
+      },
+      {
+        id: "klin-kard-ekg-3",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "mcq",
+        title: "EKG-tolkning: Regelmessig smalkomplekstakykardi (150/min)",
+        tag: "EKG-trening",
+        maxPoints: 1,
+        prompt: "En 66 år gammel mann kommer til akuttmottaket med nyoppstått hjertebank og lett dyspné. Pulsen er regelmessig rundt 150/min. Studer rytmestrimmelen i avledning II under (klikk på bildet for fullskjerm/zoom). Hva er den mest sannsynlige rytmen?",
+        image: ECG_AFLUTTER_IMAGE,
+        solutionImage: ECG_AFLUTTER_SOLUTION,
+        options: [
+          { label: "A", text: "Sinustakykardi", explanation: "Feil. Ved sinustakykardi ser man én distinkt P-bølge foran hvert QRS-kompleks med flat isoelektrisk grunnlinje, ikke kontinuerlige sagtannbølger." },
+          { label: "B", text: "Atrieflutter med fast 2:1-overledning", explanation: "Riktig! Kontinuerlige negative sagtannbølger (F-bølger) med atriefrekvens ~300/min (1 stor rute) og regelmessige smale QRS med frekvens ~150/min (2 store ruter) er klassisk for atrieflutter med 2:1-overledning." },
+          { label: "C", text: "Atrieflimmer med rask ventrikkelaksjon", explanation: "Feil. Atrieflimmer har uregelmessig uregelmessige RR-intervaller og uorganiserte flimmerbølger (f-bølger) uten regelmessig sagtannmønster." },
+          { label: "D", text: "Monomorf ventrikkeltakykardi", explanation: "Feil. Ventrikkeltakykardi kjennetegnes av brede QRS-komplekser (> 0,12 s), mens QRS-kompleksene her er smale." }
+        ],
+        correct: "B"
+      },
+      {
+        id: "klin-kard-ekg-4",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "mcq",
+        title: "EKG-tolkning: Fremreveggsforandringer ved akutte brystsmerter",
+        tag: "EKG-trening",
+        maxPoints: 1,
+        prompt: "En 54 år gammel kvinne innlegges akutt med sterke, klemmende brystsmerter med utstråling til venstre arm og kaldsvette. Studer avledning V2, V3 og V4 under. Hvilken infarktlokalisasjon og sannsynlig okkludert koronararterie viser EKG-et?",
+        image: ECG_ANT_STEMI_IMAGE,
+        solutionImage: ECG_ANT_STEMI_SOLUTION,
+        options: [
+          { label: "A", text: "Inferior STEMI – høyre koronararterie (RCA)", explanation: "Feil. Inferior STEMI gir ST-elevasjon i avledning II, III og aVF." },
+          { label: "B", text: "Lateral STEMI – ramus circumflexus (CX)", explanation: "Feil. Lateral STEMI gir primært ST-elevasjon i avledning I, aVL, V5 og V6." },
+          { label: "C", text: "Anterior (fremreveggs-) STEMI – ramus interventricularis anterior (LAD)", explanation: "Riktig! Uttalt konveks («tombstone») ST-elevasjon i prekordialavledningene V2–V4 er klassisk for akutt anterior (fremreveggs-) STEMI, oftest forårsaket av okklusjon i LAD." },
+          { label: "D", text: "Ukomplisert NSTEMI uten indikasjon for umiddelbar reperfusjon", explanation: "Feil. Tydelig ST-elevasjon i tilstøtende prekordialavledninger oppfyller STEMI-kriteriene og krever umiddelbar reperfusjonsbehandling (primær PCI)." }
+        ],
+        correct: "C"
+      },
+      {
+        id: "klin-kard-ekg-5",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "mcq",
+        title: "EKG-tolkning: Overledningsforstyrrelse i rytmestrimmel",
+        tag: "EKG-trening",
+        maxPoints: 1,
+        prompt: "En 62 år gammel mann som bruker betablokker kommer til rutinekontroll hos fastlegen uten symptomer. Studer rytmestrimmelen i avledning II under (legg særlig merke til PQ-tiden fra slag til slag). Hva viser EKG-et?",
+        image: ECG_WENCKEBACH_IMAGE,
+        solutionImage: ECG_WENCKEBACH_SOLUTION,
+        options: [
+          { label: "A", text: "AV-blokk grad II, Mobitz type 1 (Wenckebach)", explanation: "Riktig! PQ-tiden øker gradvis fra slag til slag (0,18 s → 0,26 s → 0,34 s) helt til én P-bølge ikke overledes (bortfalt QRS), hvoretter PQ-tiden nullstilles. Sitter vanligvis i AV-knuten og er oftest benign." },
+          { label: "B", text: "AV-blokk grad I", explanation: "Feil. Ved AV-blokk grad I er PQ-tiden konstant forlenget (> 0,20 s), men hver eneste P-bølge overledes til et QRS-kompleks uten bortfall." },
+          { label: "C", text: "AV-blokk grad II, Mobitz type 2", explanation: "Feil. Ved Mobitz type 2 er PQ-tiden helt konstant for alle overledede slag før et plutselig bortfalt QRS-kompleks (høyere risiko for progresjon til totalblokk)." },
+          { label: "D", text: "AV-blokk grad III (totalblokk)", explanation: "Feil. Ved AV-blokk grad III er det fullstendig AV-dissosiasjon uten sammenheng mellom P-bølger og QRS-komplekser." }
+        ],
+        correct: "A"
+      },
+      {
+        id: "klin-kard-ekg-6",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "mcq",
+        title: "EKG-tolkning: Akutt bredkomplekstakykardi hos hypotensiv pasient",
+        tag: "EKG-trening",
+        maxPoints: 1,
+        prompt: "En 69 år gammel mann med tidligere hjerteinfarkt og redusert ejeksjonsfraksjon blir plutselig svimmel, klam og hypotensiv (BT 82/50 mmHg) på overvåkningsposten. Hva viser rytmestrimmelen under, og hva er viktigste strakstiltak?",
+        image: ECG_VT_IMAGE,
+        solutionImage: ECG_VT_SOLUTION,
+        options: [
+          { label: "A", text: "Supraventrikulær takykardi (AVNRT) – forsøk vagal manøver (Valsalva)", explanation: "Feil. AVNRT gir typisk smale QRS-komplekser (< 0,12 s), og en hemodynamisk ustabil pasient skal ikke behandles med kun vagal manøver." },
+          { label: "B", text: "Sinusrytme med enkelte ventrikulære ekstrasystoler (VES) – kun observasjon", explanation: "Feil. Dette er en vedvarende takykardi uten normal sinusrytme mellom kompleksene, og pasienten er hemodynamisk ustabil." },
+          { label: "C", text: "Atrieflimmer med rask ventrikkelaksjon – gi oral betablokker", explanation: "Feil. Rytmen her er helt regelmessig med brede QRS-komplekser, og oral betablokker er uegnet ved hypotensiv bredkomplekstakykardi." },
+          { label: "D", text: "Monomorf ventrikkeltakykardi (VT) – synkronisert elektrokonvertering", explanation: "Riktig! Regelmessig takykardi (~188/min) med brede, ensartede QRS-komplekser (~0,18 s) hos en pasient med tidligere infarkt skal alltid behandles som VT. Ved hemodynamisk ustabilitet (hypotensjon) er umiddelbar synkronisert elektrokonvertering førstevalg." }
+        ],
+        correct: "D"
+      },
+      {
+        id: "klin-kard-ekg-7",
+        category: "Grunnkurs klinikk",
+        topic: "Kardiologi",
+        subtopic: "EKG",
+        type: "mcq",
+        title: "EKG-tolkning: Elektrolyttforstyrrelse ved nyresvikt",
+        tag: "EKG-trening",
+        maxPoints: 1,
+        prompt: "En 73 år gammel pasient med kronisk nyresvikt (eGFR 14) som bruker ramipril og spironolakton innlegges med uttalt slapphet og kvalme. Studer avledning V3 og V4 under. Hvilken elektrolyttforstyrrelse passer best med EKG-funnet, og hvilket medikament gis aller først akutt?",
+        image: ECG_HYPERK_IMAGE,
+        solutionImage: ECG_HYPERK_SOLUTION,
+        options: [
+          { label: "A", text: "Hypokalemi – gi kaliumklorid i.v.", explanation: "Feil. Hypokalemi gir flate/inverterte T-bølger, ST-depresjon og prominente U-bølger, ikke høye spisse T-bølger. Kaliumtilskudd ville vært livsfarlig her." },
+          { label: "B", text: "Hyperkalsemi – gi kun peroral væske", explanation: "Feil. Hyperkalsemi gir typisk forkortet QT-tid (kort ST-segment), ikke høye spisse T-bølger og avflatede P-bølger." },
+          { label: "C", text: "Hyperkalemi – gi kalsiumglukonat i.v. for å stabilisere myokardmembranen", explanation: "Riktig! Høye, smale, symmetrisk spisse («teltformede») T-bølger og avflatede P-bølger hos en nyresviktpasient på ACE-hemmer + spironolakton er klassisk for hyperkalemi. Første akutte tiltak ved EKG-forandringer er kalsiumglukonat i.v. for umiddelbar membranstabilisering (deretter insulin + glukose for å skifte kalium inn i cellene)." },
+          { label: "D", text: "Hypomagnesemi – gi kun magnesiumsulfat p.o.", explanation: "Feil. Hypomagnesemi disponerer for forlenget QT-tid og torsades de pointes, ikke spisse teltformede T-bølger." }
+        ],
+        correct: "C"
       },
       {
         id: "klin-kard-svikt-1",
@@ -6538,7 +6897,7 @@
     /* ==========================================================================
        3. TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 2;
+    const DEFAULT_TASKS_VERSION = 3;
 
     function createEmptyState() {
       return {
