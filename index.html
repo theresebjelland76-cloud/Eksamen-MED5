@@ -1850,7 +1850,7 @@
     `);
 
     /* ==========================================================================
-       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (138 STK: 19 V2 + 119 FRA BACKUP)
+       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (201 STK: 82 V2/MCQ + 119 FRA BACKUP)
        ========================================================================== */
     const DEFAULT_TASKS = [
       {
@@ -6891,13 +6891,2281 @@
             ]
           }
         ]
+      },
+      {
+        "id": "prop-mcq-journal-1",
+        "category": "Propedeutikk",
+        "topic": "Den medisinske journal",
+        "subtopic": "Journalstruktur",
+        "type": "mcq",
+        "title": "Plassering av pasientens subjektive plager vs. kliniske funn i innkomstjournal",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Du skriver innkomstjournal for en 64 år gammel pasient med tungpust. Hvor hører opplysningen «pasienten forteller at hun må ligge med tre puter om natten (ortopné)» hjemme, og hvor hører «auskultasjon av lunger viser knatrelyder basalt bilateralt» hjemme?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ortopné under Aktuelt (anamnese), knatrelyder under Funn / Status presens",
+            "explanation": "Riktig! Anamnesen (Aktuelt) beskriver pasientens egne opplysninger og symptomer i kronologisk rekkefølge, mens Status presens inneholder legens objektive undersøkelsesfunn."
+          },
+          {
+            "label": "B",
+            "text": "Begge deler føres under Funn / Status presens",
+            "explanation": "Feil. Ortopné er en subjektiv opplysning fra pasienten (symptom) og hører hjemme i anamnesen, ikke under objektive funn."
+          },
+          {
+            "label": "C",
+            "text": "Ortopné under Tidligere sykdommer, knatrelyder under Vurdering",
+            "explanation": "Feil. Aktuelle symptomer som har ført til innleggelsen skal under Aktuelt, og auskultasjonsfunn skal dokumenteres under Funn / Status presens før Vurdering."
+          },
+          {
+            "label": "D",
+            "text": "Begge deler føres kun under Vurdering og tiltak",
+            "explanation": "Feil. Vurdering skal sammenfatte og tolke anamnese og funn til tentativ diagnose og differensialdiagnoser, ikke erstatte dokumentasjonen av dem."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "prop-mcq-demojourn-1",
+        "category": "Propedeutikk",
+        "topic": "Demo Journalopptak",
+        "subtopic": "Anamneseteknikk",
+        "type": "mcq",
+        "title": "Åpne vs. lukkede spørsmål ved innledningen av et journalopptak",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvordan bør du starte selve sykehistorien (Aktuelt) i et strukturert journalopptak for å få best mulig diagnostisk informasjon?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Starte direkte med detaljerte ja/nei-spørsmål fra en fullstendig organgjennomgang",
+            "explanation": "Feil. Å starte med lukkede spørsmål avbryter pasientens egen fremstilling og gjør at sentrale symptomer og bekymringer lett overses."
+          },
+          {
+            "label": "B",
+            "text": "Starte med et åpent spørsmål og la pasienten snakke uavbrutt i 1–2 minutter før mer målrettede spørsmål",
+            "explanation": "Riktig! Åpne spørsmål gir pasienten rom til å legge frem hovedproblemet med egne ord og reduserer risikoen for at legen låser seg for tidlig til feil hypotese (premature closure)."
+          },
+          {
+            "label": "C",
+            "text": "Utføre hele den kliniske undersøkelsen før man stiller spørsmål om sykehistorien",
+            "explanation": "Feil. Anamnesen legger grunnlaget for hvilke hypoteser du tester og styrer en målrettet klinisk undersøkelse."
+          },
+          {
+            "label": "D",
+            "text": "Be pasienten kun fortelle om tidligere diagnoser, ikke om egne tanker eller bekymringer",
+            "explanation": "Feil. Pasientens egne forestillinger, bekymringer og forventninger (ICE) er en viktig del av en god klinisk samtale."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "prop-mcq-hofte-1",
+        "category": "Propedeutikk",
+        "topic": "Hoftesmerter",
+        "subtopic": "Klinisk undersøkelse",
+        "type": "mcq",
+        "title": "Klassisk smertelokalisasjon og funn ved intraartikulær hofteleddspatologi (koksartrose)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 68 år gammel mann oppsøker fastlegen med gradvis økende plager ved gange og vansker med å ta på sokker. Hvilket smerte- og undersøkelsesmønster taler sterkest for at plagene stammer fra selve hofteleddet (f.eks. koksartrose)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Smerte lokalisert over laterale trochanter major med trykkømhet lokalt og normal innadrotasjon",
+            "explanation": "Feil. Lateral smerte og palpasjonsømhet over trochanter major med fri innadrotasjon taler primært for trokanterbursitt / gluteal tendinopati, ikke intraartikulær hoftepatologi."
+          },
+          {
+            "label": "B",
+            "text": "Brennende smerte fra korsrygg ut på baksiden av lår og legg nedenfor kneet med positiv Lasègue",
+            "explanation": "Feil. Utstrålende smerte nedenfor kneet med positiv Lasègue taler for lumbal nerverotsaffeksjon (isjias), ikke primær hofteleddssykdom."
+          },
+          {
+            "label": "C",
+            "text": "Smerte i lysken (ev. utstråling til fremside lår/kne) og tidlig innskrenket, smertefull innadrotasjon",
+            "explanation": "Riktig! Intraartikulær hofteleddspatologi projiseres klassisk til lysken (og ofte referert mot kneet), og redusert, smertefull innadrotasjon er det tidligste og mest sensitive kliniske funnet ved koksartrose."
+          },
+          {
+            "label": "D",
+            "text": "Smerte utelukkende i leggen som kun kommer etter 200 meter gange og forsvinner helt ved stopp",
+            "explanation": "Feil. Dette er klassisk claudicatio intermittens (perifer karsykdom), ikke hofteleddsartrose."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "prop-mcq-sympt-1",
+        "category": "Propedeutikk",
+        "topic": "Symptomfortolkning i ulike ledd av helsetjenesten",
+        "subtopic": "Prevalens og seleksjon",
+        "type": "mcq",
+        "title": "Betydningen av seleksjon og prevalens mellom allmennpraksis og sykehusmottak",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En pasient kommer med nyoppståtte brystsmerter. Hvorfor er sannsynligheten for alvorlig hjerte- eller lungesykdom betydelig høyere i et akuttmottak på sykehus enn på et fastlegekontor?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Fordi legene på sykehus bruker mer sensitive stetoskop",
+            "explanation": "Feil. Forskjellen skyldes først og fremst pasientseleksjon (pretest-sannsynlighet), ikke utstyret."
+          },
+          {
+            "label": "B",
+            "text": "Fordi fastlegen alltid henviser pasienter med muskel- og skjelettsmerter til akuttmottak",
+            "explanation": "Feil. Tvert imot sorterer primærhelsetjenesten ut de fleste ufarlige tilstandene (portvokterfunksjon)."
+          },
+          {
+            "label": "C",
+            "text": "Fordi sykdommene har annen patofysiologi på sykehus enn i kommunen",
+            "explanation": "Feil. Sykdommens patofysiologi er lik, men forekomsten i pasientpopulasjonen (pretest-sannsynligheten) er ulik."
+          },
+          {
+            "label": "D",
+            "text": "Fordi pasientene i sykehus er en selektert populasjon med høyere pretest-sannsynlighet (prevalens) for alvorlig sykdom",
+            "explanation": "Riktig! Seleksjonsfilteret fra befolkning via fastlege/legevakt til sykehus øker prevalensen av alvorlig sykdom kraftig, noe som gir mye høyere positiv prediktiv verdi (PPV) for samme symptom i sykehus."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "prop-mcq-koma-1",
+        "category": "Propedeutikk",
+        "topic": "Tilnærming til den komatøse pasienten",
+        "subtopic": "GCS og akutt vurdering",
+        "type": "mcq",
+        "title": "Initial tilnærming og beregning av Glasgow Coma Scale (GCS)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En bevisstløs pasient kommer inn i akuttmottaket. Ved smertestimulering åpner pasienten øynene (E2), avgir uforståelige lyder (V2) og avverger/lokaliserer smerten med hånden (M5). Hva er pasientens GCS, og hvilken enkel hurtigtest må ALLTID tas umiddelbart hos enhver komatøs pasient?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "GCS 9 – og mål umiddelbart kapillært blodsukker (glukose) etter sikring av ABC",
+            "explanation": "Riktig! GCS er E2 + V2 + M5 = 9. Etter sikring av luftveier, respirasjon og sirkulasjon (ABC) skal blodsukker måles umiddelbart fordi hypoglykemi er en livstruende, men raskt reversibel årsak til koma."
+          },
+          {
+            "label": "B",
+            "text": "GCS 7 – og mål umiddelbart serum-kreatinin",
+            "explanation": "Feil. 2 + 2 + 5 = 9 (ikke 7), og det viktigste strakstiltaket for å utelukke raskt reversibel årsak er blodsukker."
+          },
+          {
+            "label": "C",
+            "text": "GCS 10 – og bestill elektiv MR caput neste dag",
+            "explanation": "Feil. 2 + 2 + 5 = 9, og en komatøs pasient krever øyeblikkelig akutt diagnostikk (bl.a. blodsukker og ev. akutt CT caput), ikke elektiv MR."
+          },
+          {
+            "label": "D",
+            "text": "GCS 9 – og gi alltid nalokson før man vurderer luftveier",
+            "explanation": "Feil. Luftveier og respirasjon (A og B) kommer alltid først, og blodsukker må måles rutinemessig hos alle komatøse pasienter."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "prop-mcq-skulder-1",
+        "category": "Propedeutikk",
+        "topic": "Skuldersmerter",
+        "subtopic": "Kliniske tester",
+        "type": "mcq",
+        "title": "Differensiering mellom kapsulitt (frossen skulder) og subakromialt smertesyndrom",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 55 år gammel kvinne har hatt økende skuldersmerter og stivhet i fire måneder. Ved undersøkelse finner du tydelig nedsatt både aktiv OG passiv bevegelighet, spesielt utadrotasjon. Hvilken diagnose passer best?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Subakromialt smertesyndrom (impingement)",
+            "explanation": "Feil. Ved subakromialt smertesyndrom / tendinopati er vanligvis passiv bevegelighet bevart (smertebue ved aktiv abduksjon 60–120°)."
+          },
+          {
+            "label": "B",
+            "text": "Adhesiv kapsulitt (frossen skulder)",
+            "explanation": "Riktig! Samtidig og markert innskrenkning i både aktiv og passiv bevegelighet (særlig utadrotasjon – det kapsulære mønsteret) er kardinalsymptomet på adhesiv kapsulitt (eller glenohumeral artrose)."
+          },
+          {
+            "label": "C",
+            "text": "Biceps-tendinitt",
+            "explanation": "Feil. Biceps-tendinitt gir lokal smerte fortil i sulcus bicipitalis uten global passiv innskrenkning i utadrotasjon."
+          },
+          {
+            "label": "D",
+            "text": "Akromioklavikulær (AC-) leddartrose",
+            "explanation": "Feil. AC-leddspatologi gir lokalisert ømhet over AC-leddet og smerte ved horisontal adduksjon (cross-body-test), men ikke global passiv kapsulær stivhet."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "prop-mcq-bryst-1",
+        "category": "Propedeutikk",
+        "topic": "Brystsmerter",
+        "subtopic": "Differensialdiagnoser",
+        "type": "mcq",
+        "title": "Klinisk bilde ved akutt aortadisseksjon",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 63 år gammel mann med dårlig regulert hypertensjon får plutselig maksimalt intense, «rivende» brystsmerter som stråler rett bak mellom skulderbladene. Hvilket klinisk funn styrker mistanken om akutt aortadisseksjon mest?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Smerte som lindres fullstendig av å lene seg fremover og forverres i ryggleie",
+            "explanation": "Feil. Posisjonsavhengig smerte som lindres ved fremoverlening er klassisk for akutt perikarditt."
+          },
+          {
+            "label": "B",
+            "text": "Smerte som reproduseres eksakt ved palpasjon over 3. kostokondralledd",
+            "explanation": "Feil. Palpasjonsømhet i brystveggen peker snarere mot kostokondritt / muskel-skjelettsmerte."
+          },
+          {
+            "label": "C",
+            "text": "Tydelig blodtrykksforskjell (> 20 mmHg) mellom høyre og venstre arm og ny diastolisk bilyd over aortastedet",
+            "explanation": "Riktig! Plutselig innsettende, rivende smerte mot ryggen kombinert med puls-/blodtrykksdifferanse mellom armene og eventuell aortainsuffisiens (diastolisk bilyd) er klassiske røde flagg for akutt type A-aortadisseksjon."
+          },
+          {
+            "label": "D",
+            "text": "Smerter kun ved måltider som lindres av syrenøytraliserende",
+            "explanation": "Feil. Måltidsrelaterte smerter som lindres av antacida taler for gastroøsofageal refluks eller ulcus."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "prop-mcq-kne-1",
+        "category": "Propedeutikk",
+        "topic": "Knesmerter og kneundersøkelse",
+        "subtopic": "Røde flagg og væske i ledd",
+        "type": "mcq",
+        "title": "Tolkning av hevelse etter kneskade – hemartros vs. hydrops",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 25 år gammel pasient vrir kneet under håndballkamp og får en kraftig, spent hevelse i kneet allerede i løpet av 2 timer. Hva tyder den raske hevelsen primært på?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Usammenhengende belastningsreaksjon uten strukturell skade",
+            "explanation": "Feil. Rask, uttalt hevelse innen få timer etter traume er et rødt flagg for alvorlig intraartikulær skade."
+          },
+          {
+            "label": "B",
+            "text": "Isolert skade i den avaskulære delen av menisken",
+            "explanation": "Feil. Meniskskader gir typisk langsommere hevelse (hydrops) over 12–24 timer fordi store deler av menisken er dårlig vaskularisert."
+          },
+          {
+            "label": "C",
+            "text": "Kronisk artroseutvikling som vanligvis oppstår akutt etter ett enkelt traume",
+            "explanation": "Feil. Artrose gir gradvise plager og eventuelt langsommere væskeansamling (hydrops), ikke akutt hemartros på 2 timer."
+          },
+          {
+            "label": "D",
+            "text": "Hemartros (blod i leddet), som gir sterk mistanke om ACL-ruptur, intraartikulær fraktur eller patellaluksasjon",
+            "explanation": "Riktig! Hevelse innen 1–4 timer skyldes blødning i leddhulen (hemartros) og er klassisk ved fremre korsbåndruptur, patellaluksasjon eller osteokondral/intraartikulær fraktur."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "prop-mcq-rygg-1",
+        "category": "Propedeutikk",
+        "topic": "Ryggsmerter",
+        "subtopic": "Røde flagg",
+        "type": "mcq",
+        "title": "Cauda equina-syndrom – kliniske kardinalsymptomer og hastegrad",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 47 år gammel mann med akutte korsryggsmerter og utstråling til begge bein forteller at han ikke klarer å tømme blæren skikkelig og føler seg nummen i skrittet («ridebukseområdet»). Hva er riktig vurdering og tiltak?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Mistenk cauda equina-syndrom – legg inn som øyeblikkelig hjelp til akutt MR og nevrokirurgisk vurdering",
+            "explanation": "Riktig! Blære-/sfinkterforstyrrelse, ridebukseanestesi og bilaterale radikulære utfall er absolutte røde flagg for cauda equina-syndrom og krever akutt sykehusinnleggelse (øyeblikkelig hjelp) for rask dekompresjon."
+          },
+          {
+            "label": "B",
+            "text": "Henvis til elektiv MR lumbalcolumna med ventetid 4–6 uker",
+            "explanation": "Feil. Mistanke om cauda equina krever øyeblikkelig innleggelse og akutt MR, ikke elektiv henvisning."
+          },
+          {
+            "label": "C",
+            "text": "Start med NSAIDs og fysioterapi, og kontroller hos fastlege om 2 uker",
+            "explanation": "Feil. Dette er farlig forsinkelse ved mistenkt cauda equina-syndrom, som kan gi varig blære-/tarm- og nervelammelse."
+          },
+          {
+            "label": "D",
+            "text": "Be pasienten ta en urinprøve for å utelukke cystitt før videre utredning",
+            "explanation": "Feil. Urinretensjon kombinert med ridebukseanestesi og ryggsmerter er nevrologisk øyeblikkelig hjelp, ikke en vanlig urinveisinfeksjon."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "prop-mcq-feber-1",
+        "category": "Propedeutikk",
+        "topic": "Feber",
+        "subtopic": "Røde flagg ved feber",
+        "type": "mcq",
+        "title": "Nøytropen feber og petekkier som røde flagg",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 58 år gammel kvinne som fikk cellegift for brystkreft for 9 dager siden ringer legevakten med temperatur 38,6 °C og lett frysninger, men føler seg ellers ganske kjekk. Hva er riktig håndtering?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Berolige henne og be henne se det an hjemme med paracetamol til neste dag siden allmenntilstanden er god",
+            "explanation": "Feil. Pasienter under cellegiftbehandling kan utvikle livstruende nøytropen sepsis svært raskt selv om de initialt virker relativt upåvirket."
+          },
+          {
+            "label": "B",
+            "text": "Mistenke nøytropen feber og legge henne inn som øyeblikkelig hjelp for blodprøver/blodkulturer og rask i.v. antibiotika",
+            "explanation": "Riktig! Temperatur ≥ 38,3 °C (eller ≥ 38,0 °C over 1 time) 7–14 dager etter kjemoterapi er en medisinsk nødsituasjon (nøytropen feber) som alltid krever øyeblikkelig sykehusinnleggelse og bredspektret i.v. antibiotika."
+          },
+          {
+            "label": "C",
+            "text": "Gi resept på peroral fenoksymetylpenicillin og be henne ta kontakt ved forverring",
+            "explanation": "Feil. Peroral smalspektret penicillin dekker ikke gramnegative staver og er helt utilstrekkelig ved mulig nøytropen feber."
+          },
+          {
+            "label": "D",
+            "text": "Be henne ta en hurtigtest for korona/influensa og avvente legekontakt ved positivt svar",
+            "explanation": "Feil. Virusprøver utelukker ikke livstruende bakteriell nøytropen sepsis og må ikke forsinke innleggelse."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "prop-mcq-psyk-1",
+        "category": "Propedeutikk",
+        "topic": "Psykiatrisk propedeutikk",
+        "subtopic": "Psykisk status og selvmordsrisiko",
+        "type": "mcq",
+        "title": "Systematisk vurdering av psykisk status og selvmordsrisiko",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 34 år gammel mann kommer til fastlegen med alvorlig nedstemthet, søvnløshet og håpløshetsfølelse siste måneden. Hvilket utsagn om vurdering av selvmordsrisiko er riktig?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Man bør unngå å spørre direkte om selvmordstanker fordi det kan sette pasienten på ideen",
+            "explanation": "Feil. Forskning viser tydelig at det å spørre direkte og empatisk om selvmordstanker IKKE øker risikoen, men tvert imot kan gi lettelse og åpne for hjelp."
+          },
+          {
+            "label": "B",
+            "text": "Selvmordsrisiko skal kun vurderes dersom pasienten selv tar opp temaet uoppfordret",
+            "explanation": "Feil. Mange pasienter med alvorlige selvmordstanker forteller ikke om dem med mindre legen spør direkte."
+          },
+          {
+            "label": "C",
+            "text": "Spør alltid direkte og konkret om selvmordstanker, eventuelle planer, tilgang til midler, tidligere forsøk og beskyttende faktorer",
+            "explanation": "Riktig! En strukturert vurdering innebærer å spørre direkte og åpent om dødsønsker, konkrete planer/metoder, tidligere selvmordsforsøk, rusbruk, akutt utløsende kriser og beskyttende nettverk."
+          },
+          {
+            "label": "D",
+            "text": "Dersom pasienten har en jobb, kan man utelukke akutt selvmordsrisiko",
+            "explanation": "Feil. Arbeid kan være en beskyttende faktor, men utelukker på ingen måte høy selvmordsrisiko."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "prop-mcq-delir-1",
+        "category": "Propedeutikk",
+        "topic": "Akutt funksjonssvikt, delirium og fall",
+        "subtopic": "Delirium vs. demens",
+        "type": "mcq",
+        "title": "Skille mellom akutt delirium og kronisk demens",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 83 år gammel kvinne på sykehjem har i løpet av det siste døgnet blitt brått urolig, desorientert og ser mennesker i rommet som ikke er der. Hun veksler mellom å være svært urolig og svært døsig. Hva skiller dette primært fra demens?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "At pasienten alltid har høy feber og nakkestivhet",
+            "explanation": "Feil. Eldre med delirium har ofte ikke feber selv ved alvorlig infeksjon (atypisk sykdomspresentasjon)."
+          },
+          {
+            "label": "B",
+            "text": "Gradvis kognitiv svikt over måneder til år med helt bevart våkenhet",
+            "explanation": "Feil. Dette er karakteristisk for demens, ikke akutt delirium."
+          },
+          {
+            "label": "C",
+            "text": "At tilstanden alltid er irreversibel og ikke trenger somatisk utredning",
+            "explanation": "Feil. Delirium er som regel reversibelt hvis man finner og behandler den utløsende somatiske årsaken (f.eks. UVI, pneumoni, elektrolyttforstyrrelse eller antikolinerge medikamenter)."
+          },
+          {
+            "label": "D",
+            "text": "Akutt debut over timer til dager, fluktuerende forløp og påvirket oppmerksomhet/bevissthetsnivå",
+            "explanation": "Riktig! Delirium (akutt forvirring) kjennetegnes av akutt debut, fluktuerende forløp i løpet av døgnet og svikt i oppmerksomhet/bevissthetsnivå – ofte utløst av somatisk årsak (infeksjon, legemidler, dehydrering, urinretensjon)."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "prop-mcq-diare-1",
+        "category": "Propedeutikk",
+        "topic": "Diaré",
+        "subtopic": "Akutt vs. kronisk og røde flagg",
+        "type": "mcq",
+        "title": "Røde flagg og differensialdiagnoser ved diaré",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 31 år gammel kvinne har hatt 6–8 løse avføringer daglig i 5 uker, nå også med synlig friskt blod, slim, nattlig avføringstrang og 4 kg vekttap. Hva er den viktigste kliniske tolkningen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Alarmsymptomer på organisk/inflammatorisk tarmsykdom (f.eks. IBD) – krever utredning med bl.a. blodprøver, fekal kalprotektin, avføringsprøver og koloskopi",
+            "explanation": "Riktig! Kronisk diaré (> 4 uker) med blod, nattlige symptomer og vekttap er klassiske røde flagg som krever målrettet utredning (infeksjonsprøver, fekal kalprotektin, blodprøver og rask henvisning til koloskopi)."
+          },
+          {
+            "label": "B",
+            "text": "Ukomplisert viral gastroenteritt som går over av seg selv",
+            "explanation": "Feil. Viral gastroenteritt varer vanligvis noen få dager og gir sjelden blodig diaré over 5 uker."
+          },
+          {
+            "label": "C",
+            "text": "Typisk irritabel tarmsyndrom (IBS) – krever ingen videre utredning",
+            "explanation": "Feil. Synlig blod i avføringen, nattlig diaré og vekttap er alarmsymptomer som taler sterkt mot ukomplisert IBS."
+          },
+          {
+            "label": "D",
+            "text": "Bivirkning av høyt fiberinntak – anbefal kun loperamid fast",
+            "explanation": "Feil. Man skal ikke maskere blodig, kronisk diaré med loperamid uten å avklare årsaken."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "prop-mcq-ikterus-1",
+        "category": "Propedeutikk",
+        "topic": "Ikterus",
+        "subtopic": "Pre-, intra- og posthepatisk ikterus",
+        "type": "mcq",
+        "title": "Tolkning av klinikk og lab ved posthepatisk (obstruktiv) ikterus",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 71 år gammel mann utvikler smertefri ikterus i løpet av 3 uker, kombinert med mørk (tefarget) urin, avfarget (kittfarget) avføring og intens hudkløe. Blodprøver viser høy konjugert bilirubin, markert forhøyet ALP og GT, men kun lett forhøyet ALAT. Hva er mest sannsynlig mekanisme?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Prehepatisk ikterus (hemolyse) med hovedsakelig ukonjugert hyperbilirubinemi",
+            "explanation": "Feil. Hemolyse gir ukonjugert hyperbilirubinemi (ikke konjugert), normal urin- og avføringsfarge og normal ALP/GT."
+          },
+          {
+            "label": "B",
+            "text": "Posthepatisk (obstruktiv) kolestase – obs. malign avløpshinder (f.eks. pancreashodekreft eller gallegangskreft)",
+            "explanation": "Riktig! Konjugert hyperbilirubinemi, høye kolestaseprøver (ALP/GT), mørk urin (vannløselig bilirubin skilles ut i urin), avfarget avføring og smertefri ikterus hos eldre er klassisk for posthepatisk obstruksjon (malignitet må utelukkes raskt med bildediagnostikk)."
+          },
+          {
+            "label": "C",
+            "text": "Gilberts syndrom",
+            "explanation": "Feil. Gilberts syndrom gir mild, forbigående ukonjugert hyperbilirubinemi uten kløe, avfarget avføring eller forhøyet ALP/GT."
+          },
+          {
+            "label": "D",
+            "text": "Isolert hepatocellulær skade uten kolestase",
+            "explanation": "Feil. Ved ren hepatocellulær skade dominerer kraftig forhøyet ALAT/ASAT fremfor ALP/GT."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "prop-mcq-dyspne-1",
+        "category": "Propedeutikk",
+        "topic": "Utredning av kronisk dyspné",
+        "subtopic": "Systematisk utredning",
+        "type": "mcq",
+        "title": "De vanligste årsakene og grunnutredning ved kronisk dyspné",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 67 år gammel tidligere røyker oppsøker fastlegen for gradvis økende anstrengelsesdyspné siste halvåret. Hvilken kombinasjon representerer de to hyppigste organsystemene bak kronisk dyspné, og hvilke grunnleggende undersøkelser bør inngå i første linje?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Sentralnervesystemet – MR caput som første undersøkelse",
+            "explanation": "Feil. MR caput er ikke førstevalg ved kronisk anstrengelsesdyspné."
+          },
+          {
+            "label": "B",
+            "text": "Lever og nyrer – kun leverprøver og ultralyd abdomen",
+            "explanation": "Feil. Lever- og nyresykdom kan gi dyspné sekundært (f.eks. overvæsking/ascites), men hjerte og lunger er langt hyppigst."
+          },
+          {
+            "label": "C",
+            "text": "Lunger og hjerte – anamnese/status, spirometri, EKG, blodprøver (bl.a. Hb og NT-proBNP) og ev. røntgen thorax",
+            "explanation": "Riktig! Over 80 % av kronisk dyspné skyldes lunge- (KOLS, astma, interstitiell lungesykdom) eller hjertesykdom (hjertesvikt, koronarsykdom), samt anemi/dekondisjonering. Spirometri, EKG, Hb og NT-proBNP er hjørnesteiner i primærutredningen."
+          },
+          {
+            "label": "D",
+            "text": "Utelukkende psykogen årsak – ingen somatiske tester er nødvendig hos røykere",
+            "explanation": "Feil. Somatiske årsaker som KOLS, hjertesvikt, lungekreft og anemi må alltid utelukkes grundig først."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "prop-mcq-vekttap-1",
+        "category": "Propedeutikk",
+        "topic": "Vekttap",
+        "subtopic": "Klinisk signifikant vekttap",
+        "type": "mcq",
+        "title": "Definisjon av ufrivillig vekttap og viktige differensialdiagnoser",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva regnes vanligvis som klinisk signifikant ufrivillig vekttap som krever systematisk utredning, og hvilke hovedgrupper av årsaker må du tenke på?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "≥ 1 % vekttap på ett år – skyldes nesten alltid diabetes type 1",
+            "explanation": "Feil. 1 % på ett år er innenfor normal variasjon og er ikke klinisk signifikant."
+          },
+          {
+            "label": "B",
+            "text": "Vekttap hos eldre er alltid en normal del av aldringen og trenger ikke utredning",
+            "explanation": "Feil. Ufrivillig vekttap hos eldre er IKKE normal aldring og er sterkt forbundet med sykdom og økt mortalitet."
+          },
+          {
+            "label": "C",
+            "text": "Kun vekttap over 20 kg uansett utgangsvekt – utredes kun med CT thorax/abdomen uten anamnese",
+            "explanation": "Feil. En slank person på 55 kg har et svært alvorlig vekttap lenge før 20 kg, og utredning starter alltid med grundig anamnese, status og basale blodprøver."
+          },
+          {
+            "label": "D",
+            "text": "≥ 5 % vekttap i løpet av 6 måneder (eller ≥ 10 % over 12 måneder) – tenk malignitet, kronisk organ-/GI-sykdom, endokrin sykdom (hypertyreose/diabetes), infeksjon og psykiske/sosiale årsaker",
+            "explanation": "Riktig! Ufrivillig vekttap ≥ 5 % på 6 måneder er definisjonen på klinisk signifikant vekttap og krever bred utredning rettet mot kreft, GI-/malabsorpsjon, hypertyreose/nyoppstått diabetes, kroniske infeksjoner, hjertesvikt/KOLS, legemidler og depresjon/underernæring."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "prop-mcq-gibloed-1",
+        "category": "Propedeutikk",
+        "topic": "Hematemese og melena",
+        "subtopic": "Øvre vs. nedre GI-blødning",
+        "type": "mcq",
+        "title": "Tolkning av melena og kaffegrutoppkast ved GI-blødning",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 72 år gammel mann som bruker naproksen (NSAID) mot knesmerter innlegges med svart, tjæreaktig og sterkt illeluktende avføring (melena) samt svimmelhet. BT er 96/58 mmHg og puls 112/min. Hvor sitter blødningen mest sannsynlig, og hva er førsteprioritet?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Øvre GI-traktus (proksimalt for Treitz' ligament, f.eks. blødende ulcus) – stabiliser sirkulasjon (ABC, 2 grove venekanyler, væske/blod, PPI i.v.) før gastroskopi",
+            "explanation": "Riktig! Melena oppstår når blod fordøyes av magesyre og enzymer, som typisk betyr øvre GI-blødning (ofte NSAID-utløst ulcus). Hemodynamisk stabilisering kommer alltid før endoskopi (øvre gastroskopi innen 24 t, raskere ved ustabilitet)."
+          },
+          {
+            "label": "B",
+            "text": "Distale rektum (hemoroider) – henvis til elektiv rektoskopi",
+            "explanation": "Feil. Hemoroider gir friskt rødt blod (hematochezi), ikke svart tjæreaktig melena, og pasienten er dessuten sirkulatorisk påvirket."
+          },
+          {
+            "label": "C",
+            "text": "Galleblæren – start umiddelbart med peroral jernbehandling",
+            "explanation": "Feil. Peroralt jerntilskudd kan riktignok farge avføringen svart, men forklarer ikke akutt hypotensjon, takykardi og melena."
+          },
+          {
+            "label": "D",
+            "text": "Tykktarmen – gi laksantia og avvent spontanstans",
+            "explanation": "Feil. Pasienten har tegn på hypovolemisk sjokk (takykardi/hypotensjon) og krever akutt stabilisering og utredning av øvre GI-blødning."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "prop-mcq-abdomen-1",
+        "category": "Propedeutikk",
+        "topic": "Akutt abdomen",
+        "subtopic": "Auskultasjon og ileus",
+        "type": "mcq",
+        "title": "Tarmlyder ved mekanisk ileus vs. paralytisk ileus/peritonitt",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 69 år gammel kvinne som tidligere er bukoperert kommer inn med takvise magesmerter, oppkast og manglende luftavgang. Hvilket auskultasjonsfunn støtter mistanken om tidlig mekanisk ileus (fremfor paralytisk ileus/diffus peritonitt)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Helt stille buk uten tarmlyder over flere minutter",
+            "explanation": "Feil. Stille buk («dødsstille abdomen») er typisk for paralytisk ileus eller avansert peritonitt, ikke tidlig mekanisk ileus."
+          },
+          {
+            "label": "B",
+            "text": "Høyklingende, metalliske og «sprutende» tarmlyder som ofte sammenfaller med smertetakene",
+            "explanation": "Riktig! Ved mekanisk ileus forsøker tarmen å presse innholdet forbi hinderet med kraftig peristaltikk, noe som gir karakteristiske høyklingende/metalliske tarmlyder synkront med kolikksmerter."
+          },
+          {
+            "label": "C",
+            "text": "Kontinuerlig systolisk bilyd over begge nyrearterier",
+            "explanation": "Feil. En systolisk bilyd over nyrearteriene kan tyde på nyrearteriestenose, ikke mekanisk ileus."
+          },
+          {
+            "label": "D",
+            "text": "Auskultasjon er uten verdi og gjøres alltid etter dyp palpasjon",
+            "explanation": "Feil. Auskultasjon skal alltid utføres FØR perkusjon og palpasjon for ikke å påvirke tarmperistaltikken."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "prop-mcq-hpl-1",
+        "category": "Propedeutikk",
+        "topic": "Helsepersonelloven",
+        "subtopic": "Taushetsplikt og opplysningsplikt",
+        "type": "mcq",
+        "title": "Hovedregel og unntak fra taushetsplikten i helsepersonelloven",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 17 år gammel pasient forteller deg på legekontoret at hun blir utsatt for alvorlig vold hjemme av sin far, men ber deg innstendig om ikke å si det til noen. Hva sier helsepersonelloven om din plikt i denne situasjonen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Taushetsplikten (§ 21) er alltid absolutt overfor barn og unge, så du kan ikke kontakte barnevernet",
+            "explanation": "Feil. Meldeplikten til barnevernet (§ 33) går foran taushetsplikten når det er grunn til å tro at et barn blir mishandlet eller utsatt for alvorlig omsorgssvikt."
+          },
+          {
+            "label": "B",
+            "text": "Du har kun lov til å informere faren siden pasienten er under 18 år",
+            "explanation": "Feil. Når forelderen er mistenkt for vold mot barnet, skal man ikke varsle forelderen på en måte som utsetter barnet for fare; barnevernet skal varsles direkte."
+          },
+          {
+            "label": "C",
+            "text": "Opplysningsplikten til barnevernet (HPL § 33) går foran taushetsplikten når det er grunn til å tro at et barn under 18 år blir utsatt for mishandling eller alvorlig omsorgssvikt",
+            "explanation": "Riktig! Etter helsepersonelloven § 33 har helsepersonell en selvstendig meldeplikt til barnevernet (uavhengig av taushetsplikten) når det er grunn til å tro at et barn under 18 år utsettes for mishandling eller alvorlig omsorgssvikt."
+          },
+          {
+            "label": "D",
+            "text": "Du kan bare sende bekymringsmelding hvis pasienten gir skriftlig samtykke",
+            "explanation": "Feil. Meldeplikten etter § 33 er en lovpålagt plikt som gjelder uten samtykke ved alvorlig bekymring."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "gk-mcq-mamma-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Mamma og endokrin",
+        "subtopic": "Trippeldiagnostikk",
+        "type": "mcq",
+        "title": "Trippeldiagnostikk ved nyoppdaget kul i brystet",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 52 år gammel kvinne oppsøker fastlegen med en nyoppdaget, uøm, fast kul i øvre laterale kvadrant av høyre bryst. Hvilke tre elementer inngår i standard «trippeldiagnostikk» ved brystsenteret?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Blodprøver (CA-125), CT thorax og klinisk palpasjon",
+            "explanation": "Feil. CA-125 er en ovarialkreftmarkør, og CT thorax er ikke en del av primær trippeldiagnostikk."
+          },
+          {
+            "label": "B",
+            "text": "Observasjon i 6 måneder, mammografi og kun blodprøve for østrogen",
+            "explanation": "Feil. En nyoppdaget kul hos en 52-åring skal henvises raskt (pakkeforløp brystkreft) til trippeldiagnostikk, ikke observeres i 6 måneder."
+          },
+          {
+            "label": "C",
+            "text": "MR mamma, PET-CT og genetisk BRCA-test før palpasjon",
+            "explanation": "Feil. Dette er spesialundersøkelser på bestemte indikasjoner, ikke standard trippeldiagnostikk."
+          },
+          {
+            "label": "D",
+            "text": "Klinisk undersøkelse, bildediagnostikk (mammografi og/eller ultralyd) og vevsprøve (sylinderbiopsi/FNAC)",
+            "explanation": "Riktig! Trippeldiagnostikk består alltid av (1) klinisk undersøkelse, (2) bildediagnostikk (mammografi + ultralyd; kun ultralyd ofte hos yngre < 35 år) og (3) morfologisk prøvetaking (sylinderbiopsi/cytologi)."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "gk-mcq-geriatri-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Intro geriatri",
+        "subtopic": "Atypisk sykdomspresentasjon",
+        "type": "mcq",
+        "title": "Atypisk sykdomspresentasjon og polyfarmasi hos skrøpelige eldre",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 86 år gammel skrøpelig mann med demens og 9 faste medisiner blir innlagt etter to fall hjemme og nyoppstått slapphet. Temperatur er 36,9 °C og han klager ikke over hoste eller svie ved vannlating. Hvilken klinisk vurdering er mest riktig?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Akutt funksjonssvikt og fall hos skrøpelige eldre er ofte første tegn på akutt somatisk sykdom (infeksjon, hjerteinfarkt, elektrolyttsvikt) eller legemiddelbivirkning – gjør bred somatisk vurdering og legemiddelgjennomgang",
+            "explanation": "Riktig! Hos skrøpelige eldre viser akutt sykdom seg ofte som uspesifikk funksjonssvikt, fall eller delirium («geriatriske kjemper») uten klassiske symptomer. Grundig utredning og kritisk legemiddelgjennomgang er essensielt."
+          },
+          {
+            "label": "B",
+            "text": "Infeksjon kan utelukkes fordi han er afebril og ikke har fokale luftveis- eller urinveissymptomer",
+            "explanation": "Feil. Skrøpelige eldre mangler ofte feber og typiske lokalsymptomer selv ved alvorlig infeksjon som pneumoni eller sepsis."
+          },
+          {
+            "label": "C",
+            "text": "Fall skyldes nesten alltid kun alderdomssvakhet, så han bør utskrives direkte uten blodprøver",
+            "explanation": "Feil. Akutt forverring og gjentatte fall har svært ofte behandlingsbare årsaker som ortostatisme, arytmi, infeksjon eller legemidler."
+          },
+          {
+            "label": "D",
+            "text": "Man bør øke dosen av eventuelle sovemedisiner så han holder seg i sengen",
+            "explanation": "Feil. Sedativa og hypnotika øker risikoen for både fall og delirium kraftig hos eldre."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "gk-mcq-dyspepsi-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Dyspepsi",
+        "subtopic": "Alarmsymptomer og gastroskopi",
+        "type": "mcq",
+        "title": "Indikasjon for rask gastroskopi ved dyspepsi",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilken av følgende pasienter med dyspepsi har klarest indikasjon for direkte henvisning til øvre endoskopi (gastroskopi) fremfor «test-and-treat» for Helicobacter pylori?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "En 27 år gammel frisk student med sure oppstøt etter kaffe og fet mat",
+            "explanation": "Feil. Ung pasient uten alarmsymptomer utredes/behandles primært konservativt eller med H. pylori-test, ikke øyeblikkelig gastroskopi."
+          },
+          {
+            "label": "B",
+            "text": "En 58 år gammel mann med nyoppstått dyspepsi, tidlig metthetsfølelse, 5 kg vekttap og nyoppdaget jernmangelanemi",
+            "explanation": "Riktig! Nyoppstått dyspepsi hos pasient > 45–50 år samt alarmsymptomer (vekttap, anemi, dysfagi, vedvarende oppkast, GI-blødning) krever direkte gastroskopi (pakkeforløp kreft ved begrunnet mistanke)."
+          },
+          {
+            "label": "C",
+            "text": "En 32 år gammel kvinne med intermitterende epigastriesmerter i 2 måneder og normal Hb",
+            "explanation": "Feil. Uten alarmsymptomer hos pasient under 45–50 år er ikke-invasiv H. pylori-testing («test-and-treat») eller prøvebehandling med PPI førstevalg."
+          },
+          {
+            "label": "D",
+            "text": "En 24 år gammel mann som fikk lindring etter 2 uker med PPI",
+            "explanation": "Feil. Ung pasient uten alarmsymptomer med god effekt av PPI trenger normalt ikke gastroskopi."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "gk-mcq-inf-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Infeksjonsmedisin",
+        "subtopic": "Akutt bakteriell meningitt",
+        "type": "mcq",
+        "title": "Mistenkt bakteriell meningitt – håndtering og strakstiltak",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 23 år gammel student innlegges med høy feber, kraftig hodepine, nakkestivhet, lysskyhet og økende somnolens. Hvilket prinsipp er viktigst i den akutte håndteringen i mottak?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Avvent alltid antibiotika i 4–6 timer til svar på CT caput, spinalpunksjon og blodkulturer foreligger",
+            "explanation": "Feil. Forsinkelse av antibiotika ved bakteriell meningitt øker dødeligheten dramatisk."
+          },
+          {
+            "label": "B",
+            "text": "Gi kun paracetamol og observer på sengepost til neste morgen",
+            "explanation": "Feil. Bakteriell meningitt er en akutt livstruende tilstand som krever øyeblikkelig behandling og overvåkning."
+          },
+          {
+            "label": "C",
+            "text": "Gi raskt empirisk i.v. antibiotika (cefotaksim/ceftriakson + ampicillin ved risikofaktorer) og deksametason i.v. uten forsinkelse (etter rask blodkultur/spinalpunksjon dersom ingen kontraindikasjoner)",
+            "explanation": "Riktig! Ved sterk mistanke om bakteriell meningitt må i.v. antibiotika og deksametason (før eller samtidig med første antibiotikadose) gis umiddelbart – bildediagnostikk må aldri forsinke behandlingsstart."
+          },
+          {
+            "label": "D",
+            "text": "Start med peroral doksycyklin som førstevalg",
+            "explanation": "Feil. Bakteriell meningitt krever høydosert intravenøs baktericid behandling med god penetrasjon over blod–hjerne-barrieren."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "gk-mcq-ab-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Antibiotika og resistens",
+        "subtopic": "Resistensmekanismer og antibiotikastyring",
+        "type": "mcq",
+        "title": "Hvorfor velges smalspektret penicillin som førstevalg ved ukomplisert pneumoni i Norge?",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En ellers frisk 45 år gammel mann får samfunnservervet pneumoni (CRB-65 = 0). I Norge anbefales fenoksymetylpenicillin fremfor bredspektrede antibiotika som ciprofloksacin eller cefalosporiner. Hva er den viktigste begrunnelsen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Penicillin dreper alle virus som forårsaker luftveisinfeksjoner",
+            "explanation": "Feil. Antibiotika har ingen effekt mot virus."
+          },
+          {
+            "label": "B",
+            "text": "Penicillin har ingen bivirkninger og gir aldri allergiske reaksjoner",
+            "explanation": "Feil. Penicillin kan gi bivirkninger og allergi, men ved fravær av allergi er det klart førstevalg."
+          },
+          {
+            "label": "C",
+            "text": "Ciprofloksacin har bedre effekt mot pneumokokker enn penicillin",
+            "explanation": "Feil. Ciprofloksacin har faktisk DÅRLIG effekt mot pneumokokker og er i tillegg kraftig resistensdrivende."
+          },
+          {
+            "label": "D",
+            "text": "Pneumokokker i Norge har svært lav resistens mot penicillin, og smalspektret behandling gir langt mindre økologisk skade og resistensutvikling (bl.a. mindre ESBL og C. difficile)",
+            "explanation": "Riktig! I Norge er de aller fleste pneumokokker fullt følsomme for penicillin. Smalspektret behandling er både effektivt og bevarer normalfloraen, noe som reduserer seleksjon av resistente bakterier og C. difficile-infeksjon."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "gk-mcq-uvi-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Urinveisinfeksjon",
+        "subtopic": "Cystitt vs. pyelonefritt",
+        "type": "mcq",
+        "title": "Skille mellom nedre UVI (cystitt) og øvre UVI (pyelonefritt) og behandlingsvalg",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 29 år gammel ikke-gravid kvinne oppsøker legevakten med dysuri og hyppig vannlating, men også feber 39,1 °C, frysninger, kvalme og bankeømhet i høyre nyrelosje. Hvilken diagnose og antibiotikastrategi er riktig etter norske retningslinjer?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Akutt pyelonefritt – ta urindyrkning og start antibiotika med god nyrevevspenetrasjon (f.eks. pivmecillinam/trimetoprim-sulfa p.o. hvis stabil, eller i.v. ampicillin + gentamicin ved innleggelse)",
+            "explanation": "Riktig! Feber og bankeømhet i nyrelosje tilsier pyelonefritt. Man sikrer alltid urindyrkning (og blodkultur ved innleggelse) og velger antibiotika som når høye vevskonsentrasjoner i nyrene (ikke nitrofurantoin)."
+          },
+          {
+            "label": "B",
+            "text": "Asymptomatisk bakteriuri – ingen behandling",
+            "explanation": "Feil. Pasienten har uttalte systemiske og lokale infeksjonssymptomer, ikke asymptomatisk bakteriuri."
+          },
+          {
+            "label": "C",
+            "text": "Ukomplisert akutt cystitt – gi nitrofurantoin i 3 dager",
+            "explanation": "Feil. Feber, frysninger og flanke-/bankeømhet betyr øvre UVI (pyelonefritt). Nitrofurantoin gir ikke terapeutiske vevskonsentrasjoner i nyreparenkymet og skal IKKE brukes ved pyelonefritt."
+          },
+          {
+            "label": "D",
+            "text": "Akutt pyelonefritt – gi alltid nitrofurantoin i 14 dager",
+            "explanation": "Feil. Nitrofurantoin konsentreres nesten utelukkende i blæreurinen og har dårlig effekt i nyrevev og blod."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "gk-mcq-lunge-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Lungesykdommer",
+        "subtopic": "Spirometri",
+        "type": "mcq",
+        "title": "Tolkning av spirometri ved KOLS vs. astma",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 64 år gammel mann med 40 pakkeår røykehistorikk tar spirometri. Etter inhalasjon av salbutamol (post-bronkodilatator) måles FEV1/FVC = 0,58 (58 %) og FEV1 = 62 % av forventet, uten signifikant reversibilitet (< 12 % og < 200 mL økning). Hva viser spirometrien?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Normal spirometri uten luftveisobstruksjon",
+            "explanation": "Feil. En post-bronkodilatator FEV1/FVC < 0,70 (eller under LLN) viser tydelig luftveisobstruksjon."
+          },
+          {
+            "label": "B",
+            "text": "Vedvarende (ikke fullt reversibel) luftveisobstruksjon forenlig med KOLS (GOLD grad 2)",
+            "explanation": "Riktig! Post-bronkodilatator FEV1/FVC < 0,70 bekrefter vedvarende luftveisobstruksjon (KOLS), og FEV1 mellom 50–79 % av forventet tilsvarer GOLD grad 2 (moderat obstruksjon)."
+          },
+          {
+            "label": "C",
+            "text": "Rent restriktivt ventilasjonsmønster (f.eks. lungefibrose)",
+            "explanation": "Feil. Ved rent restriktiv lungesykdom er FVC redusert, mens FEV1/FVC-ratioen er normal eller økt (> 0,70)."
+          },
+          {
+            "label": "D",
+            "text": "Fullt reversibel obstruksjon som utelukker KOLS",
+            "explanation": "Feil. Reversibiliteten her var < 12 % / < 200 mL, og FEV1/FVC forble godt under 0,70."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "gk-mcq-uro-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Urologi",
+        "subtopic": "Akutt skrotum",
+        "type": "mcq",
+        "title": "Testikkeltorsjon – klinikk og tidskritisk håndtering",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 16 år gammel gutt våkner kl. 04 med brått innsettende, sterke smerter i venstre testikkel og kvalme. Ved undersøkelse står venstre testikkel høyt og tverrstilt, er svært palpasjonsøm, og kremasterrefleksen mangler på venstre side. Hva er riktig tiltak?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Start peroral doksycyklin for epididymitt og avtal kontroll om 3 dager",
+            "explanation": "Feil. Akutt debut, høytstående/tverrstilt testikkel og bortfalt kremasterrefleks hos en tenåring er klassisk for testikkeltorsjon – antibiotika alene fører til testikkeltap."
+          },
+          {
+            "label": "B",
+            "text": "Henvis til poliklinisk ultralyd om 2–3 dager",
+            "explanation": "Feil. Ved testikkeltorsjon begynner irreversibel iskemi allerede etter ca. 4–6 timer; man kan ikke vente til poliklinisk time."
+          },
+          {
+            "label": "C",
+            "text": "Legg inn som øyeblikkelig hjelp for akutt kirurgisk eksplorasjon og detorkvering (helst innen 6 timer)",
+            "explanation": "Riktig! Testikkeltorsjon er en urologisk øyeblikkelig hjelp-tilstand der testikkelen må detorkveres kirurgisk (med fiksasjon av begge testikler) så raskt som mulig – optimalt innen 6 timer fra smertedebut."
+          },
+          {
+            "label": "D",
+            "text": "Gi kun paracetamol og ispose siden det trolig er en ufarlig hydrocele",
+            "explanation": "Feil. Hydrocele gir smertefri væskeansamling med positiv gjennomlysning, ikke akutte intense smerter og manglende kremasterrefleks."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "gk-mcq-chirmin-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Chirurgia minor",
+        "subtopic": "Sårbehandling og lokalanestesi",
+        "type": "mcq",
+        "title": "Prinsipper for primærsuturering av sår og bruk av lokalanestesi",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 35 år gammel snekker har fått et rent, skarpt kuttsår på 4 cm på underarmen for 3 timer siden. Hvilket utsagn om sårbehandling og lokalanestesi i chirurgia minor er riktig?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Sår på ekstremiteter bør aldri sutureres hvis de er eldre enn 1 time",
+            "explanation": "Feil. Rene kuttsår på ekstremiteter kan som hovedregel primærsutureres innen ca. 6–8 timer (i ansiktet ofte opptil 12–24 timer pga. rik blodsirkulasjon)."
+          },
+          {
+            "label": "B",
+            "text": "Bittskader fra hund eller katt bør alltid primærsutureres tett på hendene for best kosmetisk resultat",
+            "explanation": "Feil. Dyrebitt (særlig på hender) har svært høy infeksjonsrisiko og skal som hovedregel IKKE primærsutureres tett."
+          },
+          {
+            "label": "C",
+            "text": "Alle kuttsår skal lukkes med maksimal spenning og behandles rutinemessig med profylaktisk bredspektret antibiotika",
+            "explanation": "Feil. Sår skal lukkes uten spenning for god sirkulasjon/tilheling, og rene kuttsår skal IKKE ha rutinemessig profylaktisk antibiotika."
+          },
+          {
+            "label": "D",
+            "text": "Såret bør skylles grundig med sterilt fysiologisk saltvann/rent vann, inspiseres for skade på dype strukturer (sener/nerver) og fremmedlegemer, og deretter primærsutureres i lokalanestesi (samt sjekke tetanusstatus)",
+            "explanation": "Riktig! Grundig mekanisk rensing/skylling, testing av distal nerve- og senefunksjon, kontroll for fremmedlegemer, vurdering av tetanusprofylakse og spenningsfri suturering er grunnpilarene i sårbehandling."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "gk-mcq-mikro-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Tarmens mikrobiota",
+        "subtopic": "Antibiotikaassosiert diaré",
+        "type": "mcq",
+        "title": "Clostridioides difficile-infeksjon etter bredspektret antibiotika",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 76 år gammel kvinne utvikler rikelig, vandig og illeluktende diaré samt magesmerter og feber 8 dager etter en kur med klindamycin. Hvilken patogenese og diagnostikk er mest aktuell?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Overvekst av toksinproduserende Clostridioides difficile pga. forstyrret tarmmikrobiota – påvises med avføringsprøve (toksin/PCR)",
+            "explanation": "Riktig! Bredspektrede antibiotika (særlig klindamycin, cefalosporiner og kinoloner) forstyrrer den beskyttende tarmmikrobiotaen og gir rom for overvekst av toksinproduserende C. difficile (pseudomembranøs kolitt)."
+          },
+          {
+            "label": "B",
+            "text": "Matforgiftning med Staphylococcus aureus – krever alltid langvarig klindamycinkur",
+            "explanation": "Feil. Stafylokokk-matforgiftning gir akutt kvalme/oppkast 2–6 timer etter måltid, ikke febril diaré 8 dager etter klindamycin."
+          },
+          {
+            "label": "C",
+            "text": "Vanlig laktoseintoleranse – behandles best med loperamid og fortsatt bredspektret antibiotika",
+            "explanation": "Feil. Loperamid bør unngås ved mistenkt C. difficile (fare for toksisk megakolon), og utløsende antibiotikum bør seponeres hvis mulig."
+          },
+          {
+            "label": "D",
+            "text": "Cøliaki utløst direkte av klindamycin – påvises med urinstix",
+            "explanation": "Feil. Cøliaki er en glutenutløst autoimmun enteropati, ikke en akutt antibiotikaassosiert infeksjon."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "gk-mcq-mottak-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Mottaksmedisin",
+        "subtopic": "ABCDE og NEWS2",
+        "type": "mcq",
+        "title": "Systematisk primærundersøkelse etter ABCDE-prinsippet",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Du møter en akutt syk pasient i mottak med surklende respirasjon, cyanose, SpO2 82 %, puls 124/min og blodtrykk 90/55 mmHg. Hva er riktig rekkefølge etter ABCDE-prinsippet?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Start med E (kle av pasienten helt og let etter utslett) før du gjør noe med luftveiene",
+            "explanation": "Feil. Truede luftveier (A) og respirasjon (B) tar livet av pasienten raskest og skal alltid sikres før man går videre."
+          },
+          {
+            "label": "B",
+            "text": "Sikre fri luftvei først (A: kjeveløft/sug/svelgtube), deretter oksygen og respirasjonsstøtte (B), før sirkulasjonstiltak (C: venetilgang/væske)",
+            "explanation": "Riktig! ABCDE prioriterer «treat first what kills first»: A (Airway) må løses før B (Breathing), som løses før C (Circulation), D (Disability) og E (Exposure)."
+          },
+          {
+            "label": "C",
+            "text": "Ta en fullstendig medikamentanamnese før du gir oksygen eller sikrer luftveiene",
+            "explanation": "Feil. Livreddende tiltak på A og B skal alltid gjøres umiddelbart og aldri forsinkes av anamnese."
+          },
+          {
+            "label": "D",
+            "text": "Legg inn to grove venekanyler og gi 2 liter væske (C) før du sikrer den surklende luftveien (A)",
+            "explanation": "Feil. Uten fri luftvei hjelper ikke væskebehandling; A kommer alltid før C."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "gk-mcq-kard-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Kardiologi",
+        "subtopic": "Klaffesykdom",
+        "type": "mcq",
+        "title": "Klassiske kliniske funn og symptomtriade ved alvorlig aortastenose",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 77 år gammel mann utredes for anstrengelsesdyspné, brystsmerter ved oppoverbakke og en kortvarig synkope under snømåking. Hvilket auskultasjonsfunn forventer du ved alvorlig aortastenose?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "En blåsende holosystolisk bilyd med punktum maksimum over apeks og utstråling til venstre aksille",
+            "explanation": "Feil. Dette er det klassiske funnet ved mitralinsuffisiens, ikke aortastenose."
+          },
+          {
+            "label": "B",
+            "text": "En høyfrekvent tidlig diastolisk decrescendo-bilyd langs venstre sternalrand",
+            "explanation": "Feil. En tidlig diastolisk decrescendo-bilyd langs venstre sternalrand er typisk for aortainsuffisiens."
+          },
+          {
+            "label": "C",
+            "text": "En ru, crescendo-decrescendo (ruterformet) systolisk bilyd over 2. interkostalrom til høyre for sternum med utstråling til halskarene (a. carotis)",
+            "explanation": "Riktig! Aortastenose gir den klassiske symptomtriaden dyspné, angina og anstrengelsessynkope, samt en ru systolisk ejeksjonsbilyd over høyre 2. ICR med utstråling til halskarene og ofte svekket A2."
+          },
+          {
+            "label": "D",
+            "text": "En lavfrekvent middiastolisk rumling over apeks med åpningssmell (opening snap)",
+            "explanation": "Feil. Dette er typisk for mitralstenose."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "gk-mcq-gastrokir-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Gastrokirurgi",
+        "subtopic": "Ileus og strangulasjon",
+        "type": "mcq",
+        "title": "Tegn på strangulasjon/tarmiskemi ved mekanisk ileus",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En pasient innlagt til konservativ observasjon for adheranseileus får i løpet av kvelden kontinuerlige, intense magesmerter (ikke lenger bare takvise), stigende puls, feber, peritonitt-tegn og økende laktat i arteriell blodgass. Hva indikerer denne endringen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "At ileusen er i ferd med å løse seg spontant",
+            "explanation": "Feil. Overgang fra takvise til konstante smerter kombinert med peritonitt og laktatstigning er et alvorlig faresignal, ikke bedring."
+          },
+          {
+            "label": "B",
+            "text": "At pasienten kun trenger mer klyster og observasjon til neste dag",
+            "explanation": "Feil. Dette forsinker nødvendig akutt kirurgi og medfører høy risiko for tarmnekrose, perforasjon og sepsis."
+          },
+          {
+            "label": "C",
+            "text": "Bivirkning av nasogastrisk sonde uten klinisk betydning",
+            "explanation": "Feil. Nasogastrisk sonde avlaster tarmen og gir ikke peritonitt eller laktatstigning."
+          },
+          {
+            "label": "D",
+            "text": "Mistanke om strangulasjon / tarmiskemi – krever øyeblikkelig kirurgisk intervensjon",
+            "explanation": "Riktig! Kontinuerlige smerter, peritonitt, feber/takykardi og stigende laktat/leukocytter ved mekanisk ileus er klassiske faresignaler på strangulasjon og truet tarmviabilitet, som krever akutt operasjon."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "gk-mcq-gastromed-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Gastromedisin",
+        "subtopic": "Inflammatorisk tarmsykdom (IBD)",
+        "type": "mcq",
+        "title": "Sentral forskjell mellom ulcerøs kolitt og Crohns sykdom",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilket av følgende kjennetegn skiller typisk Crohns sykdom fra ulcerøs kolitt?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Crohns sykdom kan ramme hele GI-traktus fra munn til anus, har usammenhengende («skip») lesjoner og transmural inflammasjon med risiko for fistler og strikturer",
+            "explanation": "Riktig! Transmural inflammasjon gjennom hele tarmveggen (som gir fistler, abscesser og strikturer), «skip lesions» og affeksjon hvor som helst i GI-traktus (hyppigst terminale ileum) er typisk for Crohns sykdom."
+          },
+          {
+            "label": "B",
+            "text": "Crohns sykdom affiserer utelukkende slimhinnen (mukosa) og brer seg alltid kontinuerlig fra rektum og proksimalt",
+            "explanation": "Feil. Dette er beskrivelsen av ulcerøs kolitt (kontinuerlig fra rektum, kun mukosa/submukosa)."
+          },
+          {
+            "label": "C",
+            "text": "Ulcerøs kolitt gir aldri blodig diaré",
+            "explanation": "Feil. Blodig diaré og slim er tvert imot hovedsymptomet ved ulcerøs kolitt."
+          },
+          {
+            "label": "D",
+            "text": "Røyking beskytter mot Crohns sykdom, men forverrer ulcerøs kolitt",
+            "explanation": "Feil. Det er motsatt: røyking forverrer Crohns sykdom betydelig (og øker tilbakefall/komplikasjoner)."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "gk-mcq-ortho-hand-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Ortopedi: Hånd og håndledd",
+        "subtopic": "Skafoidfraktur",
+        "type": "mcq",
+        "title": "Håndtering av mistenkt skafoidfraktur ved normalt primærrøntgen",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 24 år gammel mann faller på utstrakt hånd og har uttalt palpasjonsømhet i den anatomiske snusdåsen (tabatièren) samt smerte ved aksialt trykk mot tommelen. Primært røntgen håndledd/skafoid viser ingen synlig fraktur. Hva er riktig tiltak?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Avslutt uten tiltak siden normalt røntgen utelukker skafoidfraktur",
+            "explanation": "Feil. Opptil 15–20 % av skafoidfrakturer er ikke synlige på primært røntgenbilde."
+          },
+          {
+            "label": "B",
+            "text": "Immobiliser i gips/skafoidskinne og gjør ny klinisk/radiologisk kontroll (røntgen eller MR/CT) innen 10–14 dager",
+            "explanation": "Riktig! Ved klinisk mistanke om skafoidfraktur (ømhet i tabatièren) skal pasienten alltid behandles som fraktur med gips/ortose og kontrolleres med MR/CT eller nytt røntgen etter ca. 10–14 dager for å unngå pseudartrose og avaskulær nekrose."
+          },
+          {
+            "label": "C",
+            "text": "Send pasienten direkte til akutt åpen operasjon uten videre bildediagnostikk",
+            "explanation": "Feil. Udislokerte/mistenkte skafoidfrakturer behandles primært konservativt med gips etter diagnostisk avklaring."
+          },
+          {
+            "label": "D",
+            "text": "Gi kun kortisoninjeksjon i håndleddet",
+            "explanation": "Feil. Kortisoninjeksjon har ingen plass ved akutt frakturmistanke."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "gk-mcq-ortho-fot-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Ortopedi: Fot og ankelplager",
+        "subtopic": "Akutt ankeltraume og akillessene",
+        "type": "mcq",
+        "title": "Klinisk diagnostikk av akutt akillesseneruptur (Thompsons test)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 44 år gammel mann spiller badminton, føler plutselig et «spark bak i leggen» og hører et smell. Han klarer ikke å gå opp på tå på den skadde foten. Ved undersøkelse i mageleie klemmer du rundt leggmuskulaturen (Thompsons test), og foten gjør INGEN plantarfleksjon. Hva betyr dette funnet?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Normalt funn som utelukker akillesseneruptur",
+            "explanation": "Feil. Ved intakt akillessene gir kompresjon av leggen tydelig plantarfleksjon av foten."
+          },
+          {
+            "label": "B",
+            "text": "Isolert lateral leddbåndskade i ankelen",
+            "explanation": "Feil. Lateral ankeldistorsjon påvirker ikke akillessenen eller Thompsons test."
+          },
+          {
+            "label": "C",
+            "text": "Positiv Thompsons test – bekrefter total akillesseneruptur",
+            "explanation": "Riktig! Manglende plantarfleksjon ved klem på leggen (positiv Thompsons test) sammen med palpabelt søkk i senen og manglende evne til ettbeins tåhev bekrefter klinisk total akillesseneruptur."
+          },
+          {
+            "label": "D",
+            "text": "Dyp venetrombose uten seneskade",
+            "explanation": "Feil. DVT kan være en differensialdiagnose ved leggsmerter, men gir ikke bortfalt plantarfleksjon ved Thompsons test eller palpabel senefeil."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "gk-mcq-ortho-deg-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Ortopedi: Degenerative ortopediske lidelser",
+        "subtopic": "Artrosebehandling",
+        "type": "mcq",
+        "title": "Førstelinjebehandling og klassiske røntgenfunn ved kneartrose",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 65 år gammel kvinne med lett overvekt får påvist kneartrose med igangsettingssmerter og belastningssmerter. Hva utgjør den viktigste grunnpilaren i førstelinjebehandlingen, og hvilke typiske røntgenfunn ses ved artrose?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Total kneprotese umiddelbart som første tiltak for alle pasienter med røntgenfunn",
+            "explanation": "Feil. Protese vurderes først ved uttalte smerter/funksjonstap som ikke responderer tilfredsstillende på konservativ behandling."
+          },
+          {
+            "label": "B",
+            "text": "Artroskopisk «opprenskning» (skylling) som standardbehandling ved ukomplisert artrose",
+            "explanation": "Feil. Artroskopisk opprenskning ved degenerativ kneartrose har ikke dokumentert bedre effekt enn placebo/trening og anbefales ikke."
+          },
+          {
+            "label": "C",
+            "text": "Langvarig total sengeleie og opioider fast; røntgen viser kun periostal avløsning",
+            "explanation": "Feil. Inaktivitet forverrer artroseplager og muskelstyrke, og opioider bør unngås."
+          },
+          {
+            "label": "D",
+            "text": "Informasjon, tilpasset trening/fysioterapi og vektreduksjon ved overvekt; røntgen viser typisk redusert leddspalte, osteofytter, subkondral sklerose og subkondrale cyster",
+            "explanation": "Riktig! Aktiv grunnbebehandling (informasjon, veiledet styrke-/bevegelighetstrening og vektreduksjon) er førstevalg ved artrose. De fire klassiske røntgenfunnene (LOSS) er avsmalnet leddspalte, osteofytter, subkondral sklerose og subkondrale cyster."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "gk-mcq-ortho-traume-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Ortopedi: Traumatologi",
+        "subtopic": "Akutt kompartmentsyndrom",
+        "type": "mcq",
+        "title": "Tidligste kardinalsymptom og akutt tiltak ved losjesyndrom (kompartmentsyndrom)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 28 år gammel mann er operert med margnagle for en tibiafraktur for 6 timer siden. Han får nå ekstremt sterke, økende smerter i leggen som ikke lindres av gjentatte morfindoser, og uttalt smerte når du passivt strekker tærne. Distal puls i a. dorsalis pedis er fortsatt palpabel. Hva er riktig vurdering?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Høy mistanke om akutt kompartmentsyndrom – fjern stramme bandasjer/gips umiddelbart og tilkall ortoped for akutt fasciotomi",
+            "explanation": "Riktig! Uforholdsmessig sterk, økende smerte (særlig ved passiv strekk av muskulaturen i losjen) er det viktigste og tidligste tegnet på akutt kompartmentsyndrom. All sirkulær bandasje/gips må klippes helt opp og ortoped varsles øyeblikkelig for akutt fasciotomi."
+          },
+          {
+            "label": "B",
+            "text": "Siden fotpulsen fortsatt er palpabel, kan akutt kompartmentsyndrom utelukkes",
+            "explanation": "Feil. Bortfall av puls er et SVÆRT SENT tegn (ofte etter at irreversibel muskelnekrose allerede har inntrådt). Bevart puls utelukker aldri kompartmentsyndrom!"
+          },
+          {
+            "label": "C",
+            "text": "Hev beinet høyt over hjertehøyde og gi enda mer morfin til smerten gir seg",
+            "explanation": "Feil. Å heve ekstremiteten høyt kan redusere arterielt perfusjonstrykk ytterligere; beinet bør ligge i hjertehøyde mens kirurgisk dekompresjon klargjøres."
+          },
+          {
+            "label": "D",
+            "text": "Avvent til neste morgen for å se om pasienten utvikler lammelser",
+            "explanation": "Feil. Irreversibel muskel- og nerveskade oppstår allerede etter 4–6 timer med forhøyet losjetrykk."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "gk-mcq-ortho-fraktur-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Ortopedi: Basal frakturlære",
+        "subtopic": "Åpne frakturer",
+        "type": "mcq",
+        "title": "Prinsipper for akutt håndtering av åpen fraktur",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 39 år gammel syklist faller og pådrar seg en leggfraktur der en beinende har stukket ut gjennom et 3 cm stort sår i huden (åpen fraktur). Hvilke akutte tiltak er viktigst i mottak før operasjon?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Sy igjen hudsåret stramt i akuttmottaket uten antibiotika for å hindre bakterier i å komme inn",
+            "explanation": "Feil. Åpne frakturer skal aldri lukkes i akuttmottaket uten kirurgisk revisjon på operasjonsstuen, og i.v. antibiotika må startes tidlig."
+          },
+          {
+            "label": "B",
+            "text": "Grovrensing, steril fuktig kompress over såret, grovreponering/immobilisering, sjekk av distal nevrovaskulær status, rask i.v. antibiotika og vurdering av tetanusprofylakse",
+            "explanation": "Riktig! Åpne frakturer har høy risiko for dyp infeksjon/osteomyelitt. Tidlig i.v. antibiotika (innen 1 time), tetanusstatus, steril tildekking, immobilisering og vurdering av distal sirkulasjon/nerve er nøkkeltiltak før kirurgisk revisjon og stabilisering."
+          },
+          {
+            "label": "C",
+            "text": "Avvent antibiotika i 48 timer til dyrkningssvar fra såret foreligger",
+            "explanation": "Feil. Profylaktisk i.v. antibiotika skal gis så raskt som mulig etter skaden – forsinkelse øker infeksjonsrisikoen betydelig."
+          },
+          {
+            "label": "D",
+            "text": "Unngå å undersøke fotpuls og sensibilitet fordi det kan gjøre vondt",
+            "explanation": "Feil. Distal nevrovaskulær status skal ALLTID undersøkes og dokumenteres både før og etter reposisjon/immobilisering."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "gk-mcq-endo-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Endokrinologi",
+        "subtopic": "Tyreoideasykdom",
+        "type": "mcq",
+        "title": "Laboratoriefunn ved primær hypotyreose",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 48 år gammel kvinne oppsøker fastlegen med tretthet, frysing, obstipasjon, tørr hud og lett vektøkning siste månedene. Hvilket blodprøvemønster er klassisk for ubehandlet primær hypotyreose (f.eks. Hashimotos tyreoiditt)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Lav TSH og høy fritt T4",
+            "explanation": "Feil. Lav TSH og høy fritt T4 er mønsteret ved primær hypertyreose."
+          },
+          {
+            "label": "B",
+            "text": "Lav TSH og lav fritt T4",
+            "explanation": "Feil. Lav/normal TSH sammen med lav fritt T4 tyder på sentral (sekundær/hypofysær) hypotyreose, som er langt sjeldnere enn primær hypotyreose."
+          },
+          {
+            "label": "C",
+            "text": "Høy TSH og lav fritt T4 (ofte sammen med positiv anti-TPO)",
+            "explanation": "Riktig! Når skjoldbruskkjertelen svikter (primær hypotyreose), faller fritt T4 og negativ feedback på hypofysen bortfaller, slik at TSH stiger kraftig. Anti-TPO er oftest positiv ved autoimmun tyreoiditt (Hashimoto)."
+          },
+          {
+            "label": "D",
+            "text": "Normal TSH og kraftig forhøyet kalsium",
+            "explanation": "Feil. Forhøyet kalsium peker mot hyperparatyreoidisme eller malignitet, ikke hypotyreose."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "gk-mcq-hem-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Hematologi",
+        "subtopic": "Anemiutredning",
+        "type": "mcq",
+        "title": "Utredning av nyoppdaget mikrocytær jernmangelanemi hos eldre",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 68 år gammel mann får påvist Hb 9,8 g/dL, lav MCV (72 fL) og svært lavt ferritin (8 µg/L) på rutineblodprøver. Han har ingen kjente blødninger. Hva er det aller viktigste diagnostiske steget i tillegg til jerntilskudd?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Gi kun jerntabletter i 3 måneder uten videre utredning siden jernmangel er svært vanlig",
+            "explanation": "Feil. Hos menn og postmenopausale kvinner skal nyoppdaget jernmangelanemi ALLTID utredes for årsak – særlig okkult gastrointestinal blødning."
+          },
+          {
+            "label": "B",
+            "text": "Utrede kun for hemolytisk anemi uten GI-utredning",
+            "explanation": "Feil. Hemolyse gir typisk normocytær/makrocytær anemi med høye retikulocytter, høy LD og lav haptoglobin – ikke lavt ferritin."
+          },
+          {
+            "label": "C",
+            "text": "Start umiddelbart med vitamin B12-injeksjoner fordi lav MCV betyr B12-mangel",
+            "explanation": "Feil. Vitamin B12- og folatmangel gir MAKROCYTÆR anemi (høy MCV > 100 fL), ikke lav MCV."
+          },
+          {
+            "label": "D",
+            "text": "Utred for okkult gastrointestinal blødning/malignitet (f.eks. kolorektal kreft eller ventrikkelsår) med bl.a. gastroskopi og koloskopi",
+            "explanation": "Riktig! Nyoppdaget jernmangelanemi hos menn og postmenopausale kvinner skyldes ofte kronisk okkult GI-blødning og skal utredes målrettet for å utelukke kolorektal kreft, øvre GI-patologi eller cøliaki."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "gk-mcq-nefro-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Nefrologi",
+        "subtopic": "Akutt nyreskade (AKI)",
+        "type": "mcq",
+        "title": "Systematisk inndeling og initial utredning av akutt nyreskade (AKI)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 74 år gammel mann innlegges etter 3 dager med kraftig oppkast og diaré. Kreatinin har steget fra 82 til 215 µmol/L, og han bruker ramipril og furosemid. Hva er den mest sannsynlige hovedårsaken, og hvilke tiltak bør gjøres umiddelbart?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Prerenal AKI pga. hypovolemi forverret av ACE-hemmer/diuretikum – pause nefrotoksiske/hemodynamisk aktive legemidler, gi kontrollert i.v. væske, overvåk diurese/kalium og gjør blæreskanning for å utelukke postrenal obstruksjon",
+            "explanation": "Riktig! Væsketap kombinert med ACE-hemmer og diuretikum er en klassisk årsak til prerenal AKI. Viktigste akutte tiltak er å pause utløsende medikamenter («sykedagsregler»), korrigere volumstatus, overvåke kalium/syre-base og alltid utelukke postrenalt avløpshinder (blæreskanning/UL)."
+          },
+          {
+            "label": "B",
+            "text": "Øk dosen furosemid for å presse i gang urinproduksjonen før væsketilførsel",
+            "explanation": "Feil. Slyngediuretika ved dehydrering og prerenal AKI forverrer hypovolemien og nyreskaden kraftig."
+          },
+          {
+            "label": "C",
+            "text": "Start høydose NSAID for å redusere inflammasjon i nyrene",
+            "explanation": "Feil. NSAIDs konstringerer afferent arteriole og kan utløse eller forverre akutt nyresvikt dramatisk."
+          },
+          {
+            "label": "D",
+            "text": "Gjør alltid nyrebiopsi første timen før væskebehandling og blæreskanning",
+            "explanation": "Feil. Nyrebiopsi brukes ved mistanke om primær glomerulonefritt/vaskulitt etter at prerenale og postrenale årsaker er avklart."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "gk-mcq-fysmed-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Fysikalsk medisin",
+        "subtopic": "Radikulopati og rehabilitering",
+        "type": "mcq",
+        "title": "Nerverotsaffeksjon (L5 vs. S1) og prinsipper ved uspesifikke ryggsmerter",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 41 år gammel kvinne har utstrålende smerter fra korsryggen langs baksiden av låret, lateralsiden av leggen og ut mot stortåen. Ved undersøkelse finner du svekket kraft ved dorsalfleksjon av stortå og ankel (droppfot-tendens) og positiv Lasègue. Hvilken nerverot er mest sannsynlig affisert?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "L3-roten",
+            "explanation": "Feil. L3/L4-affeksjon gir typisk smerte på fremside lår/medial legg og svekket quadriceps / patellarrefleks."
+          },
+          {
+            "label": "B",
+            "text": "L5-roten",
+            "explanation": "Riktig! L5-radikulopati gir typisk utstråling lateralt på leggen ut til stortå/fotrygg og svekket dorsalfleksjon i ankel og stortå (m. extensor hallucis longus)."
+          },
+          {
+            "label": "C",
+            "text": "L4-roten",
+            "explanation": "Feil. L4-affeksjon gir typisk svekket patellarrefleks og sensibilitetsutfall medialt på leggen."
+          },
+          {
+            "label": "D",
+            "text": "S1-roten",
+            "explanation": "Feil. S1-radikulopati gir utstråling til hæl/laterale fotrand, svekket plantarfleksjon (tågang) og svekket akillesrefleks."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "gk-mcq-plastikk-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Plastikkirurgi",
+        "subtopic": "Brannskader",
+        "type": "mcq",
+        "title": "Initial førstehjelp, arealberegning og væskebehandling ved brannskader",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En 32 år gammel mann pådrar seg en 2. grads (delhud) skoldingskade over hele fremsiden av høyre arm og hele fremsiden av truncus (bryst + mage). Omtrent hvor stor prosent av kroppsoverflaten (TBSA) er forbrent etter «9-er-regelen», og hva er riktig førstehjelp?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ca. 9 % TBSA – smør på tykt lag med smør eller olje",
+            "explanation": "Feil. Fremsiden av truncus alene er 18 %, og man skal aldri smøre olje/smør på ferske brannskader."
+          },
+          {
+            "label": "B",
+            "text": "Ca. 45 % TBSA – bruk isbiter direkte på huden i 1 time",
+            "explanation": "Feil. Arealet er 22,5 % (ikke 45 %), og isvann/isbiter gir vasokonstriksjon og forverrer vevsskaden samt gir hypotermi."
+          },
+          {
+            "label": "C",
+            "text": "Ca. 22,5 % TBSA (18 % fremside truncus + 4,5 % fremside én arm) – kjøl med lunkent/kjølig vann (~15–20 °C i 20 min), unngå hypotermi og start i.v. væske (Ringer-acetat) etter Parklands formel",
+            "explanation": "Riktig! Etter 9-er-regelen utgjør hele fremsiden av truncus 18 % og fremsiden av én arm 4,5 % (= 22,5 %). En brannskade > 15–20 % hos voksne krever systematisk i.v. væskeresuscitering (Parklands formel: 2–4 mL × kg × %TBSA første 24 t, halvparten første 8 t) og forebygging av hypotermi."
+          },
+          {
+            "label": "D",
+            "text": "Ca. 10 % TBSA – trenger ingen legekontakt eller væskevurdering",
+            "explanation": "Feil. 22,5 % TBSA er en stor brannskade som krever sykehusinnleggelse og vurdering for brannskadeavdeling."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "farm-mcq-dyn-1",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Farmakodynamikk",
+        "type": "mcq",
+        "title": "Kompetitiv vs. ikke-kompetitiv antagonisme på dose-responskurven",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvordan påvirker en reversibel kompetitiv antagonist (f.eks. nalokson ved opioidreseptorer) dose-responskurven til en full agonist?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Antagonisten gir høyere maksimal effekt enn full agonist alene",
+            "explanation": "Feil. En ren antagonist har ingen egenaktivitet (effektivitet = 0)."
+          },
+          {
+            "label": "B",
+            "text": "Maksimal effekt (Emax) senkes permanent og kan ikke overvinnes ved å øke agonistdosen",
+            "explanation": "Feil. Redusert Emax som ikke kan overvinnes ved høyere agonistdose er kjennetegnet på ikke-kompetitiv (eller irreversibel) antagonisme."
+          },
+          {
+            "label": "C",
+            "text": "Kurven forskyves mot venstre (lavere EC50)",
+            "explanation": "Feil. Forskyvning mot venstre betyr økt potens (f.eks. positiv allosterisk modulator), ikke antagonisme."
+          },
+          {
+            "label": "D",
+            "text": "Kurven forskyves mot høyre (høyere EC50), men maksimal effekt (Emax) kan fortsatt oppnås ved å øke agonistdosen",
+            "explanation": "Riktig! En reversibel kompetitiv antagonist konkurrerer om samme bindingssted som agonisten. Høyere agonistkonsentrasjon kan fortrenge antagonisten, slik at kurven parallellforskyves til høyre uten reduksjon i Emax."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "farm-mcq-dyn-2",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Farmakodynamikk",
+        "type": "mcq",
+        "title": "Partiell agonist – klinisk effekt alene og sammen med full agonist",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Buprenorfin er en partiell agonist på µ-opioidreseptorer med svært høy affinitet. Hva skjer dersom en pasient som bruker høye doser av en full µ-agonist (f.eks. heroin eller metadon) plutselig får buprenorfin?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Buprenorfin fortrenger den fulle agonisten og virker funksjonelt som en antagonist, noe som kan utløse akutte abstinenser",
+            "explanation": "Riktig! En partiell agonist med høy affinitet fortrenger full agonist fra reseptorene og senker total reseptoraktivering til sitt eget lavere tak (Emax), noe som kan utløse kraftig abstinens hos opioidavhengige."
+          },
+          {
+            "label": "B",
+            "text": "Buprenorfin binder ikke til reseptoren fordi den fulle agonisten allerede er der",
+            "explanation": "Feil. Buprenorfin har svært høy affinitet og fortrenger den fulle agonisten fra reseptoren."
+          },
+          {
+            "label": "C",
+            "text": "Buprenorfin forsterker den fulle agonistens effekt og øker maksimal respirasjonsdepresjon",
+            "explanation": "Feil. En partiell agonist har lavere egenaktivitet (Emax) enn en full agonist."
+          },
+          {
+            "label": "D",
+            "text": "Buprenorfin har ingen farmakologisk effekt når den gis alene",
+            "explanation": "Feil. Alene virker en partiell agonist som en agonist med sub-maksimal effekt (Emax mellom 0 og full agonist)."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "farm-mcq-kin-1",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Farmakokinetikk",
+        "type": "mcq",
+        "title": "Førstepassasjemetabolisme og biotilgjengelighet (F)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Glyseroltrinitrat (nitroglyserin) gis ofte sublingualt (under tungen) fremfor å svelges som vanlig tablett. Hva er den viktigste farmakokinetiske årsaken til dette?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Fordi legemidler ikke kan absorberes fra tynntarmen",
+            "explanation": "Feil. Tynntarmen er hovedstedet for absorpsjon av de fleste perorale legemidler."
+          },
+          {
+            "label": "B",
+            "text": "For å unngå kraftig førstepassasjemetabolisme i tarmvegg og lever, som ellers gir svært lav oral biotilgjengelighet",
+            "explanation": "Riktig! Venøs drenasje fra munnslimhinnen går direkte til systemisk sirkulasjon (v. cava superior) og omgår portakretsløpet og leveren, noe som gir rask effekt og unngår massiv førstepassasjemetabolisme."
+          },
+          {
+            "label": "C",
+            "text": "For å sikre langsom depotvirkning over 24 timer",
+            "explanation": "Feil. Sublingual administrasjon gir svært rask innsettende, kortvarig effekt – ikke 24-timers depotvirkning."
+          },
+          {
+            "label": "D",
+            "text": "For å øke bindingen til magesyre før absorpsjon",
+            "explanation": "Feil. Sublingual administrasjon omgår magesekken helt."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "farm-mcq-kin-2",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Farmakokinetikk",
+        "type": "mcq",
+        "title": "Halveringstid (t1/2), steady state (Css) og metningsdose",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Et legemiddel med første ordens kinetikk og halveringstid på 24 timer startes med fast daglig vedlikeholdsdose uten metningsdose. Omtrent hvor lang tid tar det før legemiddelet når likevektskonsentrasjon (steady state), og hva avgjør størrelsen på en eventuell metningsdose?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ca. 24 timer (1 halveringstid); metningsdosen bestemmes av clearance",
+            "explanation": "Feil. Etter 1 halveringstid har man kun nådd 50 % av steady state, og metningsdose avhenger av distribusjonsvolum (Vd), ikke clearance."
+          },
+          {
+            "label": "B",
+            "text": "Ca. 10–14 døgn; metningsdosen bestemmes utelukkende av pasientens alder",
+            "explanation": "Feil. 4–5 halveringstider her tilsvarer 4–5 døgn, og metningsdose styres primært av Vd."
+          },
+          {
+            "label": "C",
+            "text": "Ca. 4–5 døgn (4–5 halveringstider); metningsdosen bestemmes primært av distribusjonsvolumet (Vd) og ønsket plasmakonsentrasjon",
+            "explanation": "Riktig! Ved første ordens kinetikk tar det ca. 4–5 halveringstider å nå > 94–97 % av steady state (uavhengig av dosen). For å nå terapeutisk nivå raskt beregnes metningsdose ut fra distribusjonsvolum (Vd × ønsket konsentrasjon / F)."
+          },
+          {
+            "label": "D",
+            "text": "Steady state nås raskere jo høyere vedlikeholdsdosen er",
+            "explanation": "Feil. Høyere vedlikeholdsdose gir høyere slutt-konsentrasjon (Css), men TIDEN til steady state bestemmes utelukkende av halveringstiden."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "farm-mcq-kin-3",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Farmakokinetikk",
+        "type": "mcq",
+        "title": "Nullte ordens (metnings-) kinetikk og toksisitetsrisiko",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva kjennetegner et legemiddel med nullte ordens kinetikk (metningskinetikk, f.eks. etanol eller høye konsentrasjoner av fenytoin)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "En konstant prosentandel av legemiddelet elimineres per tidsenhet, og halveringstiden er fast",
+            "explanation": "Feil. Konstant fraksjon per tidsenhet og fast halveringstid er definisjonen på første ordens kinetikk."
+          },
+          {
+            "label": "B",
+            "text": "Plasmakonsentrasjonen er alltid strengt proporsjonal med dosen",
+            "explanation": "Feil. Det er ved første ordens kinetikk at konsentrasjonen øker proporsjonalt med dosen; ved nullte ordens kinetikk er sammenhengen ikke-lineær."
+          },
+          {
+            "label": "C",
+            "text": "Legemiddelet elimineres kun via lungene og har ingen toksisitetsrisiko",
+            "explanation": "Feil. Metningskinetikk gir tvert imot svært høy risiko for uventet toksisitet."
+          },
+          {
+            "label": "D",
+            "text": "Eliminasjonsenzymene er mettet slik at en konstant MENGDE elimineres per tidsenhet, og små doseøkninger kan gi uforholdsmessig stor stigning i plasmakonsentrasjon",
+            "explanation": "Riktig! Ved nullte ordens kinetikk arbeider eliminasjonsmekanismene på maksimal kapasitet. Dermed øker ikke eliminasjonshastigheten ved høyere konsentrasjon, og en liten doseøkning kan raskt gi toksiske nivåer."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "farm-mcq-met-1",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Metabolisme og interaksjoner",
+        "type": "mcq",
+        "title": "CYP450, prodrugs og farmakogenetikk (kodein / CYP2D6)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Kodein er et prodrug som må omdannes til morfin via leverenzymet CYP2D6 for å gi smertestillende effekt. Hva skjer hos en pasient som enten er genetisk «langsom omsetter» (poor metabolizer) i CYP2D6 eller bruker en sterk CYP2D6-hemmer (f.eks. fluoksetin)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Pasienten får svært dårlig eller manglende smertestillende effekt av kodein fordi lite omdannes til aktivt morfin",
+            "explanation": "Riktig! Et prodrug er avhengig av metabolsk aktivering. Manglende eller hemmet CYP2D6-aktivitet (ca. 7–10 % av kaukasiere er langsomme omsettere) gir mangelfull omdannelse til morfin og dårlig analgetisk effekt."
+          },
+          {
+            "label": "B",
+            "text": "Pasienten får kraftig forsterket morfineffekt og høy risiko for overdosering",
+            "explanation": "Feil. Det er «ultraraske omsettere» (duplisert CYP2D6-gen) som danner mye morfin og har overdoserisiko – ikke langsomme omsettere."
+          },
+          {
+            "label": "C",
+            "text": "Kodein omdannes i stedet til paracetamol i nyrene",
+            "explanation": "Feil. Kodein omdannes ikke til paracetamol."
+          },
+          {
+            "label": "D",
+            "text": "Det har ingen klinisk betydning siden kodein har full morfineffekt i uendret form",
+            "explanation": "Feil. Kodein i seg selv har svært lav affinitet til µ-opioidreseptoren."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "farm-mcq-biv-1",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Bivirkninger og sikkerhet",
+        "type": "mcq",
+        "title": "Skille mellom type A- og type B-bivirkninger",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En pasient får alvorlig hypoglykemi av for høy insulindose, mens en annen pasient får anafylaktisk sjokk etter første dose penicillin. Hvordan klassifiseres disse to bivirkningene?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Begge er type A-bivirkninger fordi begge er vanlige og forutsigbare ut fra dosen",
+            "explanation": "Feil. Anafylaksi mot penicillin er en uforutsigbar, immunologisk/idiosynkratisk reaksjon (type B), ikke en vanlig doseavhengig effekt."
+          },
+          {
+            "label": "B",
+            "text": "Hypoglykemi av insulin er en type A-bivirkning (doseavhengig, forutsigbar ut fra virkningsmekanismen), mens anafylaksi av penicillin er en type B-bivirkning (doseuavhengig, uforutsigbar/immunologisk)",
+            "explanation": "Riktig! Type A-bivirkninger (Augmented) er doseavhengige, vanlige og forutsigbare ut fra legemiddelets farmakologi (~80 % av alle bivirkninger), mens type B (Bizarre) er doseuavhengige, sjeldnere og ofte immunologisk medierte eller genetisk betingede."
+          },
+          {
+            "label": "C",
+            "text": "Hypoglykemi er type B, mens anafylaksi er type A",
+            "explanation": "Feil. Det er motsatt: hypoglykemi er en forsterket kjent effekt av insulin (type A), mens anafylaksi er en uforutsigbar hypersensitivitetsreaksjon (type B)."
+          },
+          {
+            "label": "D",
+            "text": "Begge er type E-bivirkninger (seponeringsreaksjoner)",
+            "explanation": "Feil. Type E (End of use) gjelder seponeringsreaksjoner som abstinens eller rebound-fenomener etter avsluttet behandling."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "farm-mcq-tdm-1",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Bivirkninger og sikkerhet",
+        "type": "mcq",
+        "title": "Terapeutisk indeks og indikasjoner for serumkonsentrasjonsmåling (TDM)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "For hvilken type legemidler er terapeutisk legemiddelmonitorering (TDM – måling av serumkonsentrasjon) spesielt viktig i klinisk praksis?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Legemidler med bred terapeutisk indeks der klinisk effekt enkelt kan måles direkte (f.eks. blodtrykkssenkende midler)",
+            "explanation": "Feil. Ved bred terapeutisk indeks og enkel klinisk effektmåling (f.eks. BT ved antihypertensiva) styrer man etter klinisk respons, ikke TDM."
+          },
+          {
+            "label": "B",
+            "text": "Kun reseptfrie vitaminer og kosttilskudd",
+            "explanation": "Feil. Vitaminer monitoreres eventuelt for mangeltilstand, ikke som klassisk farmakologisk TDM."
+          },
+          {
+            "label": "C",
+            "text": "Legemidler med smalt terapeutisk vindu, stor individuell farmakokinetisk variasjon og alvorlig risiko ved over- eller underdosering (f.eks. litium, digoksin, gentamicin, immunsuppressiva)",
+            "explanation": "Riktig! TDM er spesielt nyttig når det er kort vei mellom terapeutisk og toksisk konsentrasjon (smalt terapeutisk vindu), vanskelig å styre kun etter klinikk, og stor interindividuell variasjon i omsetning/utskillelse."
+          },
+          {
+            "label": "D",
+            "text": "Kun legemidler som kun virker lokalt på huden",
+            "explanation": "Feil. Lokale hudmidler med minimal systemisk absorpsjon krever ikke serumkonsentrasjonsmåling."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "farm-mcq-smerte-1",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Nøkkellegemidler",
+        "type": "mcq",
+        "title": "Paracetamol-intoksikasjon – mekanisme og spesifikt antidot",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "En pasient innlegges 5 timer etter inntak av en stor overdose paracetamol. Hvorfor kan paracetamol gi alvorlig leverskade, og hvilket spesifikt antidot gis for å hindre dette?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Hemming av vitamin K-avhengige koagulasjonsfaktorer – behandles med vitamin K",
+            "explanation": "Feil. Vitamin K brukes ved warfarin-overdosering, ikke paracetamol-intoksikasjon."
+          },
+          {
+            "label": "B",
+            "text": "Direkte hemming av prostaglandiner i nyrene – behandles med nalokson",
+            "explanation": "Feil. Nalokson er antidot mot opioider, ikke paracetamol."
+          },
+          {
+            "label": "C",
+            "text": "Blokkering av natriumkanaler i hjertet – behandles med flumazenil",
+            "explanation": "Feil. Flumazenil er antidot mot benzodiazepiner."
+          },
+          {
+            "label": "D",
+            "text": "Opphopning av den toksiske metabolitten NAPQI når leverens glutationlagre tømmes – behandles med N-acetylcystein (NAC) i.v.",
+            "explanation": "Riktig! Ved overdosering mettes normal glukuronidering/sulfatering, slik at mer paracetamol omdannes via CYP2E1 til toksisk NAPQI. Når glutation tømmes, skader NAPQI hepatocyttene. N-acetylcystein gjenoppbygger glutation og nøytraliserer NAPQI (mest effektivt innen 8 timer)."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "farm-mcq-sikk-1",
+        "category": "Farmakologi",
+        "topic": "Farmakologi",
+        "subtopic": "Nøkkellegemidler",
+        "type": "mcq",
+        "title": "Kritiske sikkerhetsregler for metformin og adrenalin ved anafylaksi",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilken av følgende kritiske sikkerhetsregler for nøkkellegemidler i MED5 er RIKTIG?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ved anafylaksi gis adrenalin først og fremst intramuskulært (i.m.) midt på utsiden av låret, ikke subkutant eller ufortynnet i.v.",
+            "explanation": "Riktig! Adrenalin i.m. i m. vastus lateralis (utsiden av låret) gir raskest og tryggest absorpsjon ved anafylaksi, mens ufortynnet i.v. adrenalin gir høy risiko for dødelige arytmier og hypertensiv krise."
+          },
+          {
+            "label": "B",
+            "text": "Metformin bør alltid dobles i dose ved akutt dehydrering og akutt nyresvikt for å holde blodsukkeret nede",
+            "explanation": "Feil. Metformin skal PAUSES ved akutt nyresvikt, alvorlig dehydrering, sepsis eller hypoksi grunnet fare for livstruende laktacidose!"
+          },
+          {
+            "label": "C",
+            "text": "Langvarig systemisk prednisolonbehandling (> 3 uker) bør alltid bråseponeres fra én dag til neste",
+            "explanation": "Feil. Langvarig systemisk steroidbruk hemmer HPA-aksen (binyrebarksuppresjon) og må trappes gradvis ned for å unngå akutt binyrebarksvikt (Addison-krise)."
+          },
+          {
+            "label": "D",
+            "text": "NSAIDs er helt trygge å kombinere med ACE-hemmer hos pasienter med alvorlig hjertesvikt og nyresvikt",
+            "explanation": "Feil. Kombinasjonen NSAID + ACE-hemmer (+ diuretikum) gir høy risiko for akutt nyreskade, væskeretensjon og forverring av hjertesvikt."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "samf-mcq-prio-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Etikk og prioritering",
+        "type": "mcq",
+        "title": "De tre offisielle prioriteringskriteriene i norsk helsetjeneste",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilke tre kriterier utgjør det offisielle grunnlaget for prioritering i norsk spesialisthelsetjeneste (Prioriteringsmeldingen)?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Alder, inntekt og pasientens egen skyld i sykdommen",
+            "explanation": "Feil. Alder i seg selv, inntekt og selvforskyldt livsstil er IKKE godkjente prioriteringskriterier i Norge."
+          },
+          {
+            "label": "B",
+            "text": "Nytte, ressurs og alvorlighet (vurderes samlet)",
+            "explanation": "Riktig! De tre lovfestede prioriteringskriteriene i Norge er nyttekriteriet (forventet helsegevinst), ressurskriteriet (rimelig ressursbruk i forhold til nytten) og alvorlighetskriteriet (større ressursbruk aksepteres jo mer alvorlig tilstanden er)."
+          },
+          {
+            "label": "C",
+            "text": "Ventetid, medieoppmerksomhet og pasientens ønske",
+            "explanation": "Feil. Dette er ikke faglige prioriteringskriterier."
+          },
+          {
+            "label": "D",
+            "text": "Kun lavest mulig kostnad uavhengig av tilstandens alvorlighet",
+            "explanation": "Feil. Ressursbruk vurderes alltid sammen med både nytte og alvorlighet."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "samf-mcq-org-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Helsetjenestens organisering",
+        "type": "mcq",
+        "title": "LEON-prinsippet og ansvarsdeling mellom forvaltningsnivåene",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva står LEON-prinsippet for i norsk helsetjeneste, og hvordan er ansvaret for primær- og spesialisthelsetjenesten fordelt?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "At alle pasienter skal behandles på universitetssykehus uansett problemstilling",
+            "explanation": "Feil. Det er stikk motsatt av LEON-prinsippet og ville sprengt kapasiteten i spesialisthelsetjenesten."
+          },
+          {
+            "label": "B",
+            "text": "«Leger Etablerer Offentlige Nettverk» – fylkeskommunen eier alle norske sykehus",
+            "explanation": "Feil. Staten overtok eierskapet til sykehusene fra fylkeskommunene ved sykehusreformen i 2002."
+          },
+          {
+            "label": "C",
+            "text": "«Laveste Effektive OmsorgsNivå» – kommunene har ansvar for primærhelsetjenesten, mens staten (via de regionale helseforetakene) har ansvar for spesialisthelsetjenesten",
+            "explanation": "Riktig! LEON betyr at behandling skal gis på laveste effektive omsorgsnivå (nærmest pasienten når det er faglig forsvarlig). Kommunene driver primærhelsetjenesten (fastlege, legevakt, sykehjem, hjemmetjeneste), mens staten eier spesialisthelsetjenesten via de fire RHF-ene."
+          },
+          {
+            "label": "D",
+            "text": "At kommunene eier sykehusene og staten driver fastlegekontorene",
+            "explanation": "Feil. Ansvarsfordelingen er motsatt: kommunene har ansvar for fastlegeordningen og kommunale helse- og omsorgstjenester, mens staten har ansvar for sykehusene."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "samf-mcq-fin-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Finansiering",
+        "type": "mcq",
+        "title": "Innsatsstyrt finansiering (ISF/DRG) vs. rammefinansiering",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Norske sykehus finansieres ved en kombinasjon av rammefinansiering (basisbevilgning) og innsatsstyrt finansiering (ISF basert på DRG). Hvilken kjent «bivirkning» kan en for høy andel innsatsstyrt finansiering (stykkpris) medføre?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "At sykehusene slutter å behandle kirurgiske pasienter helt",
+            "explanation": "Feil. Stykkpris stimulerer typisk til høyere aktivitet, spesielt på lønnsomme prosedyrer."
+          },
+          {
+            "label": "B",
+            "text": "At pasientene må betale hele sykehusoppholdet selv av egen lomme",
+            "explanation": "Feil. Sykehusinnleggelse i Norge er gratis for pasienten; ISF handler om statens finansiering av helseforetakene."
+          },
+          {
+            "label": "C",
+            "text": "At sykehusene mister all mulighet til å dokumentere diagnoser",
+            "explanation": "Feil. ISF krever tvert imot detaljert diagnose- og prosedyrekoding (ICD-10 / NCSP)."
+          },
+          {
+            "label": "D",
+            "text": "Insentiv til overbehandling, «kodeglidning» (DRG-kryp) og nedprioritering av tidkrevende, sammensatte pasientgrupper som gir lavere DRG-refusjon",
+            "explanation": "Riktig! ISF belønner aktivitet og reduserer ventetider, men har som velkjent bivirkning at det kan vri aktiviteten mot godt betalte enkeltopphold/prosedyrer, stimulere til kodeglidning og underfinansiere komplekse kronikere/forebygging."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "samf-mcq-bered-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Kommuneoverlege og beredskap",
+        "type": "mcq",
+        "title": "De fire nasjonale beredskapsprinsippene og kommuneoverlegens rolle",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Ved et lokalt smitteutbrudd eller en større hendelse i kommunen skal helseberedskapen bygge på fire nasjonale beredskapsprinsipper. Hvilke fire prinsipper er dette?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Ansvar, likhet, nærhet og samvirke",
+            "explanation": "Riktig! De fire nasjonale beredskapsprinsippene er ansvarsprinsippet (den som har ansvar til vanlig, har det i krise), likhetsprinsippet (organisasjonen skal være mest mulig lik daglig drift), nærhetsprinsippet (kriser håndteres på lavest mulig nivå) og samvirkeprinsippet (plikt til å samarbeide på tvers av etater)."
+          },
+          {
+            "label": "B",
+            "text": "Sentralisering, hemmelighold, profitt og hastverk",
+            "explanation": "Feil. Norsk beredskap bygger på desentralisert nærhet, åpenhet og samvirke."
+          },
+          {
+            "label": "C",
+            "text": "Nytte, ressurs, alvorlighet og autonomi",
+            "explanation": "Feil. Nytte, ressurs og alvorlighet er prioriteringskriteriene i helsetjenesten, ikke beredskapsprinsippene."
+          },
+          {
+            "label": "D",
+            "text": "Inspeksjon, auskultasjon, perkusjon og palpasjon",
+            "explanation": "Feil. Dette er undersøkelsesrekkefølgen ved abdominalundersøkelse (IAPP)."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "samf-mcq-akutt-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Akuttmedisinsk kjede",
+        "type": "mcq",
+        "title": "Den akuttmedisinske kjeden – 113 (AMK) vs. 116 117 (legevaktsentral)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva er riktig ansvarsdeling mellom AMK-sentralen (113) og legevaktsentralen (116 117) i den akuttmedisinske kjeden i Norge?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "113 (AMK) er en kommunal tjeneste for reseptfornyelse, mens 116 117 sender ut luftambulanse",
+            "explanation": "Feil. Det er motsatt: 113 er spesialisthelsetjenestens akuttmedisinske kommunikasjonssentral for livstruende nødsituasjoner."
+          },
+          {
+            "label": "B",
+            "text": "113 (AMK, spesialisthelsetjenesten) håndterer akutte, potensielt livstruende tilstander og koordinerer ambulanse/luftambulanse, mens 116 117 (kommunal legevaktsentral) vurderer øyeblikkelig hjelp som ikke kan vente til fastlegen åpner",
+            "explanation": "Riktig! Den akuttmedisinske kjeden bygger på samarbeid mellom kommunal legevakt (116 117) og sykehusets AMK-sentral (113), der 113 brukes ved akutt fare for liv og helse."
+          },
+          {
+            "label": "C",
+            "text": "Man skal alltid ringe 116 117 først ved hjertestans før man ringer 113",
+            "explanation": "Feil. Ved mistanke om hjertestans, slag eller brystsmerter/akutt livsfare skal man alltid ringe 113 direkte."
+          },
+          {
+            "label": "D",
+            "text": "Legevakten erstatter fastlegen fullstendig for alle kroniske kontroller",
+            "explanation": "Feil. Legevakten er en akuttjeneste for tilstander som ikke kan vente til fastlegens ordinære åpningstid."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "samf-mcq-samh-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Samhandling",
+        "type": "mcq",
+        "title": "Kommunal akutt døgnenhet (KAD) og Samhandlingsreformen",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva er hovedformålet med Kommunal akutt døgnenhet (KAD / ØHD-senger) som ble innført som en del av Samhandlingsreformen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Å behandle ustabile traumepasienter og akutte hjerteinfarkt som trenger PCI",
+            "explanation": "Feil. Uavklarte og ustabile pasienter med behov for sykehusdiagnostikk eller intervensjon skal direkte til sykehus, ikke KAD."
+          },
+          {
+            "label": "B",
+            "text": "Å fungere som permanent langtidsplass på sykehjem over flere år",
+            "explanation": "Feil. KAD er et korttids akutt døgntilbud, ikke langtids sykehjemsplass."
+          },
+          {
+            "label": "C",
+            "text": "Å gi et likeverdig eller bedre lokalt døgntilbud for avklarte pasienter som trenger akutt observasjon/behandling (f.eks. infeksjon, KOLS-forverring eller dehydrering), som alternativ til sykehusinnleggelse",
+            "explanation": "Riktig! KAD-tilbudet er lovpålagt i kommunene og er ment for diagnostisk avklarte pasienter (typisk korte opphold 1–3 døgn) som ellers ville blitt innlagt på sykehus, i tråd med LEON-prinsippet."
+          },
+          {
+            "label": "D",
+            "text": "Å erstatte alle fastlegekontorer i kommunen",
+            "explanation": "Feil. Fastleger og legevakt legger inn på KAD som et supplement til vanlig primærhelsetjeneste."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "samf-mcq-ulik-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Folkehelse og sosial ulikhet",
+        "type": "mcq",
+        "title": "Sosial helsegradient og proporsjonal universalisme",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "I Norge finnes det en tydelig «sosial gradient i helse» (høyere utdanning og inntekt henger sammen med lengre forventet levealder på alle trinn). Hva innebærer strategien «proporsjonal universalisme» for å redusere sosial ulikhet i helse?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "At helsetjenester og folkehelsetiltak kun skal tilbys til de aller fattigste gruppene (behovsprøving)",
+            "explanation": "Feil. Rene målrettede tiltak kun for bunngruppen når ikke hele den sosiale gradienten og kan virke stigmatiserende."
+          },
+          {
+            "label": "B",
+            "text": "At sosial ulikhet i helse kun skyldes genetiske forskjeller mellom yrkesgrupper",
+            "explanation": "Feil. Sosial ulikhet i helse drives hovedsakelig av sosiale helsedeterminanter (oppvekst, utdanning, arbeid, økonomi og levevaner)."
+          },
+          {
+            "label": "C",
+            "text": "At alle borgere skal motta eksakt like mye helsehjelp hvert år uavhengig av sykdom",
+            "explanation": "Feil. Likhet i helse krever ikke lik mengde tjenester til friske og syke, men tjenester tilpasset behov."
+          },
+          {
+            "label": "D",
+            "text": "At tiltak skal være universelle (gjelde hele befolkningen), men skaleres med styrke og intensitet proporsjonalt med graden av behov/ulempe",
+            "explanation": "Riktig! Proporsjonal universalisme kombinerer universelle ordninger for alle (som helsestasjon, skole og fastlege) med ekstra innsats og ressurser rettet mot grupper og områder med størst behov – for å løfte hele gradienten."
+          }
+        ],
+        "correct": "D"
+      },
+      {
+        "id": "samf-mcq-daly-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Sykdomsbyrde og epidemiologi",
+        "type": "mcq",
+        "title": "Betydningen av DALYs (Disability-Adjusted Life Years) i sykdomsbyrdeanalyser",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva måler begrepet DALYs (helsetapsjusterte leveår) i Global Burden of Disease og Folkehelseinstituttets sykdomsbyrderapporter?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Summen av tapte leveår pga. for tidlig død (YLL) og leveår levd med helsetap/funksjonsnedsettelse (YLD)",
+            "explanation": "Riktig! DALY = YLL (Years of Life Lost) + YLD (Years Lived with Disability). Dermed synliggjøres både dødelige sykdommer (kreft, hjerte-kar) og ikke-dødelige tilstander med stort helsetap (muskel-skjelettplager, psykiske lidelser)."
+          },
+          {
+            "label": "B",
+            "text": "Kun antall dødsfall per 100 000 innbyggere i et gitt år",
+            "explanation": "Feil. Dødelighet alene fanger ikke opp sykdommer som gir mye lidelse og funksjonstap uten å være dødelige (f.eks. ryggsmerter og depresjon)."
+          },
+          {
+            "label": "C",
+            "text": "Gjennomsnittlig liggetid på norske sykehus målt i dager",
+            "explanation": "Feil. DALYs måler befolkningens samlede sykdomsbyrde i år, ikke sykehusets liggetid."
+          },
+          {
+            "label": "D",
+            "text": "Kun utgiftene til legemidler per pasient i primærhelsetjenesten",
+            "explanation": "Feil. DALYs er et helseutfallsmål, ikke et rent økonomisk kostnadsmål."
+          }
+        ],
+        "correct": "A"
+      },
+      {
+        "id": "samf-mcq-pbrl-1",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Helserett",
+        "type": "mcq",
+        "title": "Informert samtykke og samtykkekompetanse i pasient- og brukerrettighetsloven",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hva er hovedregelen for helsehjelp etter pasient- og brukerrettighetsloven (PBRL § 4-1), og når kan samtykkekompetansen falle bort?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Legen bestemmer alltid behandlingen alene så lenge den er faglig god, selv om en samtykkekompetent pasient nekter",
+            "explanation": "Feil. En voksen, samtykkekompetent pasient har rett til å nekte helsehjelp selv om legen er faglig uenig (unntak kun ved særskilt lovhjemmel)."
+          },
+          {
+            "label": "B",
+            "text": "Helsehjelp kan som hovedregel bare gis med pasientens informerte samtykke; samtykkekompetansen kan bortfalle helt eller delvis dersom pasienten pga. fysiske/psykiske forstyrrelser (f.eks. demens/delirium) åpenbart ikke er i stand til å forstå hva samtykket omfatter",
+            "explanation": "Riktig! Informert samtykke er hovedregelen i norsk helserett (PBRL kap. 4). Samtykkekompetanse vurderes konkret opp mot den aktuelle beslutningen (PBRL § 4-3) og bortfaller kun dersom pasienten åpenbart ikke forstår innhold og konsekvenser."
+          },
+          {
+            "label": "C",
+            "text": "Pasienter over 75 år mister automatisk samtykkekompetansen sin",
+            "explanation": "Feil. Alder alene fratar aldri samtykkekompetanse; vurderingen er individuell og situasjonsspesifikk."
+          },
+          {
+            "label": "D",
+            "text": "Pårørende har alltid juridisk rett til å overstyre en samtykkekompetent voksen pasient",
+            "explanation": "Feil. Når pasienten selv er samtykkekompetent, er det pasientens egen vilje som gjelder."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "samf-mcq-hpl-2",
+        "category": "Samfunnsmedisin",
+        "topic": "Samfunnsmedisin",
+        "subtopic": "Helserett",
+        "type": "mcq",
+        "title": "Forsvarlighetskravet som rettslig standard (HPL § 4)",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Helsepersonelloven § 4 stiller krav om at helsepersonell skal utføre sitt arbeid i samsvar med kravene til «faglig forsvarlighet og omsorgsfull hjelp». Hvorfor omtales forsvarlighet som en «rettslig standard»?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Fordi loven inneholder en uttømmende liste over eksakt behandlingsmetode for hver eneste diagnose",
+            "explanation": "Feil. En rettslig standard unngår nettopp å detaljregulere hver prosedyre i lovteksten."
+          },
+          {
+            "label": "B",
+            "text": "Fordi kravet bare gjelder for overleger på sykehus, ikke for LIS1 eller fastleger",
+            "explanation": "Feil. Forsvarlighetskravet gjelder alt helsepersonell, tilpasset den enkeltes rolle og kvalifikasjoner."
+          },
+          {
+            "label": "C",
+            "text": "Fordi innholdet ikke er fastlåst i lovteksten, men fylles med oppdatert medisinsk kunnskap, faglige retningslinjer og god praksis ut fra den enkelte situasjonen og helsepersonellets kvalifikasjoner",
+            "explanation": "Riktig! Som rettslig standard utvikler forsvarlighetskravet seg i takt med medisinsk kunnskap, nasjonale retningslinjer, situasjonen (f.eks. akuttsituasjon på legevakt vs. universitetssykehus) og den enkeltes kompetanse – inkludert plikten til å innhente bistand eller henvise når egen kompetanse ikke strekker til."
+          },
+          {
+            "label": "D",
+            "text": "Fordi pasienten må garanteres full helbredelse ved enhver behandling",
+            "explanation": "Feil. Forsvarlighet vurderer om fremgangsmåten og de faglige vurderingene var gode nok i situasjonen – det er ikke et krav om feilfritt utfall."
+          }
+        ],
+        "correct": "C"
       }
     ];
 
     /* ==========================================================================
        3. TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 3;
+    const DEFAULT_TASKS_VERSION = 4;
 
     function createEmptyState() {
       return {
