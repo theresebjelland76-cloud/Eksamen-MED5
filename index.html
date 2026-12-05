@@ -2098,7 +2098,7 @@
     const ECG_WELL_SOL = svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 268" width="820" height="268"><defs><pattern id="swels" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f8d7da" stroke-width="0.6"/></pattern><pattern id="gwels" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#swels)"/><path d="M50 0H0V50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/></pattern></defs><rect width="820" height="268" fill="#fff8f8"/><rect width="820" height="268" fill="url(#gwels)"/><text x="14" y="22" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="#6d28d9">FASIT: Wellens syndrom type A (V2–V3) – kritisk proksimal LAD-stenose</text><text x="14" y="98" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V2</text><path d="M46 104 L65 104 Q83 94 101 104 L143 104 L155 68 L169 122 L177 102 Q207 84 235 104 Q263 134 295 104 L435 104 Q453 94 471 104 L513 104 L525 68 L539 122 L547 102 Q577 84 605 104 Q633 134 665 104 L805 104" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><text x="14" y="216" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V3</text><path d="M46 222 L65 222 Q83 212 101 222 L143 222 L155 186 L169 240 L177 220 Q207 202 235 222 Q263 252 295 222 L435 222 Q453 212 471 222 L513 222 L525 186 L539 240 L547 220 Q577 202 605 222 Q633 252 665 222 L805 222" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><rect x="182" y="78" width="120" height="62" rx="5" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4 2"/><rect x="304" y="80.5" width="340" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="94" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">← Bifasisk T-bølge (først positiv, så dypt negativ)</text><rect x="304" y="237" width="498" height="18" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="250" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#6d28d9">Wellens syndrom type A → kritisk proksimal LAD-stenose (unngå belastningstest!)</text></svg>`);
 
     /* ==========================================================================
-       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (237 STK: 118 V2/MCQ + 119 FRA BACKUP)
+       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (247 STK: 118 V2/MCQ + 119 FRA BACKUP)
        ========================================================================== */
     const DEFAULT_TASKS = [
       {
@@ -3742,6 +3742,380 @@
         "correct": "A"
       },
       {
+      "id": "klin-kard-ht-ess-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "short",
+      "title": "Essensiell hypertensjon, ødem ved overvekt og kjønnsforskjeller",
+      "tag": "Hypertensjon",
+      "maxPoints": 5,
+      "prompt": "Besvar følgende spørsmål om hypertensjon og kardiovaskulær risiko:\na) Hva menes med essensiell (primær) hypertensjon? (1,5 p)\nb) Hvorfor får overvektige pasienter med høyt blodtrykk ofte ødemer? (2 p)\nc) Hvorfor har menn høyere risiko for hjerteinfarkt og hjerneslag enn premenopausale kvinner? (1,5 p)",
+      "image": null,
+      "solutionImage": null,
+      "solution": [
+        {
+          "heading": "a) Essensiell (primær) hypertensjon",
+          "points": "1,5 p",
+          "bullets": [
+            "Vedvarende forhøyet blodtrykk (kontor-BT ≥ 140/90 mmHg) uten én enkelt identifiserbar underliggende sykdomsårsak; utgjør ca. 90–95 % av alle hypertensjonstilfeller.",
+            "Oppstår i et samspill mellom arv (polygenetisk disposisjon, epigenetikk) og miljø-/livsstilsfaktorer (høyt saltinntak, overvekt, lav fysisk aktivitet, kosthold, stress, alkohol/koffein, alder).",
+            "Involverte fysiologiske mekanismer inkluderer økt sympatikusaktivitet, aktivering av renin-angiotensin-aldosteron-systemet (RAAS), endoteldysfunksjon, oksidativt stress, insulinresistens og endret renal salt-/elektrolytthåndtering.",
+            "Skilles fra sekundær hypertensjon (ca. 5–10 %, f.eks. nyresykdom, nyrearteriestenose, primær hyperaldosteronisme, feokromocytom) og sjeldne monogene syndromer."
+          ]
+        },
+        {
+          "heading": "b) Hvorfor overvektige med høyt blodtrykk ofte får ødemer",
+          "points": "2 p",
+          "bullets": [
+            "Aktivering av RAAS og sympatikus: Visceralt fettvev produserer angiotensinogen, leptin og inflammatoriske mediatorer, og gir økt sympatisk nerveaktivitet og mekanisk kompresjon av nyrene → økt renin, angiotensin II og aldosteron.",
+            "Salt- og vannretensjon: Høyt aldosteron og økt sympatikus stimulerer natrium- og vannreabsorpsjon i nyrene → ekspandert ekstracellulærvolum og økt kapillært hydrostatisk trykk → væske presses ut i interstitiet (ødem).",
+            "Endoteldysfunksjon og redusert venøs tilbakestrømning: Økt intraabdominalt trykk ved bukfedme hemmer venøs og lymfatisk drenasje fra underekstremitetene.",
+            "Kliniske tilleggsfaktorer: Høyere risiko for hjertesvikt, kronisk nyresykdom og medikamentutløst ankelødem (f.eks. kalsiumblokkere som amlodipin brukt mot hypertensjon)."
+          ]
+        },
+        {
+          "heading": "c) Hvorfor menn har høyere risiko for hjerteinfarkt og hjerneslag",
+          "points": "1,5 p",
+          "bullets": [
+            "Testosteron: Menn har høye nivåer av testosteron, som bidrar til høyere blodtrykk (bl.a. via økt RAAS- og sympatikusaktivitet) og en mer aterogen lipidprofil (lavere HDL, mer små tette LDL).",
+            "Manglende østrogenbeskyttelse: Premenopausale kvinner beskyttes av østrogen, som fremmer endotelfunksjon (økt NO-produksjon og vasodilatasjon), demper RAAS og gir en gunstigere lipidprofil.",
+            "Alders- og fettfordelingsmønster: Menn har oftere visceral bukfedme og utvikler hypertensjon og aterosklerose i gjennomsnitt 5–10 år tidligere enn kvinner (etter menopausen utjevnes kjønnsforskjellen)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klin-kard-ht-puls-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "short",
+      "title": "Pulstrykk, aldersendringer, utregning og autoregulering",
+      "tag": "Hypertensjon",
+      "maxPoints": 5,
+      "prompt": "a) Hva er pulstrykk, og hva blir det diastoliske blodtrykket hos en pasient som har 170 mmHg i systolisk blodtrykk og et pulstrykk på 60 mmHg? (1,5 p)\nb) Forklar hvorfor pulstrykket øker med alderen. (2 p)\nc) Hvilke to organer har særlig sterk autoregulering av blodtrykk, og hvilke skader kan høyt pulstrykk gi i disse organene? (1,5 p)",
+      "image": null,
+      "solutionImage": null,
+      "solution": [
+        {
+          "heading": "a) Definisjon og utregning av pulstrykk",
+          "points": "1,5 p",
+          "bullets": [
+            "Pulstrykk (PP) er differansen mellom systolisk og diastolisk blodtrykk: Pulstrykk = Systolisk BT − Diastolisk BT (normalt ca. 40 mmHg; > 60 mmHg regnes som forhøyet).",
+            "Utregning: Diastolisk BT = Systolisk BT − Pulstrykk = 170 − 60 = 110 mmHg (blodtrykket er altså 170/110 mmHg).",
+            "Klinisk relevans: Høyt systolisk BT og bredt pulstrykk er viktige prediktorer for kardiovaskulær sykdom (særlig koronar hjertesykdom, men også hjerneslag og nyresvikt) hos middelaldrende og eldre."
+          ]
+        },
+        {
+          "heading": "b) Hvorfor pulstrykket øker med alderen",
+          "points": "2 p",
+          "bullets": [
+            "Økt arteriell stivhet (arteriosklerose): Med alderen brytes elastiske fibre (elastin) ned og erstattes av stivere kollagen og kalsifisering i veggen til de store elastiske hovedarteriene (særlig aorta).",
+            "Svekket Windkessel-effekt (bufferfunksjon): Stive hovedarterier utvider seg dårligere i systolen når slagvolumet pumpes ut → systolisk blodtrykk stiger.",
+            "Mindre elastisk tilbakeslag i diastolen → diastolisk blodtrykk holder seg lavt eller synker.",
+            "Raskere pulsbølgehastighet gjør at reflekterte trykkbølger returnerer allerede i systolen i stedet for diastolen, noe som ytterligere øker systolisk BT og reduserer diastolisk BT → økt pulstrykk (typisk isolert systolisk hypertensjon hos eldre)."
+          ]
+        },
+        {
+          "heading": "c) To organer med autoregulering og sårbarhet for pulserende trykk",
+          "points": "1,5 p",
+          "bullets": [
+            "De to organene er nyrene og hjernen.",
+            "Begge er lavmotstandsorganer med høy, kontinuerlig blodgjennomstrømning som holdes stabil via lokal autoregulering over et gitt blodtrykksintervall.",
+            "Fordi de har lav karmotstand helt ut i mikrosirkulasjonen, tåler de dårlig høyt pulserende trykk (økt pulstrykk): i nyrene fører dette til ødeleggelse av glomeruli (glomerulosklerose, albuminuri og kronisk nyresvikt), og i hjernen til småkarsykdom, hjerneslag og kognitiv svikt / vaskulær demens."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klin-kard-ht-maaling-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "short",
+      "title": "Korrekt blodtrykksmåling i klinisk praksis",
+      "tag": "Hypertensjon",
+      "maxPoints": 4,
+      "prompt": "Beskriv trinn for trinn hvordan blodtrykk skal måles på riktig måte på legekontoret, hvilke målinger som brukes for å beregne resultatet, og nevn viktige feilkilder som kan gi falskt høyt blodtrykk.",
+      "image": null,
+      "solutionImage": null,
+      "solution": [
+        {
+          "heading": "a) Standardisert fremgangsmåte (5 trinn)",
+          "points": "2,5 p",
+          "bullets": [
+            "1. Omgivelser og sittestilling: Pasienten sitter rolig i et stille rom med støtte i ryggen, begge føtter flatt i gulvet (ikke kryssede bein) og uten å snakke under målingen.",
+            "2. Mansjett og armstilling: Riktig tilpasset blodtrykksmansjett festes direkte på bar overarm i hjertehøyde, mens armen hviler avslappet på bordet.",
+            "3. Hviletid: Pasienten hviler i 5 minutter før første måling startes.",
+            "4. Antall målinger: Mål 3 ganger etter hverandre med 1 minutts intervall.",
+            "5. Registrering og gjennomsnitt: Noter blodtrykk og puls, og bruk gjennomsnittet av de to siste målingene (måling 2 og 3) som gjeldende verdi."
+          ]
+        },
+        {
+          "heading": "b) Viktige feilkilder og kliniske tips",
+          "points": "1,5 p",
+          "bullets": [
+            "Falskt for høyt BT ved: for smal mansjett, arm under hjertehøyde, manglende 5 minutters hvile, snakking, kryssede bein, full urinblære, eller kaffe/nikotin/fysisk aktivitet siste 30 minutter.",
+            "Kontorhypertensjon («hvit frakk-effekt»): Første måling er ofte høyere – derfor forkastes måling 1. Ved uavklart forhøyet kontor-BT bør diagnosen bekreftes med 24-timers ambulatorisk BT-måling (ABPM) eller strukturert hjemme-BT.",
+            "Ved førstegangsutredning måles BT på begge armer; ved sideforskjell brukes armen med høyest trykk videre."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klin-kard-ht-ess-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Hva menes med essensiell hypertensjon?",
+      "tag": "Hypertensjon",
+      "maxPoints": 1,
+      "prompt": "En 56 år gammel mann får påvist vedvarende blodtrykk på 154/94 mmHg uten tegn til nyresykdom eller hormonell årsak, og får diagnosen essensiell hypertensjon. Hvilken beskrivelse er mest korrekt?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Høyt blodtrykk som utelukkende skyldes en enkelt monogen genmutasjon i nyrenes ionekanaler",
+          "explanation": "Feil. Monogene hypertensjonssyndromer (som Liddles syndrom) ligger i ytterkanten med nær 100 % genetisk årsak og er svært sjeldne, ikke typisk essensiell hypertensjon."
+        },
+        {
+          "label": "B",
+          "text": "Høyt blodtrykk som skyldes en konkret påvisbar årsak som nyrearteriestenose eller primær hyperaldosteronisme",
+          "explanation": "Feil. Dette definerer sekundær hypertensjon (ca. 5–10 % av tilfellene), ikke essensiell (primær) hypertensjon."
+        },
+        {
+          "label": "C",
+          "text": "Vedvarende høyt blodtrykk uten én enkelt påvisbar årsak, drevet av samspill mellom polygenetisk disposisjon og miljø-/livsstilsfaktorer",
+          "explanation": "Riktig! Essensiell (primær) hypertensjon utgjør 90–95 % av alle tilfeller og skyldes et multifaktorielt samspill mellom arv og miljø (salt, kosthold, overvekt, stress, RAAS, sympatikus, endotelfunksjon og nyrenes saltregulering)."
+        },
+        {
+          "label": "D",
+          "text": "Forbigående blodtrykksstigning som kun opptrer på legekontoret og normaliseres helt hjemme",
+          "explanation": "Feil. Dette beskriver kontorhypertensjon («hvit frakk-hypertensjon»), ikke essensiell hypertensjon."
+        }
+      ],
+      "correct": "C"
+    },
+    {
+      "id": "klin-kard-ht-odem-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Overvekt, hypertensjon og ødemer",
+      "tag": "Hypertensjon",
+      "maxPoints": 1,
+      "prompt": "En 52 år gammel pasient med betydelig bukfedme og ubehandlet hypertensjon har økende deklive ankelødemer. Hvilken blodtrykksregulerende mekanisme bidrar mest direkte til væskeansamlingen hos overvektige med høyt blodtrykk?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Aktivering av RAAS og sympatikus som gir økt aldosteron, salt- og vannretensjon i nyrene og økt kapillært hydrostatisk trykk",
+          "explanation": "Riktig! Overvekt stimulerer RAAS, sympatikus og endret renal saltregulering (bl.a. via fettvevsmediatorer og renal kompresjon). Økt aldosteron gir salt- og vannretensjon, volumekspansjon og ødemtendens – ofte forsterket av redusert venøs retur."
+        },
+        {
+          "label": "B",
+          "text": "Kronisk hemming av renin-angiotensin-aldosteron-systemet med kraftig natriurese og hypovolemi",
+          "explanation": "Feil. Ved overvekt og hypertensjon er RAAS typisk oppregulert, ikke hemmet, og natriurese ville redusert fremfor å forårsake ødem."
+        },
+        {
+          "label": "C",
+          "text": "Betydelig økt plasma-albumin som trekker væske ut i interstitiet",
+          "explanation": "Feil. Økt albumin øker det kolloidosmotiske trykket inne i blodbanen og holder væske intravaskulært; det er lavt albumin (hypoalbuminemi) som gir ødem."
+        },
+        {
+          "label": "D",
+          "text": "Redusert sympatikusaktivitet som gir systemisk arteriell hypotensjon og lavt hydrostatisk trykk",
+          "explanation": "Feil. Overvekt er assosiert med økt sympatisk aktivitet og høyt blodtrykk, ikke lavt hydrostatisk trykk."
+        }
+      ],
+      "correct": "A"
+    },
+    {
+      "id": "klin-kard-ht-kjonn-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Kjønnsforskjeller i risiko for hjerteinfarkt og hjerneslag",
+      "tag": "Hypertensjon",
+      "maxPoints": 1,
+      "prompt": "I yngre og middelaldrende aldersgrupper har menn høyere risiko for hjerteinfarkt og hjerneslag enn kvinner. Hvilken hormonell forklaring er mest sentral?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Menn mangler aldosteron og får derfor ukontrollert vasokonstriksjon i koronararteriene",
+          "explanation": "Feil. Begge kjønn produserer aldosteron i binyrebarken; mangel på aldosteron gir ikke økt hjerteinfarktrisiko."
+        },
+        {
+          "label": "B",
+          "text": "Kvinner har høyere nivåer av testosteron før overgangsalderen, noe som beskytter endotelet",
+          "explanation": "Feil. Det er menn som har langt høyere testosteronnivåer, mens det er østrogen som gir kardiovaskulær beskyttelse hos premenopausale kvinner."
+        },
+        {
+          "label": "C",
+          "text": "Menn har fysiologisk lavere systolisk blodtrykk enn kvinner i alderen 30–50 år",
+          "explanation": "Feil. Menn har i gjennomsnitt høyere blodtrykk enn premenopausale kvinner og utvikler aterosklerose tidligere."
+        },
+        {
+          "label": "D",
+          "text": "Høyt testosteron hos menn og mangel på den karbeskyttende effekten av østrogen som premenopausale kvinner har",
+          "explanation": "Riktig! Testosteron er forbundet med høyere blodtrykk (via bl.a. RAAS/sympatikus) og mindre gunstig lipidprofil, mens østrogen hos premenopausale kvinner bedrer endotelfunksjon/NO-frigjøring og beskytter mot aterosklerose."
+        }
+      ],
+      "correct": "D"
+    },
+    {
+      "id": "klin-kard-ht-puls-alder-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Pulstrykk og hvorfor det øker med alderen",
+      "tag": "Hypertensjon",
+      "maxPoints": 1,
+      "prompt": "Hva er hovedårsaken til at pulstrykket (forskjellen mellom systolisk og diastolisk blodtrykk) typisk øker med alderen?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "De store hovedarteriene blir mer elastiske med alderen slik at diastolisk trykk stiger raskere enn systolisk trykk",
+          "explanation": "Feil. Hovedarteriene blir stivere, ikke mer elastiske, og en større økning i diastolisk enn systolisk BT ville redusert pulstrykket."
+        },
+        {
+          "label": "B",
+          "text": "Hovedarteriene blir stivere (tap av elastin og svekket Windkessel-effekt), slik at systolisk blodtrykk stiger mens diastolisk trykk stiger lite eller synker",
+          "explanation": "Riktig! Økt arteriell stivhet gjør at aorta og store arterier demper trykkbølgen dårligere i systolen (høyere systolisk BT) og gir mindre elastisk tilbakeslag i diastolen (lavere/stagnert diastolisk BT) → bredere pulstrykk."
+        },
+        {
+          "label": "C",
+          "text": "Hjertets slagvolum dobles hos friske eldre over 70 år",
+          "explanation": "Feil. Slagvolumet dobles ikke med alderen; det er karveggstivheten i hovedarteriene som driver økningen i pulstrykk."
+        },
+        {
+          "label": "D",
+          "text": "Venenes klaffer forsvinner fullstendig slik at sentralt venetrykk overstiger arterietrykket",
+          "explanation": "Feil. Sentralt venetrykk ligger normalt rundt 2–8 mmHg og overstiger ikke arterietrykket."
+        }
+      ],
+      "correct": "B"
+    },
+    {
+      "id": "klin-kard-ht-puls-regn-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Beregning av diastolisk blodtrykk ut fra pulstrykk",
+      "tag": "Hypertensjon",
+      "maxPoints": 1,
+      "prompt": "Hos en 64 år gammel pasient måles systolisk blodtrykk til 170 mmHg, og pulstrykket oppgis å være 60 mmHg. Hva er pasientens diastoliske blodtrykk?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "60 mmHg",
+          "explanation": "Feil. 60 mmHg er selve pulstrykket (differansen), ikke det diastoliske blodtrykket."
+        },
+        {
+          "label": "B",
+          "text": "85 mmHg",
+          "explanation": "Feil. Med diastolisk BT på 85 mmHg ville pulstrykket vært 170 − 85 = 85 mmHg."
+        },
+        {
+          "label": "C",
+          "text": "110 mmHg",
+          "explanation": "Riktig! Pulstrykk = Systolisk BT − Diastolisk BT. Derfor blir Diastolisk BT = 170 − 60 = 110 mmHg (blodtrykk 170/110 mmHg)."
+        },
+        {
+          "label": "D",
+          "text": "230 mmHg",
+          "explanation": "Feil. Her har man lagt sammen i stedet for å trekke fra; diastolisk blodtrykk er alltid lavere enn systolisk blodtrykk."
+        }
+      ],
+      "correct": "C"
+    },
+    {
+      "id": "klin-kard-ht-auto-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Organer med autoregulering av blodtrykk",
+      "tag": "Hypertensjon",
+      "maxPoints": 1,
+      "prompt": "Hvilke to organer er spesielt kjent for sterk autoregulering av blodgjennomstrømning/blodtrykk, og samtidig særlig sårbare for høyt pulserende blodtrykk (økt pulstrykk)?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Skjelettmuskulatur og hud",
+          "explanation": "Feil. Hud og skjelettmuskulatur har høy hvilemotstand og styres primært av sympatikus, temperaturregulering og lokal metabolisme ved aktivitet, ikke samme lavmotstands-autoregulering."
+        },
+        {
+          "label": "B",
+          "text": "Lever og milt",
+          "explanation": "Feil. Leveren har dobbel blodforsyning (hovedsakelig lavtrykks portvene) og er ikke blant de to klassiske organene for arteriell BT-autoregulering som skades av høyt pulstrykk."
+        },
+        {
+          "label": "C",
+          "text": "Lunger og pankreas",
+          "explanation": "Feil. Lungekretsløpet er et eget lavtrykkskretsløp fra høyre ventrikkel, og pankreas er ikke et hovedorgan for systemisk BT-autoregulering."
+        },
+        {
+          "label": "D",
+          "text": "Nyrene og hjernen",
+          "explanation": "Riktig! Nyrene og hjernen har kraftig autoregulering og lav karmotstand helt ut i mikrosirkulasjonen. Høyt pulserende trykk forplanter seg derfor dit og kan ødelegge glomeruli (nyresvikt) samt gi småkarsykdom, hjerneslag og kognitiv svikt."
+        }
+      ],
+      "correct": "D"
+    },
+    {
+      "id": "klin-kard-ht-maaling-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Riktig gjennomføring av blodtrykksmåling",
+      "tag": "Hypertensjon",
+      "maxPoints": 1,
+      "prompt": "Du skal måle kontorblodtrykk på en 58 år gammel kvinne som er til kontroll for mistenkt hypertensjon. Hvilken fremgangsmåte er korrekt etter anbefalt standard?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "La pasienten sitte rolig i et stille rom i 5 minutter med armen hvilende på bordet i hjertehøyde, mål 3 ganger med 1 minutts intervall, og bruk gjennomsnittet av de to siste målingene",
+          "explanation": "Riktig! Standardisert kontor-BT innebærer 5 minutters hvile sittende, korrekt mansjett på overarm i hjertehøyde, 3 målinger med 1 minutts mellomrom og beregning av gjennomsnittet av måling 2 og 3 (slik at en ofte falskt høy 1. måling ikke trekker opp resultatet)."
+        },
+        {
+          "label": "B",
+          "text": "Mål én gang umiddelbart når pasienten setter seg ned, mens dere snakker om plagene hennes, for å få et realistisk hverdagsblodtrykk",
+          "explanation": "Feil. Manglende hvile og samtale under måling gir falskt forhøyet blodtrykk, og én enkelt måling er for usikker."
+        },
+        {
+          "label": "C",
+          "text": "Mål 3 ganger raskt uten pause med mansjetten utenpå genseren, og bruk kun den laveste enkeltmålingen",
+          "explanation": "Feil. Mansjetten skal sitte på bar overarm, det skal være 1 minutts pause mellom målingene, og gjennomsnittet av de to siste målingene skal brukes."
+        },
+        {
+          "label": "D",
+          "text": "La armen henge rett ned langs stolen i 2 minutter, mål 2 ganger med 5 minutters intervall, og bruk bare første måling",
+          "explanation": "Feil. Armen skal hvile i hjertehøyde (arm under hjertehøyde gir falskt høyt BT), hviletiden skal være 5 minutter før start, og første måling brukes ikke alene."
+        }
+      ],
+      "correct": "A"
+    },
+    {
         id: "klin-lunge-1",
         category: "Grunnkurs klinikk",
         topic: "Lungesykdommer",
@@ -12894,7 +13268,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 8;
+    const DEFAULT_TASKS_VERSION = 9;
 
     const SEMESTERS = {
       MED5: {
