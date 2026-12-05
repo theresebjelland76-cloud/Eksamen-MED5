@@ -1145,6 +1145,43 @@
       box-shadow: var(--shadow-sm);
     }
 
+    .topic-prog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .topic-prog-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.42rem 0.78rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition), transform 0.1s ease;
+    }
+
+    .topic-prog-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .topic-prog-pill--wrong:hover {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      color: var(--red-text);
+    }
+
+    .topic-prog-pill:active {
+      transform: scale(0.98);
+    }
+
     .bar-track {
       width: 100%;
       height: 8px;
@@ -15297,16 +15334,21 @@
           if (tasksInTopic.length === 0) return;
           let done = 0;
           let topicSum = 0;
+          let wrongCount = 0;
+          let newCount = 0;
           tasksInTopic.forEach(t => {
             const p = state.progress[t.id];
             if (p && p.attempts > 0) {
               done += 1;
               topicSum += p.lastPct;
+              if (p.lastPct < 70) wrongCount += 1;
+            } else {
+              newCount += 1;
             }
           });
           const pct = done > 0 ? Math.round(topicSum / done) : null;
           const subs = getSubtopicsFor(cat, topic);
-          topicStats.push({ cat, topic, total: tasksInTopic.length, done, pct, subs });
+          topicStats.push({ cat, topic, total: tasksInTopic.length, done, wrongCount, newCount, pct, subs });
         });
       });
 
@@ -15404,7 +15446,17 @@
                         </div>
                       ` : ''}
                     </div>
-                    <button class="btn btn-soft btn-sm" style="width:100%;" data-start-topic="${esc(topicKey(item.cat, item.topic))}">Øv på tema</button>
+                    <div class="topic-prog-actions">
+                      ${item.wrongCount > 0 ? `
+                        <button class="topic-prog-pill topic-prog-pill--wrong" data-start-topic-wrong="${esc(topicKey(item.cat, item.topic))}">Øv på feil (${item.wrongCount})</button>
+                      ` : ''}
+                      ${item.newCount > 0 ? `
+                        <button class="topic-prog-pill" data-start-topic-new="${esc(topicKey(item.cat, item.topic))}">Nye oppgaver (${item.newCount})</button>
+                      ` : ''}
+                      ${item.wrongCount === 0 && item.newCount === 0 ? `
+                        <button class="topic-prog-pill" data-start-topic="${esc(topicKey(item.cat, item.topic))}">Øv på nytt (${item.total})</button>
+                      ` : ''}
+                    </div>
                   </div>
                 `;
               }).join('')}
@@ -15439,6 +15491,31 @@
         btn.addEventListener('click', () => {
           const [cat, topic] = btn.dataset.startTopic.split('||');
           startSession(state.tasks.filter(t => t.category === cat && t.topic === topic));
+        });
+      });
+
+      document.querySelectorAll('[data-start-topic-wrong]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [cat, topic] = btn.dataset.startTopicWrong.split('||');
+          const list = state.tasks.filter(t =>
+            t.category === cat &&
+            t.topic === topic &&
+            state.progress[t.id]?.attempts > 0 &&
+            state.progress[t.id].lastPct < 70
+          );
+          startSession(list);
+        });
+      });
+
+      document.querySelectorAll('[data-start-topic-new]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const [cat, topic] = btn.dataset.startTopicNew.split('||');
+          const list = state.tasks.filter(t =>
+            t.category === cat &&
+            t.topic === topic &&
+            (!state.progress[t.id] || !state.progress[t.id].attempts)
+          );
+          startSession(list);
         });
       });
 
