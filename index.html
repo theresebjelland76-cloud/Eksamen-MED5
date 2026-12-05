@@ -1521,6 +1521,76 @@
       max-width: 640px;
       margin: 1.25rem auto;
     }
+
+    .exam-countdown-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding: 0.9rem 1.15rem;
+      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-countdown-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .exam-countdown-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .exam-countdown-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .exam-countdown-units {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .exam-countdown-box {
+      min-width: 64px;
+      padding: 0.42rem 0.6rem;
+      background: var(--surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(109, 40, 217, 0.06);
+    }
+
+    .exam-countdown-num {
+      display: block;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exam-countdown-lbl {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
   </style>
 </head>
 <body>
@@ -11501,6 +11571,8 @@
         id: 'MED5',
         title: 'MED5',
         subtitle: '5. semester · Propedeutikk, Grunnkurs klinikk, Farmakologi & Samfunnsmedisin',
+        examDate: '2026-12-11T09:00:00+01:00',
+        examLabel: 'Fredag 11. desember kl. 09:00',
         storageKey: STORAGE_KEY,
         defaultCategories: DEFAULT_CATEGORIES,
         defaultTasks: DEFAULT_TASKS,
@@ -11575,7 +11647,79 @@
     };
 
     let examTimerInterval = null;
+    let examCountdownInterval = null;
     let confirmCallback = null;
+
+    function stopExamCountdown() {
+      if (examCountdownInterval) {
+        clearInterval(examCountdownInterval);
+        examCountdownInterval = null;
+      }
+    }
+
+    function getExamCountdownParts(isoDate) {
+      const targetMs = new Date(isoDate).getTime();
+      const diffMs = targetMs - Date.now();
+      if (!Number.isFinite(targetMs) || diffMs <= 0) {
+        return { done: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
+      }
+      const totalSec = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSec / 86400);
+      const hours = Math.floor((totalSec % 86400) / 3600);
+      const minutes = Math.floor((totalSec % 3600) / 60);
+      const seconds = totalSec % 60;
+      return { done: false, days, hours, minutes, seconds };
+    }
+
+    function renderExamCountdownHtml(sem) {
+      if (!sem || !sem.examDate) return '';
+      const p = getExamCountdownParts(sem.examDate);
+      const pad = n => String(n).padStart(2, '0');
+      return `
+        <div class="exam-countdown-banner" id="examCountdownBanner">
+          <div class="exam-countdown-left">
+            <div class="exam-countdown-title">⏳ Nedtelling til ${esc(sem.title)}-eksamen</div>
+            <div class="exam-countdown-sub">${esc(sem.examLabel || '')}</div>
+          </div>
+          <div class="exam-countdown-units" id="examCountdownUnits">
+            ${p.done ? `
+              <span class="badge badge-green" style="font-size:0.88rem; padding:0.4rem 0.75rem;">🎓 Lykke til på eksamen!</span>
+            ` : `
+              <div class="exam-countdown-box"><span class="exam-countdown-num" id="cdDays">${p.days}</span><span class="exam-countdown-lbl">Dager</span></div>
+              <div class="exam-countdown-box"><span class="exam-countdown-num" id="cdHours">${pad(p.hours)}</span><span class="exam-countdown-lbl">Timer</span></div>
+              <div class="exam-countdown-box"><span class="exam-countdown-num" id="cdMins">${pad(p.minutes)}</span><span class="exam-countdown-lbl">Min</span></div>
+              <div class="exam-countdown-box"><span class="exam-countdown-num" id="cdSecs">${pad(p.seconds)}</span><span class="exam-countdown-lbl">Sek</span></div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function startExamCountdownIfNeeded() {
+      stopExamCountdown();
+      const sem = getCurrentSemester();
+      if (ui.view !== 'home' || !sem || !sem.examDate) return;
+      const tick = () => {
+        const unitsEl = document.getElementById('examCountdownUnits');
+        if (!unitsEl) { stopExamCountdown(); return; }
+        const p = getExamCountdownParts(sem.examDate);
+        if (p.done) {
+          unitsEl.innerHTML = '<span class="badge badge-green" style="font-size:0.88rem; padding:0.4rem 0.75rem;">🎓 Lykke til på eksamen!</span>';
+          stopExamCountdown();
+          return;
+        }
+        const pad = n => String(n).padStart(2, '0');
+        const dEl = document.getElementById('cdDays');
+        const hEl = document.getElementById('cdHours');
+        const mEl = document.getElementById('cdMins');
+        const sEl = document.getElementById('cdSecs');
+        if (dEl) dEl.textContent = String(p.days);
+        if (hEl) hEl.textContent = pad(p.hours);
+        if (mEl) mEl.textContent = pad(p.minutes);
+        if (sEl) sEl.textContent = pad(p.seconds);
+      };
+      examCountdownInterval = setInterval(tick, 1000);
+    }
 
     function loadState(semId = activeSemesterId) {
       const sem = SEMESTERS[semId] || SEMESTERS.MED5;
@@ -12081,13 +12225,16 @@
       const main = document.getElementById('appMain');
       if (ui.view === 'landing') {
         stopExamTimer();
+        stopExamCountdown();
         main.innerHTML = renderLanding();
         bindLandingEvents();
       } else if (ui.view === 'home') {
         stopExamTimer();
         main.innerHTML = renderHome();
         bindHomeEvents();
+        startExamCountdownIfNeeded();
       } else if (ui.view === 'practice') {
+        stopExamCountdown();
         if (!state.activeSession) {
           ui.view = 'home';
           render();
@@ -12097,6 +12244,7 @@
         bindPracticeEvents();
       } else if (ui.view === 'progress') {
         stopExamTimer();
+        stopExamCountdown();
         main.innerHTML = renderProgress();
         bindProgressEvents();
       }
@@ -12301,8 +12449,11 @@
         : (ui.countOption === 'custom' ? Math.max(1, Number(ui.customCount) || 1) : ui.countOption);
       const willStartCount = Math.min(filtered.length, effectiveCount);
 
+      const examCountdownHtml = renderExamCountdownHtml(sem);
+
       return `
         ${semesterBarHtml}
+        ${examCountdownHtml}
         ${resumeHtml}
 
         <div class="search-wrap">
