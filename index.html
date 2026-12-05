@@ -2098,7 +2098,7 @@
     const ECG_WELL_SOL = svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 268" width="820" height="268"><defs><pattern id="swels" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f8d7da" stroke-width="0.6"/></pattern><pattern id="gwels" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#swels)"/><path d="M50 0H0V50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/></pattern></defs><rect width="820" height="268" fill="#fff8f8"/><rect width="820" height="268" fill="url(#gwels)"/><text x="14" y="22" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="#6d28d9">FASIT: Wellens syndrom type A (V2–V3) – kritisk proksimal LAD-stenose</text><text x="14" y="98" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V2</text><path d="M46 104 L65 104 Q83 94 101 104 L143 104 L155 68 L169 122 L177 102 Q207 84 235 104 Q263 134 295 104 L435 104 Q453 94 471 104 L513 104 L525 68 L539 122 L547 102 Q577 84 605 104 Q633 134 665 104 L805 104" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><text x="14" y="216" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V3</text><path d="M46 222 L65 222 Q83 212 101 222 L143 222 L155 186 L169 240 L177 220 Q207 202 235 222 Q263 252 295 222 L435 222 Q453 212 471 222 L513 222 L525 186 L539 240 L547 220 Q577 202 605 222 Q633 252 665 222 L805 222" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><rect x="182" y="78" width="120" height="62" rx="5" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4 2"/><rect x="304" y="80.5" width="340" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="94" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">← Bifasisk T-bølge (først positiv, så dypt negativ)</text><rect x="304" y="237" width="498" height="18" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="250" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#6d28d9">Wellens syndrom type A → kritisk proksimal LAD-stenose (unngå belastningstest!)</text></svg>`);
 
     /* ==========================================================================
-       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (247 STK: 118 V2/MCQ + 119 FRA BACKUP)
+       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (253 STK: 118 V2/MCQ + 119 FRA BACKUP)
        ========================================================================== */
     const DEFAULT_TASKS = [
       {
@@ -4111,6 +4111,236 @@
           "label": "D",
           "text": "La armen henge rett ned langs stolen i 2 minutter, mål 2 ganger med 5 minutters intervall, og bruk bare første måling",
           "explanation": "Feil. Armen skal hvile i hjertehøyde (arm under hjertehøyde gir falskt høyt BT), hviletiden skal være 5 minutter før start, og første måling brukes ikke alene."
+        }
+      ],
+      "correct": "A"
+    },
+    {
+      "id": "klin-kard-ekg-gren-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi-EKG",
+      "subtopic": "",
+      "type": "short",
+      "title": "Hvordan skille venstre (LBBB) og høyre (RBBB) grenblokk på EKG",
+      "tag": "EKG · Grenblokk",
+      "maxPoints": 4,
+      "prompt": "Beskriv systematisk hvordan du skiller venstre grenblokk (LBBB) fra høyre grenblokk (RBBB) på et 12-avlednings EKG (50 mm/s):\na) Hva er felles krav til QRS-bredde (i ms og små ruter ved 50 mm/s), og hvordan brukes huskeregelen WiLLiaM – MaRRoW? (1 p)\nb) Hva er de typiske EKG-funnene ved høyre grenblokk (RBBB)? (1,5 p)\nc) Hva er de typiske EKG-funnene ved venstre grenblokk (LBBB), og hva er en viktig klinisk fallgruve ved LBBB? (1,5 p)",
+      "image": null,
+      "solutionImage": null,
+      "solution": [
+        {
+          "heading": "a) Felles krav til QRS-bredde og huskeregelen WiLLiaM – MaRRoW",
+          "points": "1 p",
+          "bullets": [
+            "Komplett grenblokk krever bredt QRS-kompleks ≥ 120 ms, som tilsvarer ≥ 6 små ruter (1,2 store ruter) på norsk 50 mm/s-papir (1 liten rute = 20 ms).",
+            "WiLLiaM (LBBB – venstre): W-form (negativt QRS) i V1 og M-form (bredt/hakket positivt QRS) i V6.",
+            "MaRRoW (RBBB – høyre): M-form (positivt rSR') i V1 og W-form / bred S-bølge i V6."
+          ]
+        },
+        {
+          "heading": "b) Typiske funn ved høyre grenblokk (RBBB)",
+          "points": "1,5 p",
+          "bullets": [
+            "V1–V2: M-formet kompleks (rSR' / rsR', «kaninører») med bred, høy R'-takk fordi høyre ventrikkel depolariseres forsinket mot V1.",
+            "I, aVL, V5–V6: Bred, sløret/dyp S-bølge (varighet > 40 ms eller bredere enn R-takken).",
+            "Sekundære repolariseringsforandringer: ST-senkning og T-inversjon i V1–V2 (diskordant til den brede R'-takken)."
+          ]
+        },
+        {
+          "heading": "c) Typiske funn ved venstre grenblokk (LBBB) og klinisk betydning",
+          "points": "1,5 p",
+          "bullets": [
+            "V1–V2: Bredt, dypt dominerende negativt kompleks (QS- eller rS-mønster, W-form) fordi depolariseringen går bort fra V1.",
+            "I, aVL, V5–V6: Bred, hakket eller klumpete monofasisk R-bølge (M-form), og fravær av normale septale Q-bølger.",
+            "Sekundære ST/T-forandringer: ST-segment og T-bølge går i motsatt retning av hovedutslaget i QRS (normal diskordans: ST-hevning i V1–V3 og ST-senkning/T-inversjon i I, aVL, V5–V6).",
+            "Klinisk fallgruve: LBBB maskerer vanlig STEMI- og iskemidiagnostikk (krever Sgarbossa-kriterier), og nyoppstått LBBB hos pasient med akutte brystsmerter må vurderes som mulig akutt koronar okklusjon."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klin-kard-ekg-intervall-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi-EKG",
+      "subtopic": "",
+      "type": "short",
+      "title": "PQ-tid, QRS-bredde og manuell måling av QT-tid (50 mm/s)",
+      "tag": "EKG · Intervaller",
+      "maxPoints": 5,
+      "prompt": "I Norge skrives EKG standard ut med papirhastighet 50 mm/s (10 mm/mV).\na) Hva er normal PQ-tid (i ms og små ruter), og hva kan henholdsvis forlenget og kort PQ-tid tyde på? (1,5 p)\nb) Hva er normal QRS-bredde (i ms og små ruter), og nevn viktige årsaker til bredt QRS? (1,5 p)\nc) Hvorfor kan man ikke stole blindt på QT-/QTc-tiden som EKG-maskinen skriver ut, og hvordan måler man QT-tid manuelt med tangentmetoden? (2 p)",
+      "image": null,
+      "solutionImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMjYwIiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjI2MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiNmZmY3ZjciIHJ4PSI4Ii8+PHBhdGggZD0iTTM2LDI0VjIyOE00OCwyNFYyMjhNNjAsMjRWMjI4TTcyLDI0VjIyOE05NiwyNFYyMjhNMTA4LDI0VjIyOE0xMjAsMjRWMjI4TTEzMiwyNFYyMjhNMTU2LDI0VjIyOE0xNjgsMjRWMjI4TTE4MCwyNFYyMjhNMTkyLDI0VjIyOE0yMTYsMjRWMjI4TTIyOCwyNFYyMjhNMjQwLDI0VjIyOE0yNTIsMjRWMjI4TTI3NiwyNFYyMjhNMjg4LDI0VjIyOE0zMDAsMjRWMjI4TTMxMiwyNFYyMjhNMzM2LDI0VjIyOE0zNDgsMjRWMjI4TTM2MCwyNFYyMjhNMzcyLDI0VjIyOE0zOTYsMjRWMjI4TTQwOCwyNFYyMjhNNDIwLDI0VjIyOE00MzIsMjRWMjI4TTQ1NiwyNFYyMjhNMjQsMzZINDU2TTI0LDQ4SDQ1Nk0yNCw2MEg0NTZNMjQsNzJINDU2TTI0LDk2SDQ1Nk0yNCwxMDhINDU2TTI0LDEyMEg0NTZNMjQsMTMySDQ1Nk0yNCwxNTZINDU2TTI0LDE2OEg0NTZNMjQsMTgwSDQ1Nk0yNCwxOTJINDU2TTI0LDIxNkg0NTZNMjQsMjI4SDQ1NiIgc3Ryb2tlPSIjZjhkMmQ2IiBzdHJva2Utd2lkdGg9IjAuNyIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0yNCwyNFYyMjhNODQsMjRWMjI4TTE0NCwyNFYyMjhNMjA0LDI0VjIyOE0yNjQsMjRWMjI4TTMyNCwyNFYyMjhNMzg0LDI0VjIyOE00NDQsMjRWMjI4TTI0LDI0SDQ1Nk0yNCw4NEg0NTZNMjQsMTQ0SDQ1Nk0yNCwyMDRINDU2IiBzdHJva2U9IiNlYjljYTUiIHN0cm9rZS13aWR0aD0iMS4yNSIgZmlsbD0ibm9uZSIvPjxsaW5lIHgxPSIzNiIgeTE9IjE4MCIgeDI9IjQzMiIgeTI9IjE4MCIgc3Ryb2tlPSIjMWQ2ZmQ4IiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0gMjQgMTgwIEwgNDggMTgwIEMgNTggMTgwLCA2NCAxNjQsIDcyIDE2NCBDIDgwIDE2NCwgODYgMTgwLCA5NiAxODAgTCAxNDQgMTgwIEwgMTUyIDE5MCBMIDE2OCA0OCBMIDE4NCAxODcgTCAxOTggMTgwIEwgMjUyIDE4MCBDIDI4OCAxODAsIDMxMCAxMzQsIDMzMiAxMzQgQyAzNTAgMTM0LCAzNjIgMTU0LCAzNzIgMTY2IEMgMzgyIDE3NywgMzk0IDE4MCwgNDEwIDE4MCBMIDQ1NiAxODAiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxsaW5lIHgxPSIzNDAiIHkxPSIxMjUiIHgyPSI0MDIiIHkyPSIyMDIuNSIgc3Ryb2tlPSIjMTU4MDNkIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjE0NCIgeTE9IjY4IiB4Mj0iMTQ0IiB5Mj0iMjA0IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1LDQiLz48bGluZSB4MT0iMzg0IiB5MT0iNjgiIHgyPSIzODQiIHkyPSIyMDQiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIvPjxjaXJjbGUgY3g9IjM4NCIgY3k9IjE4MCIgcj0iMy44IiBmaWxsPSIjMTU4MDNkIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjE0OCIgeTE9Ijk2IiB4Mj0iMzgwIiB5Mj0iOTYiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1kYXNoYXJyYXk9IjUsMyIvPjxwb2x5Z29uIHBvaW50cz0iMTQ0LDk2IDE1Miw5MS41IDE1MiwxMDAuNSIgZmlsbD0iIzExMTgyNyIvPjxwb2x5Z29uIHBvaW50cz0iMzg0LDk2IDM3Niw5MS41IDM3NiwxMDAuNSIgZmlsbD0iIzExMTgyNyIvPjxyZWN0IHg9IjE5MCIgeT0iNjgiIHdpZHRoPSIxNjYiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuOTIiIHN0cm9rZT0iI2U1ZTdlYiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz48dGV4dCB4PSIyNzMiIHk9IjgzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTgyNyI+UVQtdGlkID0gNDAwIG1zICgyMCBydXRlcik8L3RleHQ+PHRleHQgeD0iNDAiIHk9IjE5OCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxZDZmZDgiPkdydW5ubGluamUgKGJhc2VsaW5lKTwvdGV4dD48dGV4dCB4PSI0MDYiIHk9IjE5OCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNTgwM2QiPlRhbmdlbnQ8L3RleHQ+PHRleHQgeD0iMTQ0IiB5PSIyMTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNiOTFjMWMiPlN0YXJ0IFE8L3RleHQ+PHRleHQgeD0iMzg0IiB5PSIyMTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNiOTFjMWMiPlNsdXR0IFQ8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjI1MCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzZiNzI4MCI+NTAgbW0vcyDCtyAxMCBtbS9tViDCtyAxIGxpdGVuIHJ1dGUgKDEgbW0pID0gMjAgbXMgwrcgMSBzdG9yIHJ1dGUgKDUgbW0pID0gMTAwIG1zPC90ZXh0Pjwvc3ZnPg==",
+      "solution": [
+        {
+          "heading": "a) PQ-tid (PR-intervall) ved 50 mm/s",
+          "points": "1,5 p",
+          "bullets": [
+            "Papirskala i Norge (50 mm/s): 1 liten rute (1 mm) = 20 ms, 1 stor rute (5 mm) = 100 ms.",
+            "Normal PQ-tid: 120–210 ms (tilsvarende 6–10,5 / ca. 6–11 små ruter; øvre grense angis ofte til 200–220 ms i klinisk praksis).",
+            "Forlenget PQ-tid (> 210–220 ms): 1. grads AV-blokk (forsinket overledning i AV-knuten).",
+            "Kort PQ-tid (< 120 ms / < 6 små ruter): Preeksitasjon via aksessorisk ledningsbane (WPW-syndrom, ofte med deltabølge) eller lav atriell/junksjonell rytme."
+          ]
+        },
+        {
+          "heading": "b) QRS-bredde ved 50 mm/s",
+          "points": "1,5 p",
+          "bullets": [
+            "Normal QRS-bredde: < 120 ms (typisk 70–110 ms), dvs. under 6 små ruter på 50 mm/s-papir.",
+            "Bredt QRS (≥ 120 ms / ≥ 6 små ruter) skyldes forsinket ventrikkeldepolarisering: venstre eller høyre grenblokk (LBBB/RBBB), ventrikulær rytme/VT/VES, ventrikulær pacemakerrytme, preeksitasjon (WPW) eller alvorlig hyperkalemi/natriumkanalblokker-intoksikasjon."
+          ]
+        },
+        {
+          "heading": "c) Manuell QT-tid (tangentmetoden) og QTc",
+          "points": "2 p",
+          "bullets": [
+            "Hvorfor man ikke kan stole blindt på maskinens QT-tall: Automatiske algoritmer feiltolker ofte slutten av T-bølgen (spesielt ved flate/bifasiske T-bølger, U-bølger, arytmi/atrieflimmer, støy eller grenblokk).",
+            "Tangentmetoden (helst i avledning II eller V5/V6): Mål fra starten av Q-bølgen (eller starten av R hvis Q mangler) til punktet der en rett tangent langs den bratteste delen av T-bølgens nedadgående ben krysser grunnlinjen (baseline) — slik unngår man å inkludere en eventuell U-bølge.",
+            "Frekvenskorrigering (QTc): QT varierer med pulsen og korrigeres (f.eks. Bazetts formel QTc = QT / √RR i sekunder). Tommelfingerregel ved normal puls (60–100/min): QT skal være kortere enn halve R–R-avstanden.",
+            "Kliniske grenser: Forlenget QTc > 450 ms (menn) / > 460–470 ms (kvinner); QTc > 500 ms gir markert økt risiko for livstruende ventrikkeltakykardi (Torsades de Pointes)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "klin-kard-ekg-gren-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi-EKG",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Skille høyre og venstre grenblokk på EKG",
+      "tag": "EKG · Grenblokk",
+      "maxPoints": 1,
+      "prompt": "På et 12-avlednings EKG (50 mm/s) måler du QRS-bredden til 7 små ruter (140 ms). I avledning V1 ser du et bredt, dypt negativt QS-kompleks (W-form), og i avledning I, aVL og V6 ser du brede, hakkede monofasiske R-bølger uten septale Q-bølger. Hvilken tilstand foreligger?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "Høyre grenblokk (RBBB)",
+          "explanation": "Feil. Høyre grenblokk gir M-formet positivt rSR'-kompleks («kaninører») i V1 og en bred, sløret S-bølge i I og V6 (huskeregel MaRRoW)."
+        },
+        {
+          "label": "B",
+          "text": "Venstre grenblokk (LBBB)",
+          "explanation": "Riktig! QRS ≥ 120 ms (≥ 6 små ruter ved 50 mm/s) med dypt negativt kompleks (W-form) i V1 og bred, hakket monofasisk R-bølge (M-form) uten Q-bølge i I, aVL og V6 er klassisk venstre grenblokk (WiLLiaM)."
+        },
+        {
+          "label": "C",
+          "text": "Inkomplett høyre grenblokk",
+          "explanation": "Feil. Inkomplett RBBB har QRS < 120 ms (< 6 små ruter) og rSR'-mønster i V1."
+        },
+        {
+          "label": "D",
+          "text": "Normalt smalt QRS-kompleks uten ledningsforstyrrelse",
+          "explanation": "Feil. Ved 50 mm/s tilsvarer 7 små ruter 140 ms, som er tydelig breddeforøket (≥ 120 ms)."
+        }
+      ],
+      "correct": "B"
+    },
+    {
+      "id": "klin-kard-ekg-qrs-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi-EKG",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "QRS-bredde på norsk 50 mm/s EKG-papir",
+      "tag": "EKG · Intervaller",
+      "maxPoints": 1,
+      "prompt": "Du vurderer QRS-bredden på et standard norsk EKG med papirhastighet 50 mm/s. Hvor går grensen mellom smalt og bredt QRS-kompleks (120 ms) målt i små ruter?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "3 små ruter",
+          "explanation": "Feil. 3 små ruter tilsvarer 120 ms på internasjonalt 25 mm/s-papir (40 ms/rute), men på norsk 50 mm/s-papir er 3 små ruter bare 60 ms."
+        },
+        {
+          "label": "B",
+          "text": "4 små ruter",
+          "explanation": "Feil. Ved 50 mm/s tilsvarer 4 små ruter 80 ms, som er helt normalt smalt QRS."
+        },
+        {
+          "label": "C",
+          "text": "6 små ruter",
+          "explanation": "Riktig! Ved 50 mm/s er 1 liten rute (1 mm) = 20 ms. Dermed tilsvarer 120 ms nøyaktig 6 små ruter (1,2 store ruter). QRS ≥ 6 små ruter (≥ 120 ms) er bredt."
+        },
+        {
+          "label": "D",
+          "text": "11 små ruter",
+          "explanation": "Feil. 11 små ruter ved 50 mm/s tilsvarer 220 ms, som er øvre normalgrense for PQ-tid, ikke QRS-bredde."
+        }
+      ],
+      "correct": "C"
+    },
+    {
+      "id": "klin-kard-ekg-qt-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi-EKG",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Manuell måling av QT-tid (tangentmetoden)",
+      "tag": "EKG · Intervaller",
+      "maxPoints": 1,
+      "prompt": "En pasient bruker medisiner som kan forlenge QT-tiden, og du ønsker å kontrollere QT-intervallet på EKG (50 mm/s, se figuren). Hvilken påstand om måling av QT-tid er mest korrekt?",
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMjYwIiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjI2MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiNmZmY3ZjciIHJ4PSI4Ii8+PHBhdGggZD0iTTM2LDI0VjIyOE00OCwyNFYyMjhNNjAsMjRWMjI4TTcyLDI0VjIyOE05NiwyNFYyMjhNMTA4LDI0VjIyOE0xMjAsMjRWMjI4TTEzMiwyNFYyMjhNMTU2LDI0VjIyOE0xNjgsMjRWMjI4TTE4MCwyNFYyMjhNMTkyLDI0VjIyOE0yMTYsMjRWMjI4TTIyOCwyNFYyMjhNMjQwLDI0VjIyOE0yNTIsMjRWMjI4TTI3NiwyNFYyMjhNMjg4LDI0VjIyOE0zMDAsMjRWMjI4TTMxMiwyNFYyMjhNMzM2LDI0VjIyOE0zNDgsMjRWMjI4TTM2MCwyNFYyMjhNMzcyLDI0VjIyOE0zOTYsMjRWMjI4TTQwOCwyNFYyMjhNNDIwLDI0VjIyOE00MzIsMjRWMjI4TTQ1NiwyNFYyMjhNMjQsMzZINDU2TTI0LDQ4SDQ1Nk0yNCw2MEg0NTZNMjQsNzJINDU2TTI0LDk2SDQ1Nk0yNCwxMDhINDU2TTI0LDEyMEg0NTZNMjQsMTMySDQ1Nk0yNCwxNTZINDU2TTI0LDE2OEg0NTZNMjQsMTgwSDQ1Nk0yNCwxOTJINDU2TTI0LDIxNkg0NTZNMjQsMjI4SDQ1NiIgc3Ryb2tlPSIjZjhkMmQ2IiBzdHJva2Utd2lkdGg9IjAuNyIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0yNCwyNFYyMjhNODQsMjRWMjI4TTE0NCwyNFYyMjhNMjA0LDI0VjIyOE0yNjQsMjRWMjI4TTMyNCwyNFYyMjhNMzg0LDI0VjIyOE00NDQsMjRWMjI4TTI0LDI0SDQ1Nk0yNCw4NEg0NTZNMjQsMTQ0SDQ1Nk0yNCwyMDRINDU2IiBzdHJva2U9IiNlYjljYTUiIHN0cm9rZS13aWR0aD0iMS4yNSIgZmlsbD0ibm9uZSIvPjxsaW5lIHgxPSIzNiIgeTE9IjE4MCIgeDI9IjQzMiIgeTI9IjE4MCIgc3Ryb2tlPSIjMWQ2ZmQ4IiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0gMjQgMTgwIEwgNDggMTgwIEMgNTggMTgwLCA2NCAxNjQsIDcyIDE2NCBDIDgwIDE2NCwgODYgMTgwLCA5NiAxODAgTCAxNDQgMTgwIEwgMTUyIDE5MCBMIDE2OCA0OCBMIDE4NCAxODcgTCAxOTggMTgwIEwgMjUyIDE4MCBDIDI4OCAxODAsIDMxMCAxMzQsIDMzMiAxMzQgQyAzNTAgMTM0LCAzNjIgMTU0LCAzNzIgMTY2IEMgMzgyIDE3NywgMzk0IDE4MCwgNDEwIDE4MCBMIDQ1NiAxODAiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxsaW5lIHgxPSIzNDAiIHkxPSIxMjUiIHgyPSI0MDIiIHkyPSIyMDIuNSIgc3Ryb2tlPSIjMTU4MDNkIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjE0NCIgeTE9IjY4IiB4Mj0iMTQ0IiB5Mj0iMjA0IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1LDQiLz48bGluZSB4MT0iMzg0IiB5MT0iNjgiIHgyPSIzODQiIHkyPSIyMDQiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIvPjxjaXJjbGUgY3g9IjM4NCIgY3k9IjE4MCIgcj0iMy44IiBmaWxsPSIjMTU4MDNkIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjE0OCIgeTE9Ijk2IiB4Mj0iMzgwIiB5Mj0iOTYiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1kYXNoYXJyYXk9IjUsMyIvPjxwb2x5Z29uIHBvaW50cz0iMTQ0LDk2IDE1Miw5MS41IDE1MiwxMDAuNSIgZmlsbD0iIzExMTgyNyIvPjxwb2x5Z29uIHBvaW50cz0iMzg0LDk2IDM3Niw5MS41IDM3NiwxMDAuNSIgZmlsbD0iIzExMTgyNyIvPjxyZWN0IHg9IjIyNiIgeT0iNzAiIHdpZHRoPSI5NCIgaGVpZ2h0PSIyMCIgcng9IjQiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC45MiIgc3Ryb2tlPSIjZTVlN2ViIiBzdHJva2Utd2lkdGg9IjAuOCIvPjx0ZXh0IHg9IjI3MyIgeT0iODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTExODI3Ij5RVC10aWQgKD8pPC90ZXh0Pjx0ZXh0IHg9IjQwIiB5PSIxOTgiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMWQ2ZmQ4Ij5HcnVubmxpbmplPC90ZXh0Pjx0ZXh0IHg9IjQwNiIgeT0iMTk4IiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE1ODAzZCI+VGFuZ2VudDwvdGV4dD48dGV4dCB4PSIyNCIgeT0iMjUwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMC41IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjNmI3MjgwIj41MCBtbS9zIMK3IDEwIG1tL21WIMK3IDEgbGl0ZW4gcnV0ZSAoMSBtbSkgPSAyMCBtcyDCtyAxIHN0b3IgcnV0ZSAoNSBtbSkgPSAxMDAgbXM8L3RleHQ+PC9zdmc+",
+      "solutionImage": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMjYwIiB3aWR0aD0iNDgwIiBoZWlnaHQ9IjI2MCI+PHJlY3Qgd2lkdGg9IjQ4MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiNmZmY3ZjciIHJ4PSI4Ii8+PHBhdGggZD0iTTM2LDI0VjIyOE00OCwyNFYyMjhNNjAsMjRWMjI4TTcyLDI0VjIyOE05NiwyNFYyMjhNMTA4LDI0VjIyOE0xMjAsMjRWMjI4TTEzMiwyNFYyMjhNMTU2LDI0VjIyOE0xNjgsMjRWMjI4TTE4MCwyNFYyMjhNMTkyLDI0VjIyOE0yMTYsMjRWMjI4TTIyOCwyNFYyMjhNMjQwLDI0VjIyOE0yNTIsMjRWMjI4TTI3NiwyNFYyMjhNMjg4LDI0VjIyOE0zMDAsMjRWMjI4TTMxMiwyNFYyMjhNMzM2LDI0VjIyOE0zNDgsMjRWMjI4TTM2MCwyNFYyMjhNMzcyLDI0VjIyOE0zOTYsMjRWMjI4TTQwOCwyNFYyMjhNNDIwLDI0VjIyOE00MzIsMjRWMjI4TTQ1NiwyNFYyMjhNMjQsMzZINDU2TTI0LDQ4SDQ1Nk0yNCw2MEg0NTZNMjQsNzJINDU2TTI0LDk2SDQ1Nk0yNCwxMDhINDU2TTI0LDEyMEg0NTZNMjQsMTMySDQ1Nk0yNCwxNTZINDU2TTI0LDE2OEg0NTZNMjQsMTgwSDQ1Nk0yNCwxOTJINDU2TTI0LDIxNkg0NTZNMjQsMjI4SDQ1NiIgc3Ryb2tlPSIjZjhkMmQ2IiBzdHJva2Utd2lkdGg9IjAuNyIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0yNCwyNFYyMjhNODQsMjRWMjI4TTE0NCwyNFYyMjhNMjA0LDI0VjIyOE0yNjQsMjRWMjI4TTMyNCwyNFYyMjhNMzg0LDI0VjIyOE00NDQsMjRWMjI4TTI0LDI0SDQ1Nk0yNCw4NEg0NTZNMjQsMTQ0SDQ1Nk0yNCwyMDRINDU2IiBzdHJva2U9IiNlYjljYTUiIHN0cm9rZS13aWR0aD0iMS4yNSIgZmlsbD0ibm9uZSIvPjxsaW5lIHgxPSIzNiIgeTE9IjE4MCIgeDI9IjQzMiIgeTI9IjE4MCIgc3Ryb2tlPSIjMWQ2ZmQ4IiBzdHJva2Utd2lkdGg9IjIuMiIvPjxwYXRoIGQ9Ik0gMjQgMTgwIEwgNDggMTgwIEMgNTggMTgwLCA2NCAxNjQsIDcyIDE2NCBDIDgwIDE2NCwgODYgMTgwLCA5NiAxODAgTCAxNDQgMTgwIEwgMTUyIDE5MCBMIDE2OCA0OCBMIDE4NCAxODcgTCAxOTggMTgwIEwgMjUyIDE4MCBDIDI4OCAxODAsIDMxMCAxMzQsIDMzMiAxMzQgQyAzNTAgMTM0LCAzNjIgMTU0LCAzNzIgMTY2IEMgMzgyIDE3NywgMzk0IDE4MCwgNDEwIDE4MCBMIDQ1NiAxODAiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSIvPjxsaW5lIHgxPSIzNDAiIHkxPSIxMjUiIHgyPSI0MDIiIHkyPSIyMDIuNSIgc3Ryb2tlPSIjMTU4MDNkIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGxpbmUgeDE9IjE0NCIgeTE9IjY4IiB4Mj0iMTQ0IiB5Mj0iMjA0IiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1LDQiLz48bGluZSB4MT0iMzg0IiB5MT0iNjgiIHgyPSIzODQiIHkyPSIyMDQiIHN0cm9rZT0iI2RjMjYyNiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUsNCIvPjxjaXJjbGUgY3g9IjM4NCIgY3k9IjE4MCIgcj0iMy44IiBmaWxsPSIjMTU4MDNkIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMS4yIi8+PGxpbmUgeDE9IjE0OCIgeTE9Ijk2IiB4Mj0iMzgwIiB5Mj0iOTYiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1kYXNoYXJyYXk9IjUsMyIvPjxwb2x5Z29uIHBvaW50cz0iMTQ0LDk2IDE1Miw5MS41IDE1MiwxMDAuNSIgZmlsbD0iIzExMTgyNyIvPjxwb2x5Z29uIHBvaW50cz0iMzg0LDk2IDM3Niw5MS41IDM3NiwxMDAuNSIgZmlsbD0iIzExMTgyNyIvPjxyZWN0IHg9IjE5MCIgeT0iNjgiIHdpZHRoPSIxNjYiIGhlaWdodD0iMjIiIHJ4PSI0IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuOTIiIHN0cm9rZT0iI2U1ZTdlYiIgc3Ryb2tlLXdpZHRoPSIwLjgiLz48dGV4dCB4PSIyNzMiIHk9IjgzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxCbGlua01hY1N5c3RlbUZvbnQsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzExMTgyNyI+UVQtdGlkID0gNDAwIG1zICgyMCBydXRlcik8L3RleHQ+PHRleHQgeD0iNDAiIHk9IjE5OCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxZDZmZDgiPkdydW5ubGluamUgKGJhc2VsaW5lKTwvdGV4dD48dGV4dCB4PSI0MDYiIHk9IjE5OCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxNTgwM2QiPlRhbmdlbnQ8L3RleHQ+PHRleHQgeD0iMTQ0IiB5PSIyMTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNiOTFjMWMiPlN0YXJ0IFE8L3RleHQ+PHRleHQgeD0iMzg0IiB5PSIyMTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSItYXBwbGUtc3lzdGVtLEJsaW5rTWFjU3lzdGVtRm9udCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjEwLjUiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiNiOTFjMWMiPlNsdXR0IFQ8L3RleHQ+PHRleHQgeD0iMjQiIHk9IjI1MCIgZm9udC1mYW1pbHk9Ii1hcHBsZS1zeXN0ZW0sQmxpbmtNYWNTeXN0ZW1Gb250LHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTAuNSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzZiNzI4MCI+NTAgbW0vcyDCtyAxMCBtbS9tViDCtyAxIGxpdGVuIHJ1dGUgKDEgbW0pID0gMjAgbXMgwrcgMSBzdG9yIHJ1dGUgKDUgbW0pID0gMTAwIG1zPC90ZXh0Pjwvc3ZnPg==",
+      "options": [
+        {
+          "label": "A",
+          "text": "Man kan alltid stole på den automatiske QT-/QTc-verdien som EKG-maskinen skriver øverst på utskriften, så manuell kontroll er unødvendig",
+          "explanation": "Feil. Automatiske maskinmålinger bommer ofte ved flate/bifasiske T-bølger, U-bølger, arytmi eller støy; QT-tiden må alltid kontrolleres manuelt ved klinisk mistanke."
+        },
+        {
+          "label": "B",
+          "text": "QT-tid måles fra slutten av P-bølgen til toppen av T-bølgen og er uavhengig av hjertefrekvens",
+          "explanation": "Feil. QT måles fra starten av QRS (Q-bølgen) til slutten av T-bølgen, og er sterkt avhengig av hjertefrekvens (må korrigeres til QTc)."
+        },
+        {
+          "label": "C",
+          "text": "Ved tangentmetoden trekkes en tangent langs den oppadgående delen av R-takken for å finne slutten av QRS",
+          "explanation": "Feil. Tangenten legges langs den bratteste delen av den nedadgående T-bølgen for å fastsette nøyaktig hvor T-bølgen slutter mot grunnlinjen."
+        },
+        {
+          "label": "D",
+          "text": "Man bør måle manuelt (oftest i avledning II eller V5/V6) fra start av Q-bølgen til der tangenten langs bratteste nedadgående del av T-bølgen krysser grunnlinjen, og korrigere for puls (QTc)",
+          "explanation": "Riktig! Man kan ikke stole blindt på maskinens QT-tall. Tangentmetoden gir reproduserbar bestemmelse av T-slutt uten å ta med en eventuell U-bølge, og verdien korrigeres deretter for hjertefrekvens til QTc (i figuren er QT = 20 små ruter = 400 ms ved 50 mm/s)."
+        }
+      ],
+      "correct": "D"
+    },
+    {
+      "id": "klin-kard-ekg-pq-mcq-1",
+      "category": "Grunnkurs klinikk",
+      "topic": "Kardiologi-EKG",
+      "subtopic": "",
+      "type": "mcq",
+      "title": "Normal PQ-tid på norsk 50 mm/s EKG-papir",
+      "tag": "EKG · Intervaller",
+      "maxPoints": 1,
+      "prompt": "Hva er normalt referanseområde for PQ-tiden (PR-intervallet) angitt i millisekunder og antall små ruter på norsk EKG-papir (50 mm/s)?",
+      "image": null,
+      "solutionImage": null,
+      "options": [
+        {
+          "label": "A",
+          "text": "120–210 ms, tilsvarende ca. 6–11 små ruter (6–10,5 ruter)",
+          "explanation": "Riktig! Ved 50 mm/s er 1 liten rute = 20 ms. Normal PQ-tid på 120–210 ms tilsvarer derfor 6–10,5 (ca. 6–11) små ruter. Over 210–220 ms tyder på 1. grads AV-blokk, mens under 120 ms (< 6 ruter) kan tyde på preeksitasjon (WPW)."
+        },
+        {
+          "label": "B",
+          "text": "120–210 ms, tilsvarende 3–5 små ruter",
+          "explanation": "Feil. 3–5 små ruter stemmer for 25 mm/s-papir (40 ms/rute), men ved norsk 50 mm/s er 3–5 små ruter bare 60–100 ms (for kort PQ-tid)."
+        },
+        {
+          "label": "C",
+          "text": "60–100 ms, tilsvarende 3–5 små ruter",
+          "explanation": "Feil. 60–100 ms er for kort for PQ-tid (< 120 ms gir mistanke om WPW/preeksitasjon eller lav atriell/junksjonell rytme)."
+        },
+        {
+          "label": "D",
+          "text": "240–360 ms, tilsvarende 12–18 små ruter",
+          "explanation": "Feil. 240–360 ms er tydelig forlenget PQ-tid og tilsvarer 1. grads AV-blokk."
         }
       ],
       "correct": "A"
@@ -13268,7 +13498,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 9;
+    const DEFAULT_TASKS_VERSION = 10;
 
     const SEMESTERS = {
       MED5: {
