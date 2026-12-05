@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eksamenstrening – Medisinstudiet (MED5 &amp; MED6)</title>
+  <title>Eksamenstrening – Medisinstudiet (MED5, MED6 &amp; OSKE6)</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=1">
   <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=1">
   <link rel="apple-touch-icon" href="favicon.svg?v=1">
@@ -1375,7 +1375,7 @@
        SEMESTERVELGER (SIDE 1) & SEMESTERLINJE (SIDE 2)
        ========================================================================== */
     .landing-wrap {
-      max-width: 880px;
+      max-width: 1020px;
       margin: 1.75rem auto 2.5rem;
     }
 
@@ -1414,7 +1414,7 @@
 
     .semester-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 1.25rem;
     }
 
@@ -11268,6 +11268,904 @@
     ];
 
     /* ==========================================================================
+       2C. OSKE6 KATEGORIER OG KASUISTIKKER (21 STASJONER)
+       ========================================================================== */
+    const OSKE6_DEFAULT_CATEGORIES = {
+      "Akuttmedisin & Prosedyrer": [
+        "ABCDE & Traumemottak",
+        "Akutt syk pasient (Sepsis / Anafylaksi)",
+        "AHLR & Hjerte-lungeredning",
+        "Praktiske prosedyrer"
+      ],
+      "Indremedisin & Kirurgi (Klinisk undersøkelse)": [
+        "Hjerte- og lungeundersøkelse",
+        "Abdominalundersøkelse & Akutt abdomen",
+        "Karkirurgisk undersøkelse & AAI",
+        "Urologisk undersøkelse & Blæreskanning",
+        "Brystundersøkelse & Trippeldiagnostikk"
+      ],
+      "Ortopedi & Muskel-skjelett": [
+        "Kneundersøkelse",
+        "Skulderundersøkelse",
+        "Rygg- og nevrologisk undersøkelse",
+        "Hofte-, hånd- og fotundersøkelse"
+      ],
+      "Geriatri & Kognisjon": [
+        "Delirium & 4AT",
+        "Skrøpelighet (CFS), Fall & Ortostatisme",
+        "Demensutredning & Komparent"
+      ],
+      "Kommunikasjon & Tolkning": [
+        "Alvorlig beskjed & Empati",
+        "Konsultasjon via tolk & Samvalg",
+        "Åpenhet om feil & Pasientsikkerhet",
+        "EKG-, blodgass- & labtolkning"
+      ]
+    };
+
+    const OSKE6_DEFAULT_TASKS = [
+      {
+        "id": "oske6-akutt-1",
+        "category": "Akuttmedisin & Prosedyrer",
+        "topic": "ABCDE & Traumemottak",
+        "subtopic": "Traume & ISBAR",
+        "type": "short",
+        "title": "Stasjon: Høyenergitraume – ABCDE, trykkpneumothorax og ISBAR",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): Du er LIS1 i akuttmottaket og tar imot en 38 år gammel mann som har kjørt utfor veien med motorsykkel (høyenergi). Pasienten er våken, men svært urolig og klager over tungpust og smerter i høyre brysthalvdel.\n\nVitale parametere ved ankomst: RF 32/min, SpO2 85 % på romluft, puls 128/min, BT 82/52 mmHg, temp 35,8 °C. Ved undersøkelse av thorax er det opphevet respirasjonslyd og hypersonor perkusjonslyd på høyre side samt halsvenestuvning.\n\nOppgave:\n1. Gjennomfør en strukturert primærundersøkelse etter ABCDE-prinsippet og angi hvilke tiltak du iverksetter parallelt.\n2. Identifiser den umiddelbart livstruende tilstanden og beskriv strakstiltaket.\n3. Gi en kort, strukturert ISBAR-rapport til bakvakt / traumeteamleder.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Strukturert ABCDE-tilnærming og parallelle tiltak",
+            "points": "2,5 p",
+            "bullets": [
+              "A (Airway): Vurder fri luftvei (snakker pasienten fritt?), stabiliser nakke/cervicalcolumna (stiv nakkekrage / manuell in-line stabilisering ved høyenergitraume).",
+              "B (Breathing): Inspiser/auskulter/perkuter thorax, gi umiddelbart høydose O2 på maske med reservoar (10–15 L/min), oppdag høyresidig trykkpneumothorax og behandle straks før du går videre til C!",
+              "C (Circulation): 2 grove perifere venekanyler, blodprøver/blodtyping/forlik, kontroller ytre blødning, vurder bekken (bekkenslynge ved mistanke om ustabilt bekken), varmetapforebygging, vurder traneksamsyre (1 g i.v. < 3 t) og balansert væske/blod ved blødningssjokk.",
+              "D (Disability) & E (Exposure): GCS, pupiller, blodsukker, avkledning for topp-til-tå-inspeksjon (Log-roll for rygg) og aktiv forebygging av hypotermi (varmt teppe/varme væsker)."
+            ]
+          },
+          {
+            "heading": "2. Livstruende diagnose og strakstiltak",
+            "points": "2 p",
+            "bullets": [
+              "Høyresidig trykkpneumothorax (tensjonspneumothorax) med obstruktivt sjokk – klinisk diagnose, IKKE vent på røntgen thorax!",
+              "Strakstiltak: Umiddelbar nåleavlasting (dekompresjon med grov kanyle i 4.–5. ICR i fremre/midtre aksillærlinje eller 2. ICR i medioklavikulærlinje, rett over nedre costa) eller fingerthorakostomi, etterfulgt av innleggelse av thoraxdren."
+            ]
+          },
+          {
+            "heading": "3. Strukturert ISBAR-rapport",
+            "points": "1,5 p",
+            "bullets": [
+              "I (Identification): Hvem du er og hvem pasienten er (38 år mann, MC-ulykke).",
+              "S (Situation): Akutt høyresidig trykkpneumothorax med respirasjons- og sirkulasjonssvikt.",
+              "B (Background): Høyenergitraume, frisk fra før/ukjent komorbiditet, vitale parametere ved ankomst.",
+              "A (Assessment) & R (Recommendation): Nåleavlasting utført / O2 og venetilgang etablert – ber om umiddelbar traumeteam-mottak, thoraxdrenasje og videre CT/traumeutredning, samt revurdering etter tiltak."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-akutt-2",
+        "category": "Akuttmedisin & Prosedyrer",
+        "topic": "Akutt syk pasient (Sepsis / Anafylaksi)",
+        "subtopic": "Sepsis & Anafylaksi",
+        "type": "short",
+        "title": "Stasjon: Akutt anafylaksi etter antibiotikadose på sengepost",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): Du tilkalles akutt til en 46 år gammel kvinne på kirurgisk sengepost som 5 minutter etter oppstart av intravenøs cefuroksim ble brått tungpusten, kløende og svimmel.\n\nFunn ved ankomst: Generelt urtikarielt utslett, hevelse i lepper, hørbar inspiratorisk stridor og ekspiratoriske pipelyder, RF 28/min, SpO2 89 %, puls 134/min, BT 76/44 mmHg.\n\nOppgave:\n1. Hvilken tilstand foreligger, og hvilke umiddelbare tiltak utfører du i prioritert rekkefølge?\n2. Angi eksakt førstelinjemedikament, dose, administrasjonsvei og injeksjonssted.\n3. Nevn tilleggsbehandling og observasjonstid etter stabilisering.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Diagnose og prioritert akutt håndtering (ABCDE)",
+            "points": "2 p",
+            "bullets": [
+              "Alvorlig anafylaksi (anafylaktisk sjokk med truet luftvei/stridor og hypotensjon).",
+              "STOPP umiddelbart den utløsende antibiotikainfusjonen! Tilkall hjelp / stansteam (ved truet luftvei/stridor).",
+              "Leie: Flatt ryggleie med hevede ben (unngå å reise pasienten brått opp – fare for «empty ventricle»/hjertestans; lett hevet overkropp kun ved uttalt pustevansker), gi høydose O2 (10–15 L/min på reservoarmaske) og etabler/sikre venetilgang for rask i.v. væske (Ringer-acetat / NaCl 0,9 %)."
+            ]
+          },
+          {
+            "heading": "2. Førstelinjemedikament (livreddende!)",
+            "points": "2,5 p",
+            "bullets": [
+              "Adrenalin 1 mg/mL: 0,5 mg (= 0,5 mL) INTRAMUSKULÆRT (i.m.) midt på utsiden av låret (m. vastus lateralis) umiddelbart!",
+              "Kan gjentas hvert 5. minutt ved manglende effekt. Skal IKKE gis subkutant (treg absorpsjon) eller ufortynnet i.v. (arytmifare)."
+            ]
+          },
+          {
+            "heading": "3. Tilleggsbehandling og oppfølging",
+            "points": "1,5 p",
+            "bullets": [
+              "Rask i.v. krystalloid bolus (500–1000 mL), inhalasjons-SABA (salbutamol) eller forstøvet adrenalin ved bronkospasme/stridor.",
+              "Andrelinje (erstatter aldri adrenalin!): Antihistamin (f.eks. deksklorfeniramin/cetirizin) og kortikosteroid (f.eks. hydrokortison i.v.).",
+              "Overvåkning (minst 6–12 timer pga. fare for bifasisk reaksjon), ta s-tryptase innen 1–3 timer for dokumentasjon, dokumenter cave i kritisk info i journal og vurder utredning/adrenalinpenn (EpiPen)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-akutt-3",
+        "category": "Akuttmedisin & Prosedyrer",
+        "topic": "AHLR & Hjerte-lungeredning",
+        "subtopic": "Hjertestans (VF / pVT)",
+        "type": "short",
+        "title": "Stasjon: Avansert HLR (AHLR) ved bevitnet hjertestans med ventrikkelflimmer",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 64 år gammel mann innlagt med brystsmerter faller plutselig om på venterommet. Han reagerer ikke på tilsnakk eller risting, og du ser ingen normal respirasjon (kun agonal gisp).\n\nDu starter HLR, tilkaller stansteam og kobler på defibrillator. Rytmeanalysen viser grovbølget ventrikkelflimmer (VF).\n\nOppgave:\n1. Beskriv gjennomføringen av AHLR-sløyfen for sjokkbar rytme (kompresjonskvalitet, defibrillering, rytmesjekk og medikamenter med doser og tidspunkt).\n2. Nevn de 8 reversible årsakene til hjertestans (4 H-er og 4 T-er).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Konstatering, HLR-kvalitet og defibrillering",
+            "points": "2,5 p",
+            "bullets": [
+              "Bekreft bevisstløshet og unormal/fraværende pust (< 10 sek), varsle stansteam/113 og start umiddelbart 30:2 brystkompresjoner (dybde 5–6 cm, frekvens 100–120/min, full avlastning, minimale pauser < 5 sek).",
+              "Sjokkbar rytme (VF/pVT): Varsle «alle unna» (sikkerhet + fjern O2-kilde fra brystkassen), gi 1 defibrilleringssjokk (bifasisk 150–200 J), og gjenoppta UMIDDELBART HLR i 2 minutter uten å sjekke puls/rytme først.",
+              "Ny rytmeanalyse hvert 2. minutt (bytt kompresjonsutøver hvert 2. minutt for å bevare kvalitet)."
+            ]
+          },
+          {
+            "heading": "2. Medikamenter ved vedvarende sjokkbar rytme (VF/pVT)",
+            "points": "1,5 p",
+            "bullets": [
+              "Etabler i.v./i.o. tilgang under pågående HLR (uten å avbryte kompresjoner).",
+              "Etter 3. sjokk: Adrenalin 1 mg i.v. (gjentas deretter hvert 3.–5. minutt / annenhver sløyfe) OG Amiodaron 300 mg i.v. (ytterligere 150 mg etter 5. sjokk ved vedvarende VF/pVT)."
+            ]
+          },
+          {
+            "heading": "3. Reversible årsaker (4 H-er og 4 T-er)",
+            "points": "2 p",
+            "bullets": [
+              "4 H-er: Hypoksi, Hypovolemi, Hypo-/hyperkalemi (elektrolytt-/metabolske forstyrrelser), Hypotermi.",
+              "4 T-er: Trykkpneumothorax (Tensjonspneumothorax), Hjertetamponade, Toksiner/intoksikasjon, Trombose (koronar/lungeemboli)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-akutt-4",
+        "category": "Akuttmedisin & Prosedyrer",
+        "topic": "Praktiske prosedyrer",
+        "subtopic": "Sårbehandling & Suturering",
+        "type": "short",
+        "title": "Stasjon: Aseptisk sårrevisjon, infiltrasjonsanestesi og enkel hudsuturering",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 5,
+        "prompt": "DØRSKILT (8 min): En 31 år gammel pasient har fått et 3,5 cm langt, rett og rent kuttsår på volarsiden av underarmen etter et knivuhell på kjøkkenet for 2 timer siden.\n\nOppgave:\n1. Hvilke vurderinger gjør du FØR du bedøver og lukker såret?\n2. Beskriv trinnvis aseptisk sårbehandling, infiltrasjonsanestesi (inkl. maksimaldose og forsiktighetsregler) og suturteknikk.\n3. Hvilken informasjon gir du pasienten om sårstell, faresignaler, tetanus og suturfjerning?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Vurdering før bedøvelse og lukking",
+            "points": "1,5 p",
+            "bullets": [
+              "Anamnese: Skademekanisme/tidspunkt (innen 6–8 t på ekstremitet), forurensning/fremmedlegeme (glass?), allergier (lokalanestesi), antikoagulasjon, diabetes/immunsuppresjon, tetanusstatus.",
+              "Undersøkelse FØR lokalanestesi: Distal sirkulasjon, sensibilitet og aktiv motorikk/senefunksjon i hånd/fingre for å utelukke nerve-, kar- eller seneskade."
+            ]
+          },
+          {
+            "heading": "2. Aseptikk, lokalanestesi og suturering",
+            "points": "2 p",
+            "bullets": [
+              "Håndhygiene, sterile hansker/oppdekking, skylling med rikelig sterilt fysiologisk saltvann og inspeksjon i sårbunnen etter fremmedlegemer/dyp skade.",
+              "Infiltrasjonsanestesi (f.eks. lidokain 10 mg/mL; maks ~4–4,5 mg/kg uten adrenalin, ~7 mg/kg med adrenalin): Aspirer før injeksjon, injiser langsomt i sårkantene, test smertefrihet før sutur.",
+              "Enkeltstående avbrutte hudsuturer med ikke-resorberbar monofilament (f.eks. 4-0 på underarm), god eversjon av sårkanter uten stramming, knuten plassert på siden av såret (instrumentknute), tørr steril bandasje."
+            ]
+          },
+          {
+            "heading": "3. Pasientinformasjon og oppfølging",
+            "points": "1,5 p",
+            "bullets": [
+              "Tetanusvaksine (boosterdose hvis > 10 år siden siste ved rent sår, > 5 år ved forurenset sår).",
+              "Hold såret tørt første 24–48 timer, deretter lett dusjing OK; informer om infeksjonstegn (økende rødme, varme, hevelse, puss, dunkende smerte, feber → legekontakt).",
+              "Suturfjerning hos fastlege etter 7–10 dager på underarm (ansikt 5–7 dager, rygg/over ledd 10–14 dager)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ind-1",
+        "category": "Indremedisin & Kirurgi (Klinisk undersøkelse)",
+        "topic": "Hjerte- og lungeundersøkelse",
+        "subtopic": "Lungeundersøkelse",
+        "type": "short",
+        "title": "Stasjon: Systematisk lungeundersøkelse ved dyspné og feber",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 68 år gammel mann oppsøker lege med feber, produktiv hoste og tungpust siste 4 dager. Gjennomfør en systematisk klinisk lungeundersøkelse på pasienten (forklar høyt hva du gjør og ser etter).\n\nUnderveis opplyser sensor at du finner dempet perkusjonslyd og svekket respirasjonslyd basalt på høyre side (alternativt bronkial blåst og knatrelyder).\n\nOppgave:\n1. Gjennomfør og beskriv alle fire hovedtrinn i lungeundersøkelsen (Inspeksjon, Palpasjon, Perkusjon, Auskultasjon) i korrekt systematikk.\n2. Hvordan skiller du klinisk mellom pleuravæske, lobær pneumoni og pneumothorax ut fra perkusjon og auskultasjon?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Rammer og inspeksjon",
+            "points": "1,5 p",
+            "bullets": [
+              "Håndhygiene, presentasjon, samtykke, be pasienten kle av på overkroppen og sitte avslappet med armene i kryss foran brystet (skaper plass mellom skulderbladene).",
+              "Inspeksjon: Respirasjonsfrekvens, bruk av hjelpemuskulatur, cyanose (lepper/negler), trommestikkfingre, brystkasseform (tønnebryst/arr) og symmetri i respirasjonsbevegelser."
+            ]
+          },
+          {
+            "heading": "2. Palpasjon, perkusjon og auskultasjon",
+            "points": "2,5 p",
+            "bullets": [
+              "Palpasjon: Trakeas leie i jugulum (deviasjon?), symmetrisk thoraxekspansjon med begge hender basalt bakfra (og ev. stemmefremitus).",
+              "Perkusjon: Systematisk sidelik sammenligning fra topp til bunn på rygg, flanker og forflate (unngå scapula), vurdere sonor vs. dempet vs. hypersonor lyd + lungegrenser.",
+              "Auskultasjon: Be pasienten puste dypt inn og ut med åpen munn; lytt systematisk og sidelikt med membranen fra topp til bunn (bak, flanker, foran). Vurder grunnlyd (vesikulær vs. bronkial/svekket) og fremmedlyder (knatrelyder/krepitasjoner, pipelyder/rhonchi, pleurale gnidningslyder)."
+            ]
+          },
+          {
+            "heading": "3. Differensiering av hovedfunn",
+            "points": "2 p",
+            "bullets": [
+              "Pleuravæske: Kraftig dempet (matt) perkusjonslyd + sterkt svekket/opphevet respirasjonslyd (og svekket stemmefremitus).",
+              "Lobær pneumoni (konsolidering): Dempet perkusjonslyd + bronkial respirasjonslyd, lokale knatrelyder (krepitasjoner) og økt stemmefremitus.",
+              "Pneumothorax: Hypersonor perkusjonslyd + svekket/opphevet respirasjonslyd (ved trykkpneumothorax også trakeadeviasjon til frisk side og sjokk)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ind-2",
+        "category": "Indremedisin & Kirurgi (Klinisk undersøkelse)",
+        "topic": "Hjerte- og lungeundersøkelse",
+        "subtopic": "Hjerteundersøkelse",
+        "type": "short",
+        "title": "Stasjon: Systematisk hjerteundersøkelse ved anstrengelsesdyspné og synkope",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 76 år gammel kvinne oppsøker poliklinikken grunnet gradvis økende tungpust i motbakker og en kortvarig besvimelse (synkope) forrige uke.\n\nSensor opplyser at du hører en ru systolisk bilyd grad 4/6 over høyre 2. interkostalrom med utstråling til begge halskar og svak A2.\n\nOppgave:\n1. Demonstrer en komplett, systematisk hjerte- og sirkulasjonsundersøkelse.\n2. Beskriv systematisk hvordan en hjertebilyd karakteriseres, still mest sannsynlig diagnose og foreslå viktigste videre utredning.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Inspeksjon og perifer sirkulasjonsstatus",
+            "points": "1,5 p",
+            "bullets": [
+              "Håndhygiene, presentasjon, samtykke, pasient i 45° ryggleie med bar overkropp.",
+              "Perifere tegn: Hender (cyanose, clubbing, kapillærfylling, stigmata på endokarditt), radialispuls (frekvens, rytme, fylde – obs. pulsus parvus et tardus ved aortastenose!), blodtrykk (begge armer ved mistanke), halsvenestuvning (JVP ved 45°) og deklive ankel-/sakralødemer."
+            ]
+          },
+          {
+            "heading": "2. Palpasjon og systematisk auskultasjon",
+            "points": "2,5 p",
+            "bullets": [
+              "Palpasjon: Iktus cordis (normalt 5. ICR medioklavikulærlinje – bred/forskjøvet ved venstre ventrikkel-hypertrofi/dilatasjon) og fremissement (svirring/thrill over prekordiet).",
+              "Auskultasjon (samtidig palpasjon av carotis-/radialispuls for å skille systole fra diastole!): Lytt over alle 4 standardsteder – Aorta (2. ICR høyre), Pulmonalis (2. ICR venstre), Trikuspidalis (4.–5. ICR venstre sternalrand) og Mitralis/apeks (5. ICR MCL) – samt over a. carotis (utstråling) og venstre aksille.",
+              "Spesialmanøvre: Venstre sideleie med klokke over apeks (mitralstenose), sittende fremoverlent i ekspirasjon langs venstre sternalrand (aortainsuffisiens)."
+            ]
+          },
+          {
+            "heading": "3. Karakterisering av bilyd, diagnose og utredning",
+            "points": "2 p",
+            "bullets": [
+              "Beskriv bilyd systematisk: Timing (systolisk/diastolisk), lokalisasjon (punktum maksimum), styrke (grad 1–6), karakter/form (crescendo-decrescendo), utstråling (halskar) og påvirkning av S2 (svekket A2).",
+              "Mest sannsynlig diagnose: Alvorlig aortastenose (symptomatisk med dyspné og synkope!).",
+              "Videre utredning: Transtorakal ekkokardiografi (gullstandard for klaffeareal/gradient og LVEF), 12-avlednings EKG og henvisning til kardiolog for vurdering av klaffeintervensjon (TAVI / kirurgisk AVR)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ind-3",
+        "category": "Indremedisin & Kirurgi (Klinisk undersøkelse)",
+        "topic": "Abdominalundersøkelse & Akutt abdomen",
+        "subtopic": "IAPP & Akutt abdomen",
+        "type": "short",
+        "title": "Stasjon: Systematisk abdominalundersøkelse ved akutte smerter i høyre fossa iliaca",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 23 år gammel mann kommer til legevakten med magesmerter som startet diffust rundt navlen i går kveld, men som i dag er skarpe nedad til høyre. Han har kvalme, nedsatt matlyst og temperatur 38,1 °C.\n\nOppgave:\n1. Gjennomfør en systematisk abdominalundersøkelse i riktig rekkefølge (forklar høyt for pasient og sensor).\n2. Beskriv relevante spesialtester for akutt appendisitt og hvordan du vurderer peritonitt.\n3. Oppsummer tentativ diagnose, differensialdiagnoser og videre plan for pasienten.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Forberedelse og inspeksjon",
+            "points": "1,5 p",
+            "bullets": [
+              "Håndhygiene, varme hender, presentasjon, samtykke, flatt ryggleie med lett bøyde knær (avslapper bukmuskulatur), tilstrekkelig eksponering (fra processus xiphoideus til symfyse/lysker).",
+              "Inspeksjon: Bukform (flat/utspilt), arr etter tidligere operasjoner, synlige brokk/hevelser (lysker/navle), hudfarge/ikterus, om pasienten ligger helt stille (peritonitt) eller urolig (nyre-/gallestein)."
+            ]
+          },
+          {
+            "heading": "2. Auskultasjon, perkusjon og palpasjon (IAPP)",
+            "points": "2,5 p",
+            "bullets": [
+              "Auskultasjon FØR perkusjon/palpasjon (unngå å påvirke peristaltikk): Normal, livlig/metallisk (mekanisk ileus) eller opphevet tarmlyd (paralytisk ileus/peritonitt).",
+              "Perkusjon: Tympanitt vs. dempning (ascites/blære), samt skånsom perkusjonsømhet (god test på lokal peritonitt).",
+              "Palpasjon: Spør alltid hvor det gjør mest vondt og start LENGST BORT fra smertepunktet! Overfladisk palpasjon først (ømhet, ufrivillig muskelstramming/défense), deretter dyp palpasjon (oppfylninger, lever/milt, pulserende aorta). Se pasienten i ansiktet under hele palpasjonen!"
+            ]
+          },
+          {
+            "heading": "3. Spesialtester, vurdering og plan",
+            "points": "2 p",
+            "bullets": [
+              "Appendisitt-/peritonitt-tester: Direkte og indirekte slippømhet (Rovsings tegn), McBurneys punkt, psoastegn, hoste-/hoppeømhet; husk alltid å vurdere brokkporter (og testikler hos menn / graviditetstest hos kvinner i fertil alder).",
+              "Tentativ diagnose: Akutt appendisitt (differensialdiagnoser: mesenteriell lymfadenitt, gastroenteritt, nyrestein/UVI, Meckels divertikkel, Crohns sykdom).",
+              "Plan: Fastende, venetilgang/lab (CRP, leukocytter, urinstiks), smertelindring, henvisning/innleggelse til kirurgisk vurdering (ev. UL/CT abdomen)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ind-4",
+        "category": "Indremedisin & Kirurgi (Klinisk undersøkelse)",
+        "topic": "Karkirurgisk undersøkelse & AAI",
+        "subtopic": "Perifer sirkulasjon & AAI",
+        "type": "short",
+        "title": "Stasjon: Karkirurgisk sirkulasjonsundersøkelse, ankel-arm-indeks (AAI) og akutt iskemi",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 69 år gammel mann (røyker 20 sigaretter daglig) klager over krampelignende smerter i høyre legg etter 150 meters gange som gir seg når han stopper i 2 minutter.\n\nOppgave:\n1. Gjennomfør en systematisk perifer arteriell sirkulasjonsundersøkelse av underekstremitetene.\n2. Forklar trinnvis hvordan du måler og beregner ankel-arm-indeks (AAI) med håndholdt Doppler, og hvordan du tolker verdiene etter ESVS 2024.\n3. Hvilke funn ville i stedet fått deg til å mistenke akutt ekstremitetsiskemi, og hva er hastegraden da?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Inspeksjon, palpasjon og elevasjonstest",
+            "points": "2 p",
+            "bullets": [
+              "Pasienten har avkledde bein (både bukse og sokker av). Inspeksjon: hudfarge (blek/rubor), trofiske forandringer (hårtap, tynn blank hud, tykke negler), sår (særlig tær/hæl/lateralt) eller gangren.",
+              "Palpasjon: Hudtemperatur (med håndbaken, sidelikt), kapillærfylling, og systematisk bilateral pulspalpasjon i alle 4 stasjoner: a. femoralis (lyske), a. poplitea (knehase – også se etter aneurisme!), a. tibialis posterior (bak mediale malleol) og a. dorsalis pedis (fotrygg).",
+              "Elevasjonstest (Buergers test): Løft benet 45–60° → avblekning (iskemi), deretter heng benet over sengekanten → langsom venefylling og uttalt reaktiv rubor."
+            ]
+          },
+          {
+            "heading": "2. Ankel-arm-indeks (AAI – prosedyre og ESVS 2024)",
+            "points": "2,5 p",
+            "bullets": [
+              "Hvile 5–10 min i flatt ryggleie. Mål systolisk trykk med blodtrykksmansjett + håndholdt Doppler + gel i a. brachialis på BEGGE armer, samt i a. dorsalis pedis og a. tibialis posterior på BEGGE bein.",
+              "Formel (for hvert ben): AAI = høyeste ankeltrykk på benet / høyeste systoliske armtrykk (av høyre og venstre arm).",
+              "Tolkning (ESVS 2024): 0,91–1,39 = normalt; ≤ 0,90 = PAD; ≤ 0,50 = kritisk PAD; ≥ 1,40 = ikke-komprimerbare forkalkede kar (ofte diabetes/nyresvikt) → ikke diagnostisk, mål tåtrykk / TBI (< 0,70 patologisk)."
+            ]
+          },
+          {
+            "heading": "3. Akutt ekstremitetsiskemi (de 6 P-ene)",
+            "points": "1,5 p",
+            "bullets": [
+              "Plutselig debut (< 2 uker) med «de 6 P-ene»: Pain, Pallor, Pulselessness, Poikilotermi (kald), Parestesi (nummenhet), Paralyse (lammelse).",
+              "Øyeblikkelig hjelp – umiddelbar kontakt med karkirurg for rask revaskularisering (parestesi/paralyse betyr truet levedyktighet og ekstrem hastegrad!)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ind-5",
+        "category": "Indremedisin & Kirurgi (Klinisk undersøkelse)",
+        "topic": "Urologisk undersøkelse & Blæreskanning",
+        "subtopic": "LUTS, hematuri & resturin",
+        "type": "short",
+        "title": "Stasjon: Urologisk anamnese, blæreskanning og vurdering av hematuri",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 71 år gammel mann oppsøker lege fordi han har fått økende problemer med svak urinstråle, nattlig vannlating (3–4 ganger per natt) og følelse av ufullstendig blæretømming. For to uker siden så han også synlig rødfarget urin én gang uten smerter.\n\nOppgave:\n1. Ta en strukturert og respektfull urologisk anamnese (inkludert alarmsymptomer og legemidler).\n2. Forklar hvordan du gjennomfører enkel urologisk undersøkelse inkludert blæreskanning (og hva resturin kan/ikke kan forklare) samt rektal eksplorasjon med samtykke.\n3. Hvilke videre prøver og henvisning er nødvendig ut fra sykehistorien?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Strukturert urologisk anamnese",
+            "points": "2 p",
+            "bullets": [
+              "Kartlegg LUTS systematisk: Tømmingssymptomer (startvansker, svak/avbrutt stråle, etterdrypp, ufullstendig tømming) og lagringssymptomer (pollakisuri, nokturi, urgency, lekkasje).",
+              "Spør målrettet om alarmsymptomer: Makroskopisk hematuri (farge, koagler, smertefri?), smerter i flanke/abdomen, feber, vekttap/skjelettsmerter, samt røykeanamnese (risikofaktor for blærekreft!).",
+              "Innhent legemidler (diuretika, antikolinergika, antikoagulasjon), tidligere urologiske inngrep, avføring og påvirkning på livskvalitet/seksuell funksjon på en respektfull måte."
+            ]
+          },
+          {
+            "heading": "2. Klinisk undersøkelse og blæreskanning",
+            "points": "2 p",
+            "bullets": [
+              "Abdomen (palper over symfysen for full blære, bankeømhet i nyrelosjer), ytre genitalia ved indikasjon og rektal eksplorasjon (etter tydelig informasjon og samtykke: vurder prostata – størrelse, konsistens, symmetri, knuter/ømhet).",
+              "Blæreskanning (etter at pasienten har latt vannet): Gel suprapubisk i midtlinjen rett over symfysen, mål resturin i mL.",
+              "Tolkning/begrensninger: Påviser forhøyet resturin/retensjon, men skiller IKKE mellom avløpshinder (BPH) og svak detrusormuskel, kan gi feilmåling ved ascites/cyster, og utelukker ikke kreft eller stein."
+            ]
+          },
+          {
+            "heading": "3. Prøver og håndtering av alarmsymptom",
+            "points": "2 p",
+            "bullets": [
+              "Prøver: Korrekt midtstråle-urinprøve (urinstiks + dyrkning ved mistanke om infeksjon), blodprøver (kreatinin/eGFR, Hb, PSA etter informasjon om fordeler/ulemper).",
+              "Smertefri makroskopisk hematuri hos en 71-åring er et absolutt alarmsymptom → henvis raskt til pakkeforløp for blærekreft/urinveiskreft (cystoskopi + CT urinveier)!"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ind-6",
+        "category": "Indremedisin & Kirurgi (Klinisk undersøkelse)",
+        "topic": "Brystundersøkelse & Trippeldiagnostikk",
+        "subtopic": "Bryst- & aksilleundersøkelse",
+        "type": "short",
+        "title": "Stasjon: Systematisk bryst- og aksilleundersøkelse ved nyoppdaget kul i brystet",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 5,
+        "prompt": "DØRSKILT (8 min): En 54 år gammel kvinne oppsøker fastlegen fordi hun kjente en liten, uøm kul i venstre bryst i dusjen for tre dager siden. Hun er forståelig nok bekymret.\n\nOppgave:\n1. Ta en målrettet brystanamnese og ivareta trygghet og verdighet før undersøkelsen.\n2. Beskriv/demonstrer systematisk inspeksjon og palpasjon av begge bryst og regionale lymfeknutestasjoner.\n3. Forklar pasienten tydelig og beroligende hva «trippeldiagnostikk» innebærer og hva som skjer videre (pakkeforløp).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Anamnese og trygge rammer",
+            "points": "1,5 p",
+            "bullets": [
+              "Empatisk møte med bekymringen; spør om varighet, endring med syklus/overgangsalder, smerte, sekresjon fra brystvorte (blodig?), hud-/brystvorteforandringer, tidligere brystsykdom/mammografi, hormonbruk og arvelighet for bryst-/ovarialkreft.",
+              "Ivareta bluferdighet/verdighet: Forklar hva som skal skje, innhent samtykke, varmt rom/varme hender og tilby ledsager/chaperone ved behov."
+            ]
+          },
+          {
+            "heading": "2. Systematisk undersøkelse av bryst og lymfeknuter",
+            "points": "2 p",
+            "bullets": [
+              "Inspeksjon (sittende med armene langs siden, deretter hevet over hodet og hender presset i hoften for å stramme m. pectoralis): Asymmetri, inndragning av hud/mamille, appelsinhud (peau d'orange), rødme/eksem på brystvorte (Pagets sykdom).",
+              "Palpasjon (liggende med armen bak hodet): Systematisk med flate fingre i alle fire kvadranter + bak mamillen på BEGGE bryst. Ved funn av kul: beskriv lokalisasjon (klokkeslett/avstand fra mamille), størrelse, konsistens, avgrensning, forskyvelighet mot hud/underlag og ømhet.",
+              "Regionale lymfeknuter: Palper begge aksiller (avslappet arm støttet av undersøker) samt supra- og infraklavikulærgropene."
+            ]
+          },
+          {
+            "heading": "3. Informasjon om trippeldiagnostikk og pakkeforløp",
+            "points": "1,5 p",
+            "bullets": [
+              "Forklar at mange kuler er godartede (f.eks. cyster/fibroadenom), men at enhver ny kul hos en 54-åring skal utredes grundig og raskt via pakkeforløp til brystdiagnostisk senter.",
+              "Trippeldiagnostikk: (1) Klinisk undersøkelse, (2) Bildediagnostikk (mammografi + ultralyd) og (3) Vevsprøve/celleprøve (sylinderbiopsi/FNAC) ved funn – og sjekk om pasienten har spørsmål."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-orto-1",
+        "category": "Ortopedi & Muskel-skjelett",
+        "topic": "Kneundersøkelse",
+        "subtopic": "Traumatisk kneskade",
+        "type": "short",
+        "title": "Stasjon: Systematisk kneundersøkelse etter vridningstraume i fotball",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 22 år gammel mann vred høyre kne under fotballkamp i går, hørte et smell og fikk rask hevelse i kneet innen 2 timer. Han klarer knapt å belaste foten.\n\nOppgave:\n1. Gjennomfør en komplett, systematisk kneundersøkelse (inspeksjon, palpasjon/væsketester, bevegelighet og spesialtester for korsbånd, sidebånd og menisk) – sammenlign alltid med frisk side!\n2. Tolk den raske hevelsen og forklar hva en positiv Lachmans test viser.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Inspeksjon og palpasjon / væsketest",
+            "points": "2 p",
+            "bullets": [
+              "Håndhygiene, samtykke, eksponer BEGGE bein fra lår til fot. Inspeksjon (stående hvis mulig + liggende): gange, akse (varus/valgus), hevelse, misfarging, quadricepsatrofi.",
+              "Palpasjon (start gjerne på frisk side): Temperaturforskjell, væske i leddet (stryketest ved liten mengde, patelladans/ballotering ved større mengde), ømhet over medial/lateral leddspalte, kollateralligamentfester, patella/patellarsene og fossa poplitea (Bakercyste).",
+              "Husk å vurdere distal nevrovaskulær status ved kneskade!"
+            ]
+          },
+          {
+            "heading": "2. Bevegelighet og spesialtester",
+            "points": "2,5 p",
+            "bullets": [
+              "Aktiv og passiv fleksjon/ekstensjon (obs. ekstensjonsdefisit kan tyde på inneklemt bøttehank-meniskruptur).",
+              "ACL (fremre korsbånd): Lachmans test i 20–30° fleksjon (mest sensitiv – vurder økt translasjon og manglende fast endepunkt!) + fremre skuffetest i 90° fleksjon.",
+              "PCL (bakre korsbånd): Posterior sag-tegn + bakre skuffetest i 90° fleksjon.",
+              "Kollateralligamenter: Valgus-stresstest (MCL) og varus-stresstest (LCL) i både 0° og 30° fleksjon.",
+              "Menisk: Leddspalteømhet og McMurrays test (fleksjon + rotasjon + ekstensjon – klikk/smerte i leddspalten; ev. Thessalys test)."
+            ]
+          },
+          {
+            "heading": "3. Tolkning og videre plan",
+            "points": "1,5 p",
+            "bullets": [
+              "Rask hevelse < 4 timer = hemartros (blod i leddet) → sterk mistanke om ACL-ruptur (ev. intraartikulær fraktur/patellaluksasjon).",
+              "Positiv Lachmans test bekrefter fremre korsbåndruptur. Plan: Røntgen kne (utelukke avulsjons-/skjelettfraktur, f.eks. Segond-fraktur), krykker/avlastning, smertelindring og henvisning til MR kne og fysioterapi/ortoped."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-orto-2",
+        "category": "Ortopedi & Muskel-skjelett",
+        "topic": "Skulderundersøkelse",
+        "subtopic": "Impingement vs. kapsulitt",
+        "type": "short",
+        "title": "Stasjon: Systematisk skulderundersøkelse ved langvarige skuldersmerter",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 56 år gammel maler oppsøker fastlegen med 3 måneders smerter i høyre skulder, særlig ved arbeid over skulderhøyde og når han ligger på høyre side om natten.\n\nOppgave:\n1. Gjennomfør en systematisk skulderundersøkelse (inspeksjon, palpasjon, aktiv og passiv bevegelighet, samt relevante spesialtester for rotatorcuff, impingement og AC-ledd).\n2. Forklar hvordan funnene skiller mellom subakromialt smertesyndrom/rotatorcuff-tendinopati og adhesiv kapsulitt (frozen shoulder).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Inspeksjon og palpasjon",
+            "points": "1,5 p",
+            "bullets": [
+              "Pasient med bar overkropp; inspiser forfra, fra siden og bakfra (sammenlign sidelikt): muskelatrofi (supraspinatus/infraspinatus/deltoideus), asymmetri, hevelse, skapula alata (vingeskapula).",
+              "Palpasjon systematisk: SC-ledd, klavikula, AC-ledd, tuberculum majus/subakromialrommet og sulcus bicipitalis."
+            ]
+          },
+          {
+            "heading": "2. Bevegelighet og spesialtester",
+            "points": "3 p",
+            "bullets": [
+              "Aktiv bevegelighet først (bilateralt): Elevering/abduksjon (se etter smertebue 60–120° – painful arc!), fleksjon, utadrotasjon med albuen inntil kroppen, innadrotasjon (hånd bak rygg) og nakke-screening.",
+              "Passiv bevegelighet (helt avgjørende for å skille fra frozen shoulder!): Test passiv abduksjon og passiv utadrotasjon!",
+              "Impingement-tester: Hawkins–Kennedys test (90° fleksjon + innadrotasjon) og Neers test.",
+              "Rotatorcuff-styrke (isometrisk mot motstand): Supraspinatus (Jobes / empty can-test), infraspinatus/teres minor (utadrotasjon mot motstand), subscapularis (lift-off / belly-press-test).",
+              "AC-ledd: Horisontal adduksjon (cross-body / scarf-test)."
+            ]
+          },
+          {
+            "heading": "3. Differensiering og håndtering",
+            "points": "1,5 p",
+            "bullets": [
+              "Subakromialt smertesyndrom: Smertebue 60–120°, positiv Hawkins-Kennedy/Jobes, men NORMAL passiv bevegelighet (særlig passiv utadrotasjon).",
+              "Adhesiv kapsulitt (frozen shoulder): Tydelig redusert BÅDE aktiv OG passiv bevegelighet (kapsulært mønster: utadrotasjon mest innskrenket).",
+              "Konservativ førstelinjebehandling ved impingement: Informasjon, veiledet fysioterapi/trening, avlastning av provoserende belastning og ev. smertelindring (ultralyd/MR kun ved manglende bedring eller mistanke om akutt fulltykkelsesruptur)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-orto-3",
+        "category": "Ortopedi & Muskel-skjelett",
+        "topic": "Rygg- og nevrologisk undersøkelse",
+        "subtopic": "Isjias & Røde flagg",
+        "type": "short",
+        "title": "Stasjon: Rygg- og orienterende nevrologisk underekstremitetsundersøkelse ved isjias",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 44 år gammel kvinne kommer med korsryggsmerter og utstrålende smerte ned baksiden av venstre lår, lateralt på leggen og ut mot stortåen siste 2 uker.\n\nOppgave:\n1. Hvilke røde flagg må du alltid utelukke i anamnesen først?\n2. Gjennomfør en systematisk rygg- og nerverotsundersøkelse (L4, L5 og S1 – myotomer, dermatomer, reflekser og nervestrekktester).\n3. Angi hvilken nerverot som sannsynligvis er affisert og når pasienten skal henvises akutt vs. følges konservativt.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Røde flagg i anamnesen",
+            "points": "1,5 p",
+            "bullets": [
+              "Cauda equina-symptomer: Urinretensjon/inkontinens, avføringsinkontinens, ridebukseanestesi (nummenhet i skrittet), bilaterale utfall/progredierende pareser → ØYEBLIKKELIG innleggelse!",
+              "Andre røde flagg: Kjent kreft/vekttap, feber/infeksjon (spondylodiskitt/epiduralabscess), betydelig traume eller osteoporose/steroidbruk (kompresjonsfraktur)."
+            ]
+          },
+          {
+            "heading": "2. Rygg- og nerverotsundersøkelse (L4 / L5 / S1)",
+            "points": "3 p",
+            "bullets": [
+              "Stående inspeksjon og bevegelighet: Holdning, skoliose/avvergeholdning, fleksjon (fingergulvavstand / Adams test ved skoliosemistanke), ekstensjon og sidebøy; gange på hæler (L5!) og gange på tær (S1!).",
+              "Liggende nervestrekktester: Strakt benløft (Lasègues test – radikulær smerte nedenfor kneet ved 30–70°, forsterkes ved dorsalfleksjon/Bragards test) + krysset Lasègue (høy spesifisitet for prolaps).",
+              "Myotomer (kraft): L4 = kneekstensjon (quadriceps) / ankel-dorsalfleksjon; L5 = stortå-dorsalfleksjon (EHL) + ankel-dorsalfleksjon; S1 = plantarfleksjon fot.",
+              "Dermatomer (sensibilitet): L4 = medial legg; L5 = lateral legg / fotrygg / stortå; S1 = lateral fotrand / lilletå / fotsåle.",
+              "Reflekser: Patellarrefleks (L4) og akillesrefleks (S1), samt plantarrefleks (Babinski – utelukke sentral/øvre motornevronaffeksjon)."
+            ]
+          },
+          {
+            "heading": "3. Tolkning og videre håndtering",
+            "points": "1,5 p",
+            "bullets": [
+              "Mest sannsynlig affisert rot: Venstre L5-rot (lateral legg mot stortå, ev. svekket hælgange/EHL-kraft).",
+              "Håndtering uten røde flagg/alvorlig parese: Konservativ behandling (informasjon om god prognose, oppmuntre til aktivitet, adekvat smertelindring, fysioterapi). Ved uttalt/progredierende parese (f.eks. droppfot) eller manglende bedring over 6–8 uker → MR og vurdering for kirurgi."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-orto-4",
+        "category": "Ortopedi & Muskel-skjelett",
+        "topic": "Hofte-, hånd- og fotundersøkelse",
+        "subtopic": "Ankel, akilles & hånd",
+        "type": "short",
+        "title": "Stasjon: Akutt ankeltraume (Ottawa-reglene) og akillesseneruptur",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 5,
+        "prompt": "DØRSKILT (8 min): En 41 år gammel mann kommer til legevakten etter et overtråkk/vridning i venstre ankel under innebandy. Han har hevelse og smerter rundt ankelen.\n\nOppgave:\n1. Gjennomfør en systematisk undersøkelse av ankel og fot etter traume.\n2. Gjør rede for Ottawa-reglene (Ottawa Ankle Rules) for å avgjøre om pasienten trenger røntgen ankel/fot.\n3. Demonstrer hvordan du utelukker akutt akillesseneruptur (Thompsons test) og høy fibulafraktur (Maisonneuve-skade).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Systematisk ankel-/fotundersøkelse",
+            "points": "1,5 p",
+            "bullets": [
+              "Eksponer begge bein fra knærne og ned. Inspeksjon: hevelse, feilstilling, hematom, hudstatus (åpen skade?).",
+              "Sjekk distal nevrovaskulær status (fotpulser, kapillærfylling, sensibilitet) og palper alltid proksimale fibula rett under kneet for å utelukke Maisonneuve-fraktur (syndesmose + høy fibulafraktur)!"
+            ]
+          },
+          {
+            "heading": "2. Ottawa Ankle Rules (indikasjon for røntgen)",
+            "points": "2 p",
+            "bullets": [
+              "Røntgen ankel tas ved smerte i malleolområdet + MINST ÉN av: (1) Palpasjonsømhet langs bakre kant / spiss av laterale malleol (nederste 6 cm), (2) Palpasjonsømhet langs bakre kant / spiss av mediale malleol (nederste 6 cm), eller (3) Manglende evne til å ta 4 skritt (belaste) både rett etter skaden og ved undersøkelsen.",
+              "Røntgen fot tas ved mellomfotsmerte + MINST ÉN av: (1) Ømhet over basis av 5. metatars, (2) Ømhet over os naviculare, eller (3) Manglende evne til å ta 4 skritt."
+            ]
+          },
+          {
+            "heading": "3. Akillesseneruptur og behandling ved distorsjon",
+            "points": "1,5 p",
+            "bullets": [
+              "Akillesundersøkelse i mageleie med føttene over benkekanten: Inspiser hvilevinkel, palper senen etter søkk/defekt og utfør Thompsons test (klem på leggmuskulaturen → normal plantarfleksjon; manglende plantarfleksjon = positiv test = total ruptur).",
+              "Ved ukomplisert lateral distorsjon uten fraktur: Akutt PRICE/PEACE & LOVE (kompresjon, elevasjon, smertelindring), tidlig funksjonell opptrening/balansetrening og ny kontroll ved manglende bedring."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ger-1",
+        "category": "Geriatri & Kognisjon",
+        "topic": "Delirium & 4AT",
+        "subtopic": "Akutt forvirring på post",
+        "type": "short",
+        "title": "Stasjon: Akutt forvirret eldre pasient – 4AT-vurdering, årsakssøk og pårørendesamtale",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): Du er vaktlege på ortopedisk sengepost. En 85 år gammel kvinne som ble operert for hoftebrudd for 2 dager siden har i kveld blitt urolig, drar i venekanylen og tror hun er hjemme på gården. Tidligere i dag var hun klar og orientert. Datteren sitter bekymret ved sengen.\n\nOppgave:\n1. Gjennomfør en strukturert 4AT-vurdering for å bekrefte delirium.\n2. Hvilke utløsende somatiske årsaker og legemidler må du systematisk lete etter (akutt årsakssøk)?\n3. Hvordan informerer og trygger du pasienten og datteren (ikke-medikamentelle tiltak først)?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Strukturert 4AT-skåring",
+            "points": "2 p",
+            "bullets": [
+              "1) Årvåkenhet (0 = normal, 4 = tydelig unormal døsighet/agitasjon).",
+              "2) AMT4: Alder, fødselsdato, nåværende sted (sykehus) og årstall (0 feil = 0 p, 1 feil = 1 p, ≥ 2 feil = 2 p).",
+              "3) Oppmerksomhet: Si årets måneder baklengs fra desember (≥ 7 mnd riktig = 0 p, < 7 mnd = 1 p, kan ikke testes = 2 p).",
+              "4) Akutt endring eller fluktuerende forløp siste 2 uker (ja = 4 p – innhent fra sykepleier/datter!). Skår ≥ 4 taler sterkt for delirium."
+            ]
+          },
+          {
+            "heading": "2. Systematisk somatisk årsakssøk",
+            "points": "2 p",
+            "bullets": [
+              "Infeksjon (pneumoni, UVI, sårinfeksjon), hypoksi/respirasjonssvikt (mål SpO2/vitale parametere!), smerte (underbehandlet hoftesmerte!), urinretensjon (blæreskanning!) og obstipasjon.",
+              "Dehydrering, elektrolyttforstyrrelser (hyponatremi/hyperkalsemi), anemi/blødning, hypoglykemi og legemidler (opioider, antikolinergika, benzodiazepiner, sovemedisiner)."
+            ]
+          },
+          {
+            "heading": "3. Ikke-medikamentelle tiltak og pårørendeinformasjon",
+            "points": "2 p",
+            "bullets": [
+              "Forklar datteren rolig og uten sjargong at moren har fått «akutt forvirring (delirium)», at det er svært vanlig etter hoftebrudd/operasjon, at det IKKE er det samme som at hun plutselig har fått demens, og at det vanligvis bedrer seg når man behandler årsakene.",
+              "Miljøtiltak: Rolig rom, briller og høreapparat på, tydelig orientering (klokke/kalender/lys om dagen, ro om natten), kjente pårørende til stede, optimal smertelindring, væske/ernæring og tidlig mobilisering. Unngå antipsykotika/benzodiazepiner med mindre akutt fare for pasient/andre."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ger-2",
+        "category": "Geriatri & Kognisjon",
+        "topic": "Skrøpelighet (CFS), Fall & Ortostatisme",
+        "subtopic": "CFS & Ortostatisk BT",
+        "type": "short",
+        "title": "Stasjon: Fallutredning hos eldre – CFS-skåring, ortostatisk BT og legemiddelgjennomgang",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 83 år gammel kvinne kommer til geriatrisk poliklinikk etter tre fall hjemme siste 2 måneder. Hun bruker amlodipin, hydroklortiazid, metoprolol, zopiklon og amitriptylin. Hun klarer personlig stell selv (PADL), men trenger hjelp fra hjemmetjenesten og datteren til innkjøp, matlaging og medisiner (IADL), og går sakte ute med rullator.\n\nOppgave:\n1. Skår hennes Clinical Frailty Scale (CFS) basert på PADL/IADL og forklar resultatet til pasienten uten medisinsk sjargong.\n2. Beskriv korrekt gjennomføring og tolkning av ortostatisk blodtrykksmåling.\n3. Hvilke konkrete legemidler i listen hennes øker fallrisikoen mest og bør revurderes?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. CFS-skåring og pasientvennlig forklaring",
+            "points": "2 p",
+            "bullets": [
+              "CFS vurderes ut fra pasientens habituelle funksjonsnivå (2 uker før evt. akutt sykdom): Selvstendig i PADL, men avhengig av hjelp til flere IADL (innkjøp, matlaging, medisiner) tilsvarer CFS 5 (mild skrøpelighet) – ev. mot CFS 6 hvis behov for hjelp ved dusjing/tyngre husarbeid.",
+              "Forklaring uten sjargong: Unngå å bare kalle henne «skrøpelig»; forklar at vi kartlegger hvordan hun klarer hverdagsaktiviteter for å tilpasse trening, medisiner og støtte best mulig så hun kan bo trygt hjemme og unngå nye fall."
+            ]
+          },
+          {
+            "heading": "2. Ortostatisk blodtrykksmåling",
+            "points": "2 p",
+            "bullets": [
+              "Pasienten hviler liggende i minst 5 minutter; mål liggende BT og puls. Be pasienten reise seg opp (stå støttet ved behov) og mål BT og puls etter 1 minutt og 3 minutter (og noter eventuelle symptomer som svimmelhet/svartning).",
+              "Patologisk (ortostatisk hypotensjon): Systolisk BT-fall ≥ 20 mmHg og/eller diastolisk BT-fall ≥ 10 mmHg innen 3 minutter etter oppreising."
+            ]
+          },
+          {
+            "heading": "3. Legemiddelgjennomgang (fallfremkallende medisiner)",
+            "points": "2 p",
+            "bullets": [
+              "Tre antihypertensiva samtidig (amlodipin + hydroklortiazid + metoprolol) gir høy risiko for ortostatisk hypotensjon, elektrolyttforstyrrelser (hyponatremi/hypokalemi av tiazid) og bradykardi.",
+              "Zopiklon (Z-hypnotikum) gir døsighet, nedsatt balanse og kraftig økt fall- og bruddrisiko.",
+              "Amitriptylin (trisyklisk antidepressivum) har kraftig antikolinerg effekt, gir ortostatisme, sedasjon og kognitiv svikt/delirium – bør som hovedregel seponeres/trappes ned hos eldre!"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-ger-3",
+        "category": "Geriatri & Kognisjon",
+        "topic": "Demensutredning & Komparent",
+        "subtopic": "Kognitiv kartlegging",
+        "type": "short",
+        "title": "Stasjon: Basal demensutredning, komparentopplysninger og formidling av testfunn",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 5,
+        "prompt": "DØRSKILT (8 min): En 79 år gammel pensjonert lærer kommer til fastlegen sammen med sin ektefelle fordi ektefellen har merket at han stadig gjentar spørsmål, har glemt å betale regninger og gikk seg bort i nabolaget forrige uke. Pasienten selv mener hukommelsen er «helt normal for alderen».\n\nOppgave:\n1. Hvordan gjennomfører du anamnesen og innhenter komparentopplysninger på en respektfull måte?\n2. Hvilke kognitive tester og somatiske prøver inngår i basal demensutredning i Norge (inkludert utelukkelse av reversible årsaker)?\n3. Hva er viktig når du skal formidle funn og en eventuell demensdiagnose til pasient og pårørende?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Anamnese og komparentopplysninger",
+            "points": "1,5 p",
+            "bullets": [
+              "Snakk direkte til pasienten med respekt (ikke over hodet på ham), utforsk hans egen opplevelse og innhent samtykke til å inkludere ektefellen/innhente komparentopplysninger.",
+              "Komparent (f.eks. IQCODE-skjema / strukturert samtale): Debut og forløp (gradvis vs. trinnvis), påvirkning på IADL/PADL (økonomi, medisiner, bilkjøring!), personlighetsendring, hallusinasjoner, depresjonssymptomer og alkohol."
+            ]
+          },
+          {
+            "heading": "2. Kognitive tester og somatisk utredning",
+            "points": "2 p",
+            "bullets": [
+              "Kognitive tester: MMSE-NR3 + Klokketest (eller Mini-Cog), ev. Trail Making Test A og B (TMA/TMB – viktig også ved vurdering av helsekrav til førerkort!), samt depresjonsscreening (f.eks. Cornell/GDS).",
+              "Somatisk utredning (utelukke reversible årsaker!): Blodprøver (Hb, B12, folat, TSH/FT4, kalsium, glukose/HbA1c, nyre-/leverprøver, elektrolytter), legemiddelgjennomgang (antikolinergika/sedativa) og MR/CT caput."
+            ]
+          },
+          {
+            "heading": "3. Empatisk og tydelig formidling",
+            "points": "1,5 p",
+            "bullets": [
+              "Formidle funn og diagnose ærlig, empatisk og uten tungt fagspråk, gi rom for følelser/reaksjoner, og forklar hva diagnosen betyr praktisk (hjelpetiltak, hukommelsesteam i kommunen, ev. legemidler, førerkort og fremtidsfullmakt).",
+              "Avtal konkret oppfølgingstime og skriftlig informasjon til både pasient og pårørende."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-komm-1",
+        "category": "Kommunikasjon & Tolkning",
+        "topic": "Alvorlig beskjed & Empati",
+        "subtopic": "Kreftdiagnose (SPIKES)",
+        "type": "short",
+        "title": "Stasjon: Formidle alvorlig beskjed – nyoppdaget tykktarmskreft",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 61 år gammel mann kommer til poliklinikken for å få svar på biopsier fra koloskopi tatt for én uke siden. Biopsien viser adenokarsinom i sigmoideum (tykktarmskreft). CT thorax/abdomen viser ingen sikre fjernmetastaser, så tilstanden er potensielt kurabel med kirurgi.\n\nOppgave:\nGjennomfør samtalen strukturert og empatisk (f.eks. SPIKES-prinsippene): hvordan forbereder du samtalen, leverer beskjeden, møter pasientens reaksjon og avslutter med tydelig plan?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Rammer, utforskning og varselskudd (S – P – I)",
+            "points": "2 p",
+            "bullets": [
+              "Setting: Uforstyrret rom, sitt i øyehøyde, slå av forstyrrelser, avklar om pasienten ønsket pårørende med.",
+              "Perception: Utforsk hva pasienten allerede vet/har tenkt siden koloskopien («Hva har du fått vite så langt, og hva har du tenkt på mens du har ventet?»).",
+              "Invitation / Varselskudd: Gi et kort forvarsel før hovedbudskapet («Jeg har dessverre fått et prøvesvar som ikke er det vi håpet på...»)."
+            ]
+          },
+          {
+            "heading": "2. Tydelig beskjed og empatisk respons (K – E)",
+            "points": "2,5 p",
+            "bullets": [
+              "Knowledge: Lever beskjeden klart, ærlig og uten sjargong («Prøven viser at du har tykktarmskreft»). Stopp opp og gi plass til stillhet – ikke overøs pasienten med medisinske detaljer umiddelbart!",
+              "Emotions: Gjenkjenn, benevn og valider pasientens emosjonelle reaksjon (sjokk, redsel, tårer, sinne: «Jeg ser at dette kommer som et stort sjokk for deg, det er helt forståelig»).",
+              "Balanse mellom realisme og håp: Når pasienten er klar, del det viktige lyspunktet om at CT ikke viser spredning og at målet er helbredende behandling."
+            ]
+          },
+          {
+            "heading": "3. Oppsummering og konkret plan (S)",
+            "points": "1,5 p",
+            "bullets": [
+              "Gi korte, konkrete neste steg (MDT-møte, kirurgisk vurdering, pakkeforløp, kontaktperson/kreftkoordinator).",
+              "Sjekk forståelse, inviter til spørsmål, tilby skriftlig oppsummering/ny time med pårørende og sikre at pasienten har noen å dra hjem til/kontakte."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-komm-2",
+        "category": "Kommunikasjon & Tolkning",
+        "topic": "Konsultasjon via tolk & Samvalg",
+        "subtopic": "Tolk & Samvalg",
+        "type": "short",
+        "title": "Stasjon: Konsultasjon via kvalifisert tolk og samvalg om behandling",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 5,
+        "prompt": "DØRSKILT (8 min): En 52 år gammel kvinne med arabisk som morsmål kommer til fastlegekontoret med dårlig regulert diabetes type 2 og hypertensjon. Hun snakker begrenset norsk. Hennes 14 år gamle sønn er med og tilbyr seg å oversette, men du har bestilt kvalifisert tolk på video.\n\nOppgave:\n1. Hvordan håndterer du at sønnen tilbyr seg å tolke?\n2. Beskriv de viktigste prinsippene for en trygg, pasientsentrert konsultasjon med kvalifisert tolk.\n3. Hvordan gjennomfører du samvalg og sikrer at pasienten har forstått medisinendringene (teach-back)?",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Avvise barn/pårørende som tolk med respekt",
+            "points": "1,5 p",
+            "bullets": [
+              "Takk sønnen vennlig for omtanken, men forklar tydelig at barn aldri skal brukes som tolk i helsetjenesten (tolkeloven § 4) – både for å beskytte barnet og sikre korrekt medisinsk oversettelse og taushetsplikt.",
+              "Avklar med pasienten om sønnen likevel skal være med som støtte, eller vente ute under samtalen."
+            ]
+          },
+          {
+            "heading": "2. Profesjonell bruk av kvalifisert tolk",
+            "points": "2 p",
+            "bullets": [
+              "Introduser tolken kort, minn om at tolken har taushetsplikt og oversetter alt som blir sagt.",
+              "Snakk DIREKTE til pasienten i «du»-form og hold blikkontakt med pasienten (ikke snakk om pasienten i 3. person til tolken!).",
+              "Snakk i korte, tydelige setninger uten medisinsk sjargong, gi tolken naturlige pauser til å oversette og vær oppmerksom på nonverbale signaler og kultur-/helsekompetanse."
+            ]
+          },
+          {
+            "heading": "3. Samvalg og forståelsessjekk",
+            "points": "1,5 p",
+            "bullets": [
+              "Utforsk pasientens egen forståelse, bekymringer (f.eks. bivirkninger/faste/kosthold) og mål før behandlingsvalg.",
+              "Bruk «teach-back» («For å være sikker på at jeg har forklart tydelig nok – kan du med egne ord gjenta hvordan du skal ta tablettene fremover?»), gi skriftlig plan og avtal oppfølging med tolk."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-komm-3",
+        "category": "Kommunikasjon & Tolkning",
+        "topic": "Åpenhet om feil & Pasientsikkerhet",
+        "subtopic": "Feilmedisinering",
+        "type": "short",
+        "title": "Stasjon: Kommunisere åpent og profesjonelt etter en feilmedisinering",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 5,
+        "prompt": "DØRSKILT (8 min): På medisinsk sengepost har en 74 år gammel pasient ved en menneskelig feil fått dobbel dose av sin kveldsmedisin (metoprolol) fordi ordinasjonen ble lagt inn dobbelt ved innleggelse. Pasienten fikk forbigående lett svimmelhet og puls 48/min i natt, er nå stabil (puls 58/min, BT 124/72 mmHg), men har skjønt at noe gikk galt og er sint og urolig.\n\nOppgave:\nGjennomfør samtalen med pasienten og redegjør for hvordan du følger opp hendelsen faglig og organisatorisk.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Åpenhet, ærlighet og uforbeholden beklagelse",
+            "points": "2 p",
+            "bullets": [
+              "Anerkjenn pasientens sinne og uro uten å gå i forsvar («Jeg forstår veldig godt at du er sint og bekymret over dette»).",
+              "Gi en ærlig, uforbeholden beklagelse på vegne av avdelingen («Jeg beklager på det sterkeste at dette skjedde – du fikk dobbel dose metoprolol i går kveld på grunn av en feil i medisinkurven vår»).",
+              "Unngå å skylde på kolleger/sykepleiere eller å bagatellisere feilen."
+            ]
+          },
+          {
+            "heading": "2. Medisinsk ivaretakelse og trygging",
+            "points": "1,5 p",
+            "bullets": [
+              "Forklar konkret hvilke konsekvenser feilen hadde (lav puls og svimmelhet i natt), hva status er nå (stabile verdier, effekten avtar utover dagen) og hvordan han overvåkes videre (telemetri/puls/BT, neste dose vurderes).",
+              "Sjekk pasientens spørsmål og gi informasjon om pasientens rettigheter (PBRL § 3-2 rett til informasjon ved skade/uønsket hendelse, ev. NPE/Pasient- og brukerombudet hvis aktuelt)."
+            ]
+          },
+          {
+            "heading": "3. Læring og pasientsikkerhet",
+            "points": "1,5 p",
+            "bullets": [
+              "Dokumenter hendelsen og samtalen objektivt i pasientjournalen.",
+              "Meld hendelsen i sykehusets avvikssystem (formålet er systemlæring og bedre legemiddelsamstemming, ikke syndebukk-jakt), og ta det opp med veileder/avdeling for å forebygge gjentakelse."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "oske6-komm-4",
+        "category": "Kommunikasjon & Tolkning",
+        "topic": "EKG-, blodgass- & labtolkning",
+        "subtopic": "Arteriell blodgass (ABG)",
+        "type": "short",
+        "title": "Stasjon: Systematisk tolkning av arteriell blodgass ved akutt KOLS-forverring",
+        "tag": "OSKE6 · Stasjon",
+        "maxPoints": 6,
+        "prompt": "DØRSKILT (8 min): En 71 år gammel kvinne med kjent alvorlig KOLS kommer til akuttmottaket med økende tungpust og sløvhet etter at hun fikk 6 L/min oksygen på maske i ambulansen.\n\nArteriell blodgass viser:\n• pH: 7,26 (ref. 7,35–7,45)\n• pCO2: 9,4 kPa (ref. 4,7–6,0)\n• pO2: 12,8 kPa (ref. 10,0–14,0)\n• HCO3−: 31 mmol/L (ref. 22–26)\n• BE: +4 mmol/L\n• Laktat: 1,4 mmol/L\n\nOppgave:\n1. Tolk blodgassen systematisk (syre-base, kompensasjon og oksygenering).\n2. Forklar hvorfor for høy O2-tilførsel har bidratt til forverringen, og hvilke strakstiltak du iverksetter (inkludert målmetning og ventilasjonsstøtte).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "1. Systematisk blodgasstolkning",
+            "points": "2,5 p",
+            "bullets": [
+              "pH 7,26 (< 7,35) = acidemi (uttalt acidose).",
+              "pCO2 9,4 kPa (kraftig forhøyet) går i retning acidose → primær RESPIRATORISK ACIDOSE (type 2 / hyperkapnisk respirasjonssvikt).",
+              "HCO3− 31 mmol/L og BE +4 (forhøyet) viser delvis metabolsk (renal) kompensasjon → forenlig med AKUTT-PÅ-KRONISK respiratorisk acidose (kronisk CO2-retensjon med akutt forverring).",
+              "pO2 12,8 kPa er unødvendig høyt for en KOLS-pasient med hyperkapni (hyperoksemi pga. 6 L O2); laktat er normalt."
+            ]
+          },
+          {
+            "heading": "2. Patofysiologi og akutt behandling",
+            "points": "2,5 p",
+            "bullets": [
+              "Mekanisme for O2-indusert hyperkapni: Opphevet hypoksisk pulmonal vasokonstriksjon (økt V/Q-mismatch / fysiologisk dødrom), Haldane-effekt (O2 fortrenger CO2 fra hemoglobin) og redusert respiratorisk drive.",
+              "Strakstiltak: Titrer oksygen NED til målmetning SpO2 88–92 % (ikke bråstopp all O2 – gi kontrollert lav-flow/Venturi-maske!), gi korttidsvirkende bronkodilatatorer (salbutamol + ipratropium på forstøver drevet av luft), systemisk kortikosteroid (prednisolon/hydrokortison) og vurder antibiotika.",
+              "Indikasjon for non-invasiv ventilasjon (NIV / BiPAP): Vedvarende hyperkapnisk respiratorisk acidose med pH < 7,35 og pCO2 > 6,0–6,5 kPa tross optimal medisinsk behandling – tilkall bakvakt/intensiv tidlig!"
+            ]
+          },
+          {
+            "heading": "3. Videre overvåkning",
+            "points": "1 p",
+            "bullets": [
+              "Kontroller ny arteriell blodgass etter 30–60 minutter for å vurdere effekt (pH-stigning og fall i pCO2), samt kontinuerlig overvåkning av bevissthet (GCS), RF og SpO2."
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
     const DEFAULT_TASKS_VERSION = 4;
@@ -11285,15 +12183,25 @@
       MED6: {
         id: 'MED6',
         title: 'MED6',
-        subtitle: '6. semester · 23 fagområder (skriftlig eksamen & OSKE)',
+        subtitle: '6. semester · 23 fagområder (skriftlig eksamen)',
         storageKey: 'eksamenstrening_v2_state_med6',
         defaultCategories: MED6_DEFAULT_CATEGORIES,
         defaultTasks: MED6_DEFAULT_TASKS,
         seedVersion: 2
+      },
+      OSKE6: {
+        id: 'OSKE6',
+        title: 'OSKE6',
+        subtitle: 'Praktisk stasjonseksamen · Kliniske kasuistikker, prosedyrer & kommunikasjon',
+        unitLabel: 'kasuistikker',
+        storageKey: 'eksamenstrening_v2_state_oske6',
+        defaultCategories: OSKE6_DEFAULT_CATEGORIES,
+        defaultTasks: OSKE6_DEFAULT_TASKS,
+        seedVersion: 1
       }
     };
 
-    const SEMESTER_ORDER = ['MED5', 'MED6'];
+    const SEMESTER_ORDER = ['MED5', 'MED6', 'OSKE6'];
     let activeSemesterId = 'MED5';
 
     function getCurrentSemester() {
@@ -11884,7 +12792,7 @@
               <div>
                 <div class="semester-code">${esc(sem.title)}</div>
               </div>
-              <span class="badge ${isEmpty ? '' : 'badge-purple'}">${isEmpty ? 'Tom foreløpig' : `${total} oppgaver`}</span>
+              <span class="badge ${isEmpty ? '' : 'badge-purple'}">${isEmpty ? 'Tom foreløpig' : `${total} ${sem.unitLabel || 'oppgaver'}`}</span>
             </div>
             <p class="semester-desc">${esc(sem.subtitle)}</p>
             <div class="semester-stats">
