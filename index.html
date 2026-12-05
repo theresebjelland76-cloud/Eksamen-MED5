@@ -2098,7 +2098,7 @@
     const ECG_WELL_SOL = svgToDataUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 268" width="820" height="268"><defs><pattern id="swels" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#f8d7da" stroke-width="0.6"/></pattern><pattern id="gwels" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#swels)"/><path d="M50 0H0V50" fill="none" stroke="#f1aeb5" stroke-width="1.2"/></pattern></defs><rect width="820" height="268" fill="#fff8f8"/><rect width="820" height="268" fill="url(#gwels)"/><text x="14" y="22" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="#6d28d9">FASIT: Wellens syndrom type A (V2–V3) – kritisk proksimal LAD-stenose</text><text x="14" y="98" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V2</text><path d="M46 104 L65 104 Q83 94 101 104 L143 104 L155 68 L169 122 L177 102 Q207 84 235 104 Q263 134 295 104 L435 104 Q453 94 471 104 L513 104 L525 68 L539 122 L547 102 Q577 84 605 104 Q633 134 665 104 L805 104" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><text x="14" y="216" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#111827">V3</text><path d="M46 222 L65 222 Q83 212 101 222 L143 222 L155 186 L169 240 L177 220 Q207 202 235 222 Q263 252 295 222 L435 222 Q453 212 471 222 L513 222 L525 186 L539 240 L547 220 Q577 202 605 222 Q633 252 665 222 L805 222" fill="none" stroke="#111827" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/><rect x="182" y="78" width="120" height="62" rx="5" fill="rgba(220,38,38,0.14)" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="4 2"/><rect x="304" y="80.5" width="340" height="18.5" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="94" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#dc2626">← Bifasisk T-bølge (først positiv, så dypt negativ)</text><rect x="304" y="237" width="498" height="18" rx="4" fill="rgba(255,255,255,0.92)"/><text x="310" y="250" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#6d28d9">Wellens syndrom type A → kritisk proksimal LAD-stenose (unngå belastningstest!)</text></svg>`);
 
     /* ==========================================================================
-       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (231 STK: 112 V2/MCQ + 119 FRA BACKUP)
+       2. FORHÅNDSUTFYLTE MEDISINSKE OPPGAVER (237 STK: 118 V2/MCQ + 119 FRA BACKUP)
        ========================================================================== */
     const DEFAULT_TASKS = [
       {
@@ -3513,6 +3513,233 @@
           { label: "D", text: "Grenblokk – kun årskontroll hos fastlege", explanation: "Feil. Dette er et komplett blokk med synkoper, ikke et isolert grenblokk." }
         ],
         correct: "B"
+      },
+      {
+        "id": "klin-kard-klaff-anat-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Kardiologi",
+        "subtopic": "",
+        "type": "short",
+        "title": "Mitralklaffen vs. trikuspidalklaffen – anatomisk oppbygning og klinisk betydning",
+        "tag": "Læringsmål",
+        "maxPoints": 4,
+        "prompt": "a) Beskriv hvordan mitralklaffen er bygget opp sammenlignet med trikuspidalklaffen (seil, papillærmuskler, beliggenhet og struktur).\nb) Hva er fellestrekkene i det atrioventrikulære klaffeapparatet, og nevn ett klinisk poeng knyttet til forskjellen mellom de to klaffene.",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Forskjeller mellom mitralklaffen og trikuspidalklaffen",
+            "points": "2,5 p",
+            "bullets": [
+              "Antall seil: Mitralklaffen (valva bicuspidalis) har 2 seil (stort fremre/anteriort seil og bredere bakre/posteriort seil), mens trikuspidalklaffen har 3 seil (anteriort, posteriort og septalt seil).",
+              "Papillærmuskler: Mitralklaffen har 2 store papillærmuskler (anterolateral og posteromedial) som sender chordae tendineae til begge seil; trikuspidalklaffen har 3 papillærmuskler (anterior, posterior og septal), med chordae som også fester til septum.",
+              "Struktur og trykk: Mitralklaffen sitter på venstre side (høytrykkssystemet ~120 mmHg) og har tykkere, kraftigere seil samt direkte fibrøs kontinuitet med aortaklaffen. Trikuspidalklaffen sitter på høyre side (lavtrykkssystemet ~25 mmHg), har tynnere seil og større klaffeareal.",
+              "Anatomisk plassering: Trikuspidalklaffen fester noe mer apikalt i septum enn mitralklaffen (viktig landemerke ved ekkokardiografi for å skille anatomisk høyre og venstre ventrikkel)."
+            ]
+          },
+          {
+            "heading": "b) Fellestrekk og klinisk betydning",
+            "points": "1,5 p",
+            "bullets": [
+              "Fellestrekk: Begge er AV-klaffer (seilklaffer) bestående av anulus fibrosus, klaffeseil, chordae tendineae og papillærmuskler som hindrer klaffeprolaps og regurgitasjon tilbake til atriene under ventrikkelsystolen.",
+              "Klinisk poeng: Posteromedial papillærmuskel i venstre ventrikkel har ofte enkel blodforsyning (kun RCA) og er derfor spesielt utsatt for ruptur og akutt alvorlig mitralinsuffisiens ved inferiort hjerteinfarkt (mens anterolateral har dobbel forsyning fra LAD + CX)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "klin-kard-mod-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Kardiologi",
+        "subtopic": "",
+        "type": "short",
+        "title": "Valg av bildediagnostisk modalitet og undersøkelse ved ulike hjertediagnoser",
+        "tag": "Læringsmål",
+        "maxPoints": 5,
+        "prompt": "Hvilken undersøkelsesmodalitet er mest relevant (førstevalg/gullstandard) ved mistanke om følgende tilstander, og begrunn kort hvorfor?\na) Hjertesvikt eller hjerteklaffefeil\nb) Infeksiøs endokarditt eller utelukkelse av trombe i venstre atries øre (LAA)\nc) Stabil angina med lav-til-moderat sannsynlighet vs. akutt STEMI\nd) Myokarditt, kardiomyopati eller vurdering av arr/viabilitet i myokard\ne) Akutt aortadisseksjon eller lungeemboli",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) Hjertesvikt og klaffesykdom → Transtorakal ekkokardiografi (TTE)",
+            "points": "1 p",
+            "bullets": [
+              "TTE er rask, strålefri førstevalgs bildediagnostikk som vurderer venstre ventrikkels ejeksjonsfraksjon (LVEF – HFrEF vs. HFpEF), veggbevegelse, perikardvæske og klaffefunksjon/gradienter med Doppler."
+            ]
+          },
+          {
+            "heading": "b) Endokarditt / LAA-trombe → Transøsofageal ekkokardiografi (TEE)",
+            "points": "1 p",
+            "bullets": [
+              "TEE gir mye høyere oppløsning tett inntil venstre atrium og klaffene (uten forstyrrelse fra lunger/ribbein) og er best på små vegetasjoner, proteseendokarditt, abscesser og trombe i venstre atries øre før elektrokonvertering."
+            ]
+          },
+          {
+            "heading": "c) Stabil angina vs. STEMI → CT koronarangiografi vs. Invasiv koronarangiografi",
+            "points": "1 p",
+            "bullets": [
+              "Stabil angina (lav–moderat pretest-sannsynlighet): CT koronarangiografi (CCTA) har svært høy negativ prediktiv verdi og er førstevalg for å utelukke signifikant koronarsykdom.",
+              "Akutt STEMI (og høyrisiko NSTEMI): Invasiv koronarangiografi (ICA) er øyeblikkelig førstevalg fordi den tillater samtidig behandling med primær PCI/stent."
+            ]
+          },
+          {
+            "heading": "d) Myokarditt, kardiomyopati og arr/viabilitet → MR hjerte (CMR)",
+            "points": "1 p",
+            "bullets": [
+              "MR hjerte er gullstandard for vevskarakteristikk (ødem/inflammasjon ved myokarditt, fibrose/infarktarr med sen kontrastoppladning/LGE, amyloidose/HCM/ARVC) og svært nøyaktig måling av kammervolumer (særlig høyre ventrikkel)."
+            ]
+          },
+          {
+            "heading": "e) Aortadisseksjon / lungeemboli → CT-angiografi (samt EKG og rtg. thorax)",
+            "points": "1 p",
+            "bullets": [
+              "CT-angiografi av aorta (CT aorta) er øyeblikkelig førstevalg ved mistenkt aortadisseksjon; CT-angiografi av lungearteriene (CT-LE) ved mistenkt lungeemboli.",
+              "Husk også 12-avlednings EKG (førstevalg ved alle akutte brystsmerter/arytmier) og røntgen thorax (rask oversikt over lungestuvning/lungeødem og pleuravæske ved dyspné)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "klin-kard-ct-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Kardiologi",
+        "subtopic": "",
+        "type": "short",
+        "title": "Forutsetninger for gode CT-bilder av hjertet med kontrast (EKG-trigging m.m.)",
+        "tag": "Læringsmål",
+        "maxPoints": 4,
+        "prompt": "En pasient skal til CT koronarangiografi (hjerte-CT med intravenøs kontrast).\n\na) Hva menes med EKG-trigging (EKG-gating), hvorfor er det nødvendig, og i hvilken fase av hjertesyklus tas bildene helst?\nb) Nevn fire andre viktige forutsetninger/forberedelser for å få skarpe og trygge CT-bilder av hjertet med kontrast (puls, medikamenter, venetilgang/kontrasttiming, pustestopp og sikkerhetssjekk).",
+        "image": "",
+        "solutionImage": "",
+        "solution": [
+          {
+            "heading": "a) EKG-trigging (EKG-gating)",
+            "points": "2 p",
+            "bullets": [
+              "Hjertet og koronararteriene beveger seg raskt og kontinuerlig. Ved EKG-trigging kobles pasienten til EKG under skanningen slik at bildeopptaket synkroniseres med hjertesyklus for å unngå bevegelsesartefakter.",
+              "Bildene tas primært i midt-til-sen diastole (ca. 70–75 % av RR-intervallet), når hjertemuskelen er mest avslappet og koronararteriene står mest mulig i ro.",
+              "Prospektiv EKG-trigging (stråling kun i diastolen → lav stråledose, krever lav og jevn puls) foretrekkes fremfor retrospektiv gating (kontinuerlig stråling gjennom hele syklus → høyere dose)."
+            ]
+          },
+          {
+            "heading": "b) Øvrige forutsetninger for skarpe og trygge kontrastbilder",
+            "points": "2 p",
+            "bullets": [
+              "Lav og regelmessig hjertefrekvens (sinusrytme, helst < 60–65/min) for å gi en lang og rolig diastole – ofte gis betablokker (f.eks. metoprolol) i forkant. Atrieflimmer/ekstrasystoler forringer bildekvaliteten.",
+              "Kardilatasjon: Sublingualt nitroglyserin gis rett før opptak for å utvide koronararteriene og fremstille stenoser tydeligere (OBS: kontraindisert ved nylig PDE5-hemmer/sildenafil eller alvorlig aortastenose).",
+              "Kontrasttilgang og bolus-timing: Grov perifer venekanyle (vanligvis 18G/grønn i albuebøyen) for rask kontrastinjeksjon (4–6 mL/s) + saltvannsbolus og nøyaktig bolus-tracking (starter skann ved toppkontrast i aorta/koronararteriene).",
+              "Pustestopp og pasientsikkerhet: Pasienten må ligge helt stille og holde pusten i 5–15 sekunder (unngå respirasjonsartefakter). Før i.v. jodkontrast sjekkes alltid nyrefunksjon (eGFR/kreatinin), kontrastallergi, hypertyreose og graviditet."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "klin-kard-klaff-anat-mcq-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Kardiologi",
+        "subtopic": "",
+        "type": "mcq",
+        "title": "Anatomisk forskjell mellom mitralklaffen og trikuspidalklaffen",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilken påstand beskriver RIKTIG oppbygningen av mitralklaffen sammenlignet med trikuspidalklaffen?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Mitralklaffen har 3 seil og 3 papillærmuskler, mens trikuspidalklaffen har 2 seil og 2 papillærmuskler",
+            "explanation": "Feil. Det er motsatt: mitralklaffen (valva bicuspidalis) har 2 seil og 2 papillærmuskler, mens trikuspidalklaffen har 3 seil og 3 papillærmuskler."
+          },
+          {
+            "label": "B",
+            "text": "Mitralklaffen har 2 tykkere seil og 2 papillærmuskler (høytrykkssystemet), mens trikuspidalklaffen har 3 tynnere seil, 3 papillærmuskler og fester noe mer apikalt i septum",
+            "explanation": "Riktig! Mitralklaffen (venstre side, høytrykk) har 2 kraftige seil (anteriort og posteriort) og 2 papillærmuskler, mens trikuspidalklaffen (høyre side, lavtrykk) har 3 tynnere seil (anteriort, posteriort, septalt), 3 papillærmuskler og en litt mer apikal forankring i septum."
+          },
+          {
+            "label": "C",
+            "text": "Kun trikuspidalklaffen har chordae tendineae; mitralklaffen er en halvmåneklaff uten papillærmuskler",
+            "explanation": "Feil. Både mitral- og trikuspidalklaffen er AV-klaffer (seilklaffer) med anulus, seil, chordae tendineae og papillærmuskler. Aorta- og pulmonalklaffen er halvmåneklaffer (semilunarklaffer)."
+          },
+          {
+            "label": "D",
+            "text": "Mitralklaffen fester lengre apikalt i ventrikkelseptum enn trikuspidalklaffen og har ingen kontakt med aortaklaffen",
+            "explanation": "Feil. Det er trikuspidalklaffen som fester mer apikalt, mens det fremre mitralseilet sitter mer basalt i direkte fibrøs kontinuitet med aortaklaffen."
+          }
+        ],
+        "correct": "B"
+      },
+      {
+        "id": "klin-kard-mod-mcq-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Kardiologi",
+        "subtopic": "",
+        "type": "mcq",
+        "title": "Riktig bildediagnostisk modalitet ved hjertesykdom",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilken kobling mellom mistenkt hjertediagnose og mest relevante bildediagnostiske modalitet er RIKTIG?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "Akutt myokarditt og vurdering av arrvev/kardiomyopati → Røntgen thorax som gullstandard",
+            "explanation": "Feil. Røntgen thorax kan ikke skille myokarditt, fibrose eller kardiomyopatier i selve hjertemuskelen – MR hjerte (CMR) er gullstandard for vevskarakteristikk."
+          },
+          {
+            "label": "B",
+            "text": "Akutt STEMI → CT koronarangiografi før man vurderer invasiv koronarangiografi",
+            "explanation": "Feil. Ved akutt STEMI skal pasienten rett til invasiv koronarangiografi / primær PCI uten forsinkende CT-koronar."
+          },
+          {
+            "label": "C",
+            "text": "Myokarditt/arrvev → MR hjerte; proteseendokarditt/LAA-trombe → transøsofageal ekko (TEE); hjertesvikt/klaffefeil → transtorakal ekko (TTE)",
+            "explanation": "Riktig! TTE er førstevalg ved hjertesvikt/klaffefeil, TEE ved endokarditt/LAA-trombe, MR hjerte ved vevskarakteristikk (myokarditt, fibrose, kardiomyopati), CT-koronar for å utelukke stabil koronarsykdom ved lav–moderat risiko, og CT-angiografi ved aortadisseksjon/lungeemboli."
+          },
+          {
+            "label": "D",
+            "text": "Akutt aortadisseksjon → Arbeids-EKG (belastningstest) som førstevalg",
+            "explanation": "Feil. Belastningstest er strengt kontraindisert ved mistenkt aortadisseksjon! Øyeblikkelig CT-angiografi av aorta er førstevalg."
+          }
+        ],
+        "correct": "C"
+      },
+      {
+        "id": "klin-kard-ct-mcq-1",
+        "category": "Grunnkurs klinikk",
+        "topic": "Kardiologi",
+        "subtopic": "",
+        "type": "mcq",
+        "title": "EKG-trigging og optimal forberedelse til CT-hjerte med kontrast",
+        "tag": "Læringsmål",
+        "maxPoints": 1,
+        "prompt": "Hvilken kombinasjon av tekniske og pasientrettede forutsetninger er viktigst for å få skarpe, diagnostiske bilder ved CT koronarangiografi med kontrast?",
+        "image": "",
+        "solutionImage": "",
+        "options": [
+          {
+            "label": "A",
+            "text": "EKG-trigging (opptak i diastolen), lav og regelmessig sinusrytme (< 60–65/min, ev. betablokker), nitroglyserin for kardilatasjon, grov venekanyle med presis bolus-tracking og pustestopp",
+            "explanation": "Riktig! EKG-trigging synkroniserer opptaket til midt-/sen diastole (minst bevegelse), lav/jevn puls (ofte med betablokker) forlenger det stille vinduet, sublingualt nitroglyserin utvider koronararteriene, grov venekanyle + bolus-tracking sikrer toppkontrast i karene, og pustestopp hindrer respirasjonsartefakter (husk også eGFR og allergisjekk!)."
+          },
+          {
+            "label": "B",
+            "text": "Høy hjertefrekvens (> 110/min), fri pusting under opptaket og opptak kun i systolen uten EKG-tilkobling",
+            "explanation": "Feil. Høy puls, pusting og manglende EKG-trigging gir kraftige bevegelsesartefakter som gjør koronararteriene umulige å tolke."
+          },
+          {
+            "label": "C",
+            "text": "Langsom peroral kontrast 4 timer før undersøkelsen og tynn blå venekanyle på håndryggen",
+            "explanation": "Feil. CT koronarangiografi krever rask intravenøs bolus av jodkontrast (4–6 mL/s) via grov venekanyle (typisk 18G i albuebøyen), ikke peroral kontrast."
+          },
+          {
+            "label": "D",
+            "text": "At pasienten har rask atrieflimmer og unngår å sjekke nyrefunksjon før jodkontrast",
+            "explanation": "Feil. Rask/uregelmessig atrieflimmer forringer EKG-triggingen kraftig, og nyrefunksjon (eGFR) og allergi må alltid sjekkes før i.v. jodkontrast."
+          }
+        ],
+        "correct": "A"
       },
       {
         id: "klin-lunge-1",
@@ -12667,7 +12894,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 7;
+    const DEFAULT_TASKS_VERSION = 8;
 
     const SEMESTERS = {
       MED5: {
