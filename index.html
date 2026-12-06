@@ -12079,6 +12079,46 @@
         ]
       },
       {
+        "id": "kollokvie-kard-27",
+        "category": "Kollokvie",
+        "topic": "Kardiologi",
+        "subtopic": "3. EKG og undersøkelser",
+        "type": "short",
+        "title": "3.7 Venstre ventrikkelhypertrofi (VVH) og Cornell-produkt på EKG",
+        "tag": "Kollokvie · EKG · Må kunne",
+        "maxPoints": 4,
+        "prompt": "Læringsmål: tolke sentrale EKG-funn og vurdere hypertensjonsmediert organskade (HMOD) (Moment: venstre ventrikkelhypertrofi / Cornell-produkt).\n\nSe på 12-avlednings-EKG-et over (rød strek i II markerer QRS-varighet, røde piler markerer R i aVL og S i V3):\na) Hva er formelen og grenseverdien for Cornell-produktet ved venstre ventrikkelhypertrofi (VVH) – inkludert kjønnsjustering for kvinner?\nb) Gjør utregningen på dette EKG-et (QRS-varighet = 60 ms, RaVL = 20 mm, SV3 = 11 mm) og vurder om Cornell-produkt-kriteriet er oppfylt.\nc) Hva er fordelen med å bruke Cornell-produkt i tillegg til (eller fremfor) Sokolow-Lyon i klinisk praksis?",
+        "image": "images/ekg-vvh-cornell.jpg",
+        "solutionImage": "images/ekg-vvh-cornell-fasit.jpg",
+        "solution": [
+          {
+            "heading": "a) Formel og grenseverdi for Cornell-produkt",
+            "points": "1,5 p",
+            "bullets": [
+              "Formel (menn): (RaVL + SV₃) × QRS-varighet (ms) > 2440 mm·ms",
+              "Kjønnsjustering for kvinner: Legg til + 6 mm (+ 8 mm i enkelte eldre versjoner) i spenningssummen: (RaVL + SV₃ + 6 mm) × QRS-varighet > 2440 mm·ms"
+            ]
+          },
+          {
+            "heading": "b) Utregning og vurdering av EKG-et",
+            "points": "1,5 p",
+            "bullets": [
+              "Utregning med oppgitte verdier: (20 mm + 11 mm) × 60 ms = 31 × 60 = 1860 mm·ms (merknad: forelesningslysbildet oppgir totalt 1980 mm·ms)",
+              "Kriteriet (> 2440 mm·ms) er IKKE oppfylt i dette EKG-et (heller ikke ved kvinnetillegg: (31 + 6) × 60 = 2220 mm·ms)",
+              "Merk likevel at Cornell voltage alene (RaVL + SV₃ = 31 mm) er høy (> 28 mm hos menn / > 20 mm hos kvinner), og at det ses tydelige laterale «strain»-forandringer – lav QRS-varighet (60 ms) trekker produktet ned under grensen"
+            ]
+          },
+          {
+            "heading": "c) Klinisk fordel med Cornell-produkt vs. Sokolow-Lyon",
+            "points": "1 p",
+            "bullets": [
+              "Cornell-produkt inkluderer både spenning i frontalplanet (aVL), prekordialplanet (V3) og QRS-varighet (som øker ved hypertrofi), og tar hensyn til kjønnsforskjeller",
+              "Det har høyere sensitivitet enn Sokolow-Lyon (særlig hos kvinner og overvektige, der prekordiale utslag ofte dempes), og kombinasjon av flere EKG-kriterier øker treffsikkerheten – men ekkokardiografi forblir standard for å utelukke/påvise VVH"
+            ]
+          }
+        ]
+      },
+      {
         "id": "kollokvie-kard-14",
         "category": "Kollokvie",
         "topic": "Kardiologi",
@@ -16310,7 +16350,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 16;
+    const DEFAULT_TASKS_VERSION = 17;
 
     const SEMESTERS = {
       MED5: {
