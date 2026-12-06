@@ -12040,6 +12040,45 @@
         ]
       },
       {
+        "id": "kollokvie-kard-26",
+        "category": "Kollokvie",
+        "topic": "Kardiologi",
+        "subtopic": "3. EKG og undersøkelser",
+        "type": "short",
+        "title": "3.6 Venstre ventrikkelhypertrofi (VVH) og Sokolow-Lyon-kriteriet på EKG",
+        "tag": "Kollokvie · EKG · Må kunne",
+        "maxPoints": 4,
+        "prompt": "Læringsmål: tolke sentrale EKG-funn og vurdere hypertensjonsmediert organskade (HMOD) (Moment: venstre ventrikkelhypertrofi / Sokolow-Lyon).\n\nSe på 12-avlednings-EKG-et over (røde piler markerer S i V1 og R i V5):\na) Hva er Sokolow-Lyon-kriteriet for venstre ventrikkelhypertrofi (VVH), og hva blir utregningen på dette EKG-et?\nb) Oppfyller EKG-et Sokolow-Lyon-kriteriet, og hvilke andre typiske VVH-/belastningstegn ser du i dette EKG-et?\nc) Utelukker et negativt Sokolow-Lyon-kriterium venstre ventrikkelhypertrofi? Begrunn kort og nevn hvilken undersøkelse som er standard for å påvise VVH.",
+        "image": "images/ekg-vvh-sokolow-lyon.jpg",
+        "solutionImage": "images/ekg-vvh-sokolow-lyon-fasit.jpg",
+        "solution": [
+          {
+            "heading": "a) Sokolow-Lyon-kriteriet og utregning",
+            "points": "1,5 p",
+            "bullets": [
+              "Formel: SV₁ + RV₅–₆ > 38 mm (forelesningens grense; klassisk lærebokgrense oppgis ofte som > 35 mm – kjekt å kjenne begge)",
+              "Utregning i eksempelet: SV₁ = 1 mm + RV₅ = 20 mm = totalt 21 mm"
+            ]
+          },
+          {
+            "heading": "b) Tolkning og øvrige tegn på VVH / belastning",
+            "points": "1,5 p",
+            "bullets": [
+              "Nei – Sokolow-Lyon-kriteriet er ikke oppfylt i dette EKG-et (21 mm ≤ 38 mm)",
+              "Andre tydelige tegn til VVH/belastning: Svært høy R-takk i aVL (> 11 mm, ca. 20 mm) og I, venstre akseavvik (positiv i I/aVL, dyp S i II/aVF), samt sekundære ST-senkninger og asymmetrisk inverterte T-bølger («strain»-mønster) i laterale avledninger (I, aVL, V4–V6)"
+            ]
+          },
+          {
+            "heading": "c) Sensitivitet og standardundersøkelse",
+            "points": "1 p",
+            "bullets": [
+              "Nei – EKG-kriterier som Sokolow-Lyon har lav sensitivitet (men høy spesifisitet), slik at et negativt resultat ikke utelukker VVH",
+              "Ekkokardiografi er standardundersøkelsen i klinikken (og MR hjerte mest presis) for å påvise og kvantifisere venstre ventrikkelhypertrofi"
+            ]
+          }
+        ]
+      },
+      {
         "id": "kollokvie-kard-14",
         "category": "Kollokvie",
         "topic": "Kardiologi",
@@ -16271,7 +16310,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 15;
+    const DEFAULT_TASKS_VERSION = 16;
 
     const SEMESTERS = {
       MED5: {
