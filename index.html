@@ -1726,6 +1726,55 @@
       padding: 0.42rem 0.72rem;
       font-size: 0.82rem;
     }
+
+    /* ==========================================================================
+       DAGENS MOTIVASJON
+       ========================================================================== */
+    .motivation-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding: 0.95rem 1.2rem;
+      background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .motivation-body {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .motivation-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.28rem;
+    }
+
+    .motivation-quote {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    .motivation-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -17980,6 +18029,96 @@
       }
     }
 
+    const DAILY_MOTIVATIONS = [
+      'Kaffe er kanskje ikke et offisielt nøkkellegemiddel i MED5, men det har imponerende biotilgjengelighet kl. 08:00. ☕🩺',
+      'Husk: Selv om hjertet ditt slår som en SVT i eksamensperioden, er det fortsatt sinusrytme helt fram til juleferie! ❤️🎄',
+      'Forskjellen på deg og en ferdig lege er egentlig bare noen eksamener, et stetoskop og en hvit frakk med altfor mange stjålne kulepenner. 🩺✨',
+      'Du overlevde farmakodynamikk OG farmakokinetikk. Resten av uken er ren placebo! 💊💪',
+      'Hvis du glemmer noe på eksamen: Pust rolig med magen – vi trenger ingen respiratorisk alkalose i eksamenslokalet. Du kan mye mer enn du tror! 🫁🌟',
+      'Hver gang du øver på én oppgave til, øker du din egen Emax og reduserer ED50 for eksamensnerver. 📈🔥',
+      'Pro tip for medisinstudenter: Når livet føles kaotisk, husk at selv et komplett grenblokk fortsatt klarer å pumpe seg gjennom dagen. ⚡❤️',
+      '«Dosen alene gjør et stoff til gift» – Paracelsus snakket helt åpenbart også om pensumlesing uten julemarsipan-pauser! 🍬📚',
+      'Gratulerer! Du har allerede klart 100 % av alle tøffe eksamensperioder du noen gang har stått i. Statistikken er solid på din side! 📊✨',
+      'På FOSKE gjelder én gyllen regel: Sprit hendene så synlig at sensor nesten blir blendet. Da er halve stasjonen allerede i boks! 🧴👏',
+      'Ikke sammenlign ditt eget kapittel 3 med noen andres kapittel 12 – til og med apiksaban trenger tid på å løse opp floken. 🩸💛',
+      'Noen dager er man en high-ceiling furosemid, andre dager er man en rolig lavdose tiazid. Begge gjør jobben sin! 💧😌',
+      'Husk at fremtidige pasienter kommer til å være veldig glade for at du satt her i desember og terpet på nettopp dette. 🩺❤️',
+      'Hvis hjernen din kjennes mettet ut i kveld, har du bare nådd nullteordens kinetikk på lesingen. Ta en pause, spis en pepperkake og fyll på glutationlagrene! 🍪🧠',
+      'Du trenger ikke kunne alt perfekt i dag – du trenger bare å bli ørlite klokere enn du var i går (og helst huske 50 mm/s på EKG!). 📉😉',
+      'En medisinstudent med kaffe, markeringstusj og en god spilleliste er i praksis en ustoppelig naturkraft. 🎧☕🔥',
+      'Tenk så sykt kult: Det du sitter og pugger nå som føles tørt og vanskelig, kommer en dag til å redde livet til et ekte menneske. ❤️🏥',
+      'Husk å drikke vann! Vi vil ha normal eGFR og glad nyrefunksjon gjennom hele desember. 🚰✨',
+      'Står det stille i hodet? Tenk systematisk: Legemiddelmål → celle → vev → organ → juleferie! 🎄🧠',
+      'Selv den mest erfarne overlege har en gang sittet akkurat der du sitter nå og lurt på hva i alle dager som skjer i Henles sløyfe. 🎢🩺',
+      'Pause er ikke latskap – det er aktiv konsolidering av langtidshukommelsen i hippocampus! (Vitenskapelig bevist unnskyldning for gløgg.) ☕🎄',
+      'Hvis du tviler på deg selv i dag: Tenk på alt du kan nå som du ikke ante eksisterte for ett år siden! 🚀📚',
+      'Husk at «vanlige ting er vanligst» – både i klinikken og når man føler seg litt sliten i desember. Vær snill med deg selv i dag! 💛❄️',
+      'Når motivasjonen er på bunn, husk at hvert eneste riktig svar i dag er ett steg nærmere juleferie uten dårlig samvittighet! 🎁✨',
+      'Du er ikke bakpå – du er midt i en krevende utdanning som de færreste tør å prøve seg på engang. Det står det respekt av! 💪🩺',
+      'Ingen forventer at du skal være et levende oppslagsverk – gode leger bruker Felleskatalogen, spør kollegaer og tar vare på pasienten. 📖❤️',
+      'Dagens kliniske diagnose på deg: Akutt eksamenstrøtthet, fullstendig reversibel med én kopp varm drikke og litt heiarop! ☕🎉',
+      'Et lite hemmelig triks: Smil mens du leser neste oppgave – det lurer hjernen til å tro at farmakologi faktisk er gøy (og noen ganger er det jo det!). 😄💊',
+      'Snart er eksamen levert, bøkene lukket og juleferien i gang. Bare hold ut innspurten – du fikser dette! ❄️🌟',
+      'Husk: Du trenger ikke 100 % på alt for å bli en fantastisk lege. Empati, nysgjerrighet og godt håndverk slår pugging hver eneste dag! 🩺💛',
+      'Har du hørt at stresshormoner synker når man ler? Da er dette offisielt evidensbasert eksamensforberedelse! 😂📈',
+      'Kanskje har du glemt tre kranienerver siden i fjor, men du husker garantert å ta vare på pasienten – og resten kan alltids repeteres! 🧠✨',
+      'Ett spørsmål av gangen, én kopp kaffe av gangen, én dag nærmere juleferie. Du er rå! 🎄💪',
+      'Medisinstudiet er et maraton, ikke en sprint – så husk å fylle på med væske, søvn og litt julestemning underveis! 🏃‍♀️❄️',
+      'Dagens påminnelse: Du gjør en kjempejobb, selv på de dagene det føles som om alt bare glir ut av øret igjen. Det setter seg mer enn du tror! 🌟🩺'
+    ];
+
+    let motivationOffset = 0;
+
+    function getDailyMotivationIndex() {
+      const now = new Date();
+      const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      return ((dayNumber % DAILY_MOTIVATIONS.length) + DAILY_MOTIVATIONS.length) % DAILY_MOTIVATIONS.length;
+    }
+
+    function getCurrentMotivation() {
+      const baseIdx = getDailyMotivationIndex();
+      const idx = (baseIdx + motivationOffset) % DAILY_MOTIVATIONS.length;
+      return {
+        text: DAILY_MOTIVATIONS[idx],
+        isTodayDefault: motivationOffset === 0
+      };
+    }
+
+    function renderMotivationHtml() {
+      const m = getCurrentMotivation();
+      const todayLabel = new Date().toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' });
+      return `
+        <section class="motivation-card" aria-label="Dagens motivasjon">
+          <div class="motivation-body">
+            <div class="motivation-label">
+              <span>🩺 Dagens motivasjon</span>
+              <span style="font-weight:500; opacity:0.8;">· ${m.isTodayDefault ? esc(todayLabel) : 'Ekstra boost ✨'}</span>
+            </div>
+            <div class="motivation-quote" id="motivationQuoteText">${esc(m.text)}</div>
+          </div>
+          <div class="motivation-actions">
+            <button class="btn btn-secondary btn-sm" id="btnNextMotivation" title="Få et nytt motivasjonsmoment">🎲 Ny motivasjon</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function bindMotivationEvents() {
+      const btn = document.getElementById('btnNextMotivation');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        motivationOffset = (motivationOffset + 1) % DAILY_MOTIVATIONS.length;
+        const m = getCurrentMotivation();
+        const quoteEl = document.getElementById('motivationQuoteText');
+        if (quoteEl) quoteEl.textContent = m.text;
+        const labelSpan = btn.closest('.motivation-card')?.querySelector('.motivation-label span:last-child');
+        if (labelSpan) {
+          const todayLabel = new Date().toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' });
+          labelSpan.textContent = '· ' + (m.isTodayDefault ? todayLabel : 'Ekstra boost ✨');
+        }
+      });
+    }
+
     function renderLanding() {
       const cardsHtml = SEMESTER_ORDER.map(semId => {
         const sem = SEMESTERS[semId];
@@ -18030,6 +18169,7 @@
             <h1 class="landing-title">Velg semester</h1>
             <p class="landing-sub">Hvert semester har sin egen oppgavebank, sine egne notater og sin egen progresjon.</p>
           </div>
+          ${renderMotivationHtml()}
           <div class="semester-grid">
             ${cardsHtml}
           </div>
@@ -18038,6 +18178,7 @@
     }
 
     function bindLandingEvents() {
+      bindMotivationEvents();
       document.querySelectorAll('[data-select-sem]').forEach(btn => {
         btn.addEventListener('click', () => {
           selectSemester(btn.dataset.selectSem, 'home');
@@ -18184,6 +18325,7 @@
 
       return `
         ${semesterBarHtml}
+        ${renderMotivationHtml()}
         ${examCountdownHtml}
         ${resumeHtml}
 
@@ -18289,6 +18431,7 @@
     }
 
     function bindHomeEvents() {
+      bindMotivationEvents();
       document.getElementById('btnSwitchSemester')?.addEventListener('click', () => {
         ui.view = 'landing';
         render();
