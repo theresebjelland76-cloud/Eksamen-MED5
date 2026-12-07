@@ -15,21 +15,23 @@
        DESIGN TOKENS & GRUNNSTIL
        ========================================================================== */
     :root {
-      --bg: #f4eeff;
+      --bg: #fff5f5;
       --surface: #ffffff;
-      --surface-subtle: #faf7ff;
-      --border: #e9e1f8;
-      --border-strong: #d8ccef;
+      --surface-subtle: #fffafa;
+      --border: #f3d5d5;
+      --border-strong: #e8b4b4;
       --text: #111827;
       --text-secondary: #4b5563;
       --text-muted: #6b7280;
 
-      --accent: #6d28d9;
-      --accent-hover: #5b21b6;
-      --accent-light: #7c3aed;
-      --accent-soft: #f3e8ff;
-      --accent-soft-2: #ede9fe;
-      --accent-border: #ddd6fe;
+      --accent: #b91c1c;
+      --accent-hover: #991b1b;
+      --accent-light: #dc2626;
+      --accent-soft: #fee2e2;
+      --accent-soft-2: #fecaca;
+      --accent-border: #fca5a5;
+      --pine: #15803d;
+      --gold: #d97706;
 
       --green: #16a34a;
       --green-soft: #dcfce7;
@@ -92,8 +94,10 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 250, 250, 0.94);
       backdrop-filter: blur(10px);
+      border-top: 3px solid var(--accent);
+      border-image: linear-gradient(90deg, #b91c1c, #dc2626, #15803d, #d97706, #dc2626, #b91c1c) 1 0 0 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -129,7 +133,7 @@
       justify-content: center;
       font-size: 1.1rem;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.25);
+      box-shadow: 0 2px 8px rgba(185, 28, 28, 0.28);
     }
 
     .brand-sub {
@@ -195,7 +199,7 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 1px 3px rgba(109, 40, 217, 0.25);
+      box-shadow: 0 1px 3px rgba(185, 28, 28, 0.28);
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -334,7 +338,7 @@
        BANNER FOR UAVSLUTTET ØKT
        ========================================================================== */
     .resume-banner {
-      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-lg);
       padding: 1rem 1.25rem;
@@ -368,7 +372,7 @@
     .search-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
     }
 
     .search-icon {
@@ -490,7 +494,7 @@
 
     .topic-chip-row.selected .topic-count,
     .topic-chip-row.partial .topic-count {
-      background: rgba(109, 40, 217, 0.14);
+      background: rgba(185, 28, 28, 0.14);
       color: var(--accent);
     }
 
@@ -506,7 +510,7 @@
     }
 
     .topic-expand-btn:hover {
-      background: rgba(109, 40, 217, 0.08);
+      background: rgba(185, 28, 28, 0.08);
       color: var(--accent);
     }
 
@@ -800,7 +804,7 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.3);
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.3);
     }
 
     .exam-nav-btn.flagged::after {
@@ -881,7 +885,7 @@
     .answer-textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
     }
 
     /* Flervalg (MCQ) */
@@ -1307,7 +1311,7 @@
     .input:focus, .select:focus, .textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
     }
 
     .textarea {
@@ -1472,7 +1476,7 @@
     .semester-card:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.12);
+      box-shadow: 0 12px 28px rgba(185, 28, 28, 0.13);
     }
 
     .semester-card.empty-sem {
@@ -1567,7 +1571,7 @@
       flex-wrap: wrap;
       margin-bottom: 1rem;
       padding: 0.9rem 1.15rem;
-      background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
@@ -1607,7 +1611,7 @@
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-sm);
       text-align: center;
-      box-shadow: 0 1px 2px rgba(109, 40, 217, 0.06);
+      box-shadow: 0 1px 2px rgba(185, 28, 28, 0.08);
     }
 
     .exam-countdown-num {
@@ -1628,18 +1632,115 @@
       color: var(--text-muted);
       margin-top: 2px;
     }
+
+    /* ==========================================================================
+       JULETEMA – SNØFNUGG, BANNER & JULEFIGURER
+       ========================================================================== */
+    .xmas-snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+      overflow: hidden;
+    }
+
+    .xmas-snow-layer.snow-off {
+      display: none;
+    }
+
+    .xmas-flake {
+      position: absolute;
+      top: -2.5rem;
+      color: #dc2626;
+      opacity: 0.32;
+      user-select: none;
+      will-change: transform;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.95);
+      animation: xmasFall linear infinite;
+    }
+
+    .xmas-flake.white-flake {
+      color: #ffffff;
+      opacity: 0.88;
+      text-shadow: 0 0 6px rgba(185, 28, 28, 0.25), 0 1px 2px rgba(185, 28, 28, 0.18);
+    }
+
+    @keyframes xmasFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(var(--sway, 24px), 52vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--sway, 24px) * -0.5), 112vh, 0) rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .xmas-snow-layer {
+        display: none;
+      }
+    }
+
+    .xmas-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      text-align: center;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #b91c1c 0%, #dc2626 52%, #991b1b 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 6px 20px rgba(185, 28, 28, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .xmas-banner-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-shadow: 0 2px 6px rgba(127, 29, 29, 0.35);
+    }
+
+    .xmas-banner-icons {
+      font-size: 1.35rem;
+      letter-spacing: 0.15em;
+    }
+
+    .xmas-footer {
+      text-align: center;
+      padding: 1.4rem 1rem 2rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.55rem;
+      opacity: 0.85;
+      user-select: none;
+    }
+
+    .btn-snow-toggle {
+      padding: 0.42rem 0.72rem;
+      font-size: 0.82rem;
+    }
   </style>
 </head>
 <body>
+
+  <!-- SNØFNUGG-LAG -->
+  <div class="xmas-snow-layer" id="xmasSnowLayer" aria-hidden="true"></div>
 
   <!-- TOPPLINJE -->
   <header class="topbar">
     <div class="topbar-inner">
       <button class="brand" id="btnBrandHome" title="Gå til semesteroversikt">
-        <span class="brand-icon">🩺</span>
+        <span class="brand-icon">🎄</span>
         <span>
           Eksamenstrening
-          <span class="brand-sub" id="brandSub">Medisinstudiet · UiB</span>
+          <span class="brand-sub" id="brandSub">Medisinstudiet · UiB · God jul ❄️</span>
         </span>
       </button>
 
@@ -1650,6 +1751,7 @@
       </nav>
 
       <div class="topbar-actions">
+        <button class="btn btn-secondary btn-snow-toggle" id="btnToggleSnow" title="Slå snøfnugg av eller på">❄️ Snø: på</button>
         <button class="btn btn-soft hidden" id="btnOpenManage">⚙️ Administrer oppgaver og data</button>
       </div>
     </div>
@@ -17924,7 +18026,7 @@
       return `
         <section class="landing-wrap">
           <div class="landing-hero">
-            <div class="landing-kicker">🩺 Medisinstudiet · UiB</div>
+            <div class="landing-kicker">🎄 Medisinstudiet · UiB · Snart jul ❄️</div>
             <h1 class="landing-title">Velg semester</h1>
             <p class="landing-sub">Hvert semester har sin egen oppgavebank, sine egne notater og sin egen progresjon.</p>
           </div>
@@ -17952,7 +18054,7 @@
       const filtered = getFilteredTasks();
 
       const semesterBarHtml = `
-        ${sem.id === 'MED5' ? '<div style="text-align:center; font-size:2rem; font-weight:800; letter-spacing:0.12em; color:#7c3aed; margin-bottom:0.85rem;">Snart juleferie!</div>' : ''}
+        ${sem.id === 'MED5' ? '<div class="xmas-banner"><span class="xmas-banner-icons" aria-hidden="true">🎄✨❄️</span><span class="xmas-banner-title">Snart juleferie!</span><span class="xmas-banner-icons" aria-hidden="true">⛄🎅🎁</span></div>' : ''}
         <div class="semester-bar">
           <div class="semester-bar-left">
             <span class="semester-pill">${esc(sem.title)}</span>
@@ -19938,8 +20040,54 @@
       }
     });
 
+    // Jule-snøfnugg med av/på-knapp
+    (function initChristmasSnow() {
+      const layer = document.getElementById('xmasSnowLayer');
+      const toggleBtn = document.getElementById('btnToggleSnow');
+      if (!layer) return;
+
+      const glyphs = ['❄', '❅', '❆', '❄', '❅', '✦'];
+      const count = 24;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'xmas-flake' + (i % 3 === 0 ? ' white-flake' : '');
+        el.textContent = glyphs[i % glyphs.length];
+        const left = ((i * 4.2 + (i % 5) * 1.3) % 98) + 1;
+        const size = 0.72 + (i % 4) * 0.24;
+        const duration = 11 + (i % 6) * 2.6;
+        const delay = -((i * 1.7) % duration);
+        const sway = (i % 2 === 0 ? 1 : -1) * (16 + (i % 4) * 9);
+        el.style.left = left.toFixed(1) + '%';
+        el.style.fontSize = size.toFixed(2) + 'rem';
+        el.style.animationDuration = duration.toFixed(1) + 's';
+        el.style.animationDelay = delay.toFixed(1) + 's';
+        el.style.setProperty('--sway', sway + 'px');
+        frag.appendChild(el);
+      }
+      layer.appendChild(frag);
+
+      let snowEnabled = localStorage.getItem('med5_xmas_snow') !== 'off';
+      function applySnowState() {
+        layer.classList.toggle('snow-off', !snowEnabled);
+        if (toggleBtn) {
+          toggleBtn.textContent = snowEnabled ? '❄️ Snø: på' : '❄️ Snø: av';
+        }
+      }
+      applySnowState();
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          snowEnabled = !snowEnabled;
+          localStorage.setItem('med5_xmas_snow', snowEnabled ? 'on' : 'off');
+          applySnowState();
+        });
+      }
+    })();
+
     // Initial oppstart
     render();
   </script>
+
+  <footer class="xmas-footer" aria-hidden="true">🎄 ⭐ ⛄ 🦌 🎅 🎁 ❄️ 🎄</footer>
 </body>
 </html>
