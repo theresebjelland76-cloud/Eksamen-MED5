@@ -1763,10 +1763,18 @@
     }
 
     .motivation-quote {
-      font-size: 0.98rem;
+      font-size: 0.99rem;
       font-weight: 500;
+      font-style: italic;
       color: var(--text);
-      line-height: 1.48;
+      line-height: 1.5;
+    }
+
+    .motivation-author {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
     }
 
     .motivation-actions {
@@ -18029,42 +18037,42 @@
       }
     }
 
-    const DAILY_MOTIVATIONS = [
-      'Kaffe er kanskje ikke et offisielt nøkkellegemiddel i MED5, men det har imponerende biotilgjengelighet kl. 08:00. ☕🩺',
-      'Husk: Selv om hjertet ditt slår som en SVT i eksamensperioden, er det fortsatt sinusrytme helt fram til juleferie! ❤️🎄',
-      'Forskjellen på deg og en ferdig lege er egentlig bare noen eksamener, et stetoskop og en hvit frakk med altfor mange stjålne kulepenner. 🩺✨',
-      'Du overlevde farmakodynamikk OG farmakokinetikk. Resten av uken er ren placebo! 💊💪',
-      'Hvis du glemmer noe på eksamen: Pust rolig med magen – vi trenger ingen respiratorisk alkalose i eksamenslokalet. Du kan mye mer enn du tror! 🫁🌟',
-      'Hver gang du øver på én oppgave til, øker du din egen Emax og reduserer ED50 for eksamensnerver. 📈🔥',
-      'Pro tip for medisinstudenter: Når livet føles kaotisk, husk at selv et komplett grenblokk fortsatt klarer å pumpe seg gjennom dagen. ⚡❤️',
-      '«Dosen alene gjør et stoff til gift» – Paracelsus snakket helt åpenbart også om pensumlesing uten julemarsipan-pauser! 🍬📚',
-      'Gratulerer! Du har allerede klart 100 % av alle tøffe eksamensperioder du noen gang har stått i. Statistikken er solid på din side! 📊✨',
-      'På FOSKE gjelder én gyllen regel: Sprit hendene så synlig at sensor nesten blir blendet. Da er halve stasjonen allerede i boks! 🧴👏',
-      'Ikke sammenlign ditt eget kapittel 3 med noen andres kapittel 12 – til og med apiksaban trenger tid på å løse opp floken. 🩸💛',
-      'Noen dager er man en high-ceiling furosemid, andre dager er man en rolig lavdose tiazid. Begge gjør jobben sin! 💧😌',
-      'Husk at fremtidige pasienter kommer til å være veldig glade for at du satt her i desember og terpet på nettopp dette. 🩺❤️',
-      'Hvis hjernen din kjennes mettet ut i kveld, har du bare nådd nullteordens kinetikk på lesingen. Ta en pause, spis en pepperkake og fyll på glutationlagrene! 🍪🧠',
-      'Du trenger ikke kunne alt perfekt i dag – du trenger bare å bli ørlite klokere enn du var i går (og helst huske 50 mm/s på EKG!). 📉😉',
-      'En medisinstudent med kaffe, markeringstusj og en god spilleliste er i praksis en ustoppelig naturkraft. 🎧☕🔥',
-      'Tenk så sykt kult: Det du sitter og pugger nå som føles tørt og vanskelig, kommer en dag til å redde livet til et ekte menneske. ❤️🏥',
-      'Husk å drikke vann! Vi vil ha normal eGFR og glad nyrefunksjon gjennom hele desember. 🚰✨',
-      'Står det stille i hodet? Tenk systematisk: Legemiddelmål → celle → vev → organ → juleferie! 🎄🧠',
-      'Selv den mest erfarne overlege har en gang sittet akkurat der du sitter nå og lurt på hva i alle dager som skjer i Henles sløyfe. 🎢🩺',
-      'Pause er ikke latskap – det er aktiv konsolidering av langtidshukommelsen i hippocampus! (Vitenskapelig bevist unnskyldning for gløgg.) ☕🎄',
-      'Hvis du tviler på deg selv i dag: Tenk på alt du kan nå som du ikke ante eksisterte for ett år siden! 🚀📚',
-      'Husk at «vanlige ting er vanligst» – både i klinikken og når man føler seg litt sliten i desember. Vær snill med deg selv i dag! 💛❄️',
-      'Når motivasjonen er på bunn, husk at hvert eneste riktig svar i dag er ett steg nærmere juleferie uten dårlig samvittighet! 🎁✨',
-      'Du er ikke bakpå – du er midt i en krevende utdanning som de færreste tør å prøve seg på engang. Det står det respekt av! 💪🩺',
-      'Ingen forventer at du skal være et levende oppslagsverk – gode leger bruker Felleskatalogen, spør kollegaer og tar vare på pasienten. 📖❤️',
-      'Dagens kliniske diagnose på deg: Akutt eksamenstrøtthet, fullstendig reversibel med én kopp varm drikke og litt heiarop! ☕🎉',
-      'Et lite hemmelig triks: Smil mens du leser neste oppgave – det lurer hjernen til å tro at farmakologi faktisk er gøy (og noen ganger er det jo det!). 😄💊',
-      'Snart er eksamen levert, bøkene lukket og juleferien i gang. Bare hold ut innspurten – du fikser dette! ❄️🌟',
-      'Husk: Du trenger ikke 100 % på alt for å bli en fantastisk lege. Empati, nysgjerrighet og godt håndverk slår pugging hver eneste dag! 🩺💛',
-      'Har du hørt at stresshormoner synker når man ler? Da er dette offisielt evidensbasert eksamensforberedelse! 😂📈',
-      'Kanskje har du glemt tre kranienerver siden i fjor, men du husker garantert å ta vare på pasienten – og resten kan alltids repeteres! 🧠✨',
-      'Ett spørsmål av gangen, én kopp kaffe av gangen, én dag nærmere juleferie. Du er rå! 🎄💪',
-      'Medisinstudiet er et maraton, ikke en sprint – så husk å fylle på med væske, søvn og litt julestemning underveis! 🏃‍♀️❄️',
-      'Dagens påminnelse: Du gjør en kjempejobb, selv på de dagene det føles som om alt bare glir ut av øret igjen. Det setter seg mer enn du tror! 🌟🩺'
+    const DAILY_WISDOM = [
+      { text: '«Ingenting i livet er å frykte, det er bare å forstå. Nå er tiden inne for å forstå mer, slik at vi kan frykte mindre.»', author: 'Marie Curie' },
+      { text: '«Den gode legen behandler sykdommen; den store legen behandler pasienten som har sykdommen.»', author: 'William Osler' },
+      { text: '«Utdanning er det mektigste våpenet du kan bruke for å forandre verden.»', author: 'Nelson Mandela' },
+      { text: '«Lær som om du skulle leve evig, lev som om du skulle dø i morgen.»', author: 'Mahatma Gandhi' },
+      { text: '«Mørke kan ikke drive ut mørke; bare lys kan gjøre det. Hat kan ikke drive ut hat; bare kjærlighet kan gjøre det.»', author: 'Martin Luther King Jr.' },
+      { text: '«Det virker alltid umulig helt til det er gjort.»', author: 'Nelson Mandela' },
+      { text: '«Vær den forandringen du ønsker å se i verden.»', author: 'Mahatma Gandhi' },
+      { text: '«Den største æren i livet ligger ikke i aldri å falle, men i å reise seg hver gang vi faller.»', author: 'Nelson Mandela' },
+      { text: '«Styrke kommer ikke fra fysisk kapasitet. Den kommer fra en ukuelig vilje.»', author: 'Mahatma Gandhi' },
+      { text: '«Hvor legekunst elskes, der er også kjærlighet til menneskeheten.»', author: 'Hippokrates' },
+      { text: '«Mennesker vil glemme hva du sa, mennesker vil glemme hva du gjorde, men mennesker vil aldri glemme hvordan du fikk dem til å føle seg.»', author: 'Maya Angelou' },
+      { text: '«Det er ikke fordi ting er vanskelige at vi ikke tør; det er fordi vi ikke tør at de er vanskelige.»', author: 'Seneca' },
+      { text: '«Midt i enhver vanskelighet ligger det en mulighet.»', author: 'Albert Einstein' },
+      { text: '«Vi er det vi gjentatte ganger gjør. Kvalitet er derfor ikke en handling, men en vane.»', author: 'Aristoteles' },
+      { text: '«Suksess er ikke endelig, fiasko er ikke fatal: det er motet til å fortsette som teller.»', author: 'Winston Churchill' },
+      { text: '«Fremtiden tilhører dem som tror på skjønnheten i sine drømmer.»', author: 'Eleanor Roosevelt' },
+      { text: '«Det spiller ingen rolle hvor sakte du går, så lenge du ikke stopper.»', author: 'Konfucius' },
+      { text: '«Tilfeldigheten favoriserer bare det forberedte sinn.»', author: 'Louis Pasteur' },
+      { text: '«Mellom stimulus og respons finnes et rom. I det rommet ligger vår frihet til å velge vår respons.»', author: 'Viktor E. Frankl' },
+      { text: '«Du har makt over ditt eget sinn – ikke over ytre hendelser. Innse dette, og du vil finne styrke.»', author: 'Marcus Aurelius' },
+      { text: '«Ett barn, én lærer, én bok og én penn kan forandre verden.»', author: 'Malala Yousafzai' },
+      { text: '«Det vanskelige tar litt tid; det umulige tar bare litt lengre tid.»', author: 'Fridtjof Nansen' },
+      { text: '«Livet må forstås baklengs, men det må leves forlengs.»', author: 'Søren Kierkegaard' },
+      { text: '«Jeg har aldri tapt. Enten vinner jeg, eller så lærer jeg.»', author: 'Nelson Mandela' },
+      { text: '«Den beste måten å finne deg selv på, er å miste deg selv i tjeneste for andre.»', author: 'Mahatma Gandhi' },
+      { text: '«Å gi barna kjærlighet, mer kjærlighet og enda mer kjærlighet – så kommer fornuften av seg selv.»', author: 'Astrid Lindgren' },
+      { text: '«Gjør det lille gode der du er; det er disse små bitene av godhet satt sammen som overvelder verden.»', author: 'Desmond Tutu' },
+      { text: '«Lykke er ikke noe ferdiglaget. Den kommer fra dine egne handlinger.»', author: 'Dalai Lama' },
+      { text: '«Visdom begynner i undring.»', author: 'Sokrates' },
+      { text: '«Hold ansiktet alltid mot solskinnet – så faller skyggene bak deg.»', author: 'Walt Whitman' },
+      { text: '«Det viktigste i livet er ikke å overvinne andre, men å overvinne seg selv.»', author: 'Platon' },
+      { text: '«Alene kan vi gjøre så lite; sammen kan vi gjøre så mye.»', author: 'Helen Keller' },
+      { text: '«Begynn der du er. Bruk det du har. Gjør det du kan.»', author: 'Arthur Ashe' },
+      { text: '«Jeg tilskriver min suksess dette: Jeg ga aldri og tok aldri imot en unnskyldning.»', author: 'Florence Nightingale' },
+      { text: '«Man kan ikke oppdage nye hav uten å ha mot til å miste kysten av syne.»', author: 'André Gide' }
     ];
 
     let motivationOffset = 0;
@@ -18072,14 +18080,16 @@
     function getDailyMotivationIndex() {
       const now = new Date();
       const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-      return ((dayNumber % DAILY_MOTIVATIONS.length) + DAILY_MOTIVATIONS.length) % DAILY_MOTIVATIONS.length;
+      return ((dayNumber % DAILY_WISDOM.length) + DAILY_WISDOM.length) % DAILY_WISDOM.length;
     }
 
     function getCurrentMotivation() {
       const baseIdx = getDailyMotivationIndex();
-      const idx = (baseIdx + motivationOffset) % DAILY_MOTIVATIONS.length;
+      const idx = (baseIdx + motivationOffset) % DAILY_WISDOM.length;
+      const item = DAILY_WISDOM[idx];
       return {
-        text: DAILY_MOTIVATIONS[idx],
+        text: item.text,
+        author: item.author,
         isTodayDefault: motivationOffset === 0
       };
     }
@@ -18088,16 +18098,17 @@
       const m = getCurrentMotivation();
       const todayLabel = new Date().toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' });
       return `
-        <section class="motivation-card" aria-label="Dagens motivasjon">
+        <section class="motivation-card" aria-label="Dagens visdomsord">
           <div class="motivation-body">
             <div class="motivation-label">
-              <span>🩺 Dagens motivasjon</span>
-              <span style="font-weight:500; opacity:0.8;">· ${m.isTodayDefault ? esc(todayLabel) : 'Ekstra boost ✨'}</span>
+              <span>✨ Dagens visdomsord</span>
+              <span style="font-weight:500; opacity:0.8;">· ${m.isTodayDefault ? esc(todayLabel) : 'Nytt sitat'}</span>
             </div>
             <div class="motivation-quote" id="motivationQuoteText">${esc(m.text)}</div>
+            <div class="motivation-author" id="motivationAuthorText">— ${esc(m.author)}</div>
           </div>
           <div class="motivation-actions">
-            <button class="btn btn-secondary btn-sm" id="btnNextMotivation" title="Få et nytt motivasjonsmoment">🎲 Ny motivasjon</button>
+            <button class="btn btn-secondary btn-sm" id="btnNextMotivation" title="Vis et nytt visdomsord">🎲 Nytt visdomsord</button>
           </div>
         </section>
       `;
@@ -18107,14 +18118,16 @@
       const btn = document.getElementById('btnNextMotivation');
       if (!btn) return;
       btn.addEventListener('click', () => {
-        motivationOffset = (motivationOffset + 1) % DAILY_MOTIVATIONS.length;
+        motivationOffset = (motivationOffset + 1) % DAILY_WISDOM.length;
         const m = getCurrentMotivation();
         const quoteEl = document.getElementById('motivationQuoteText');
         if (quoteEl) quoteEl.textContent = m.text;
+        const authorEl = document.getElementById('motivationAuthorText');
+        if (authorEl) authorEl.textContent = '— ' + m.author;
         const labelSpan = btn.closest('.motivation-card')?.querySelector('.motivation-label span:last-child');
         if (labelSpan) {
           const todayLabel = new Date().toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' });
-          labelSpan.textContent = '· ' + (m.isTodayDefault ? todayLabel : 'Ekstra boost ✨');
+          labelSpan.textContent = '· ' + (m.isTodayDefault ? todayLabel : 'Nytt sitat');
         }
       });
     }
