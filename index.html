@@ -1726,63 +1726,6 @@
       padding: 0.42rem 0.72rem;
       font-size: 0.82rem;
     }
-
-    /* ==========================================================================
-       DAGENS MOTIVASJON
-       ========================================================================== */
-    .motivation-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-      padding: 0.95rem 1.2rem;
-      background: linear-gradient(135deg, #ffffff 0%, #fff5f5 100%);
-      border: 1px solid var(--accent-border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .motivation-body {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .motivation-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      margin-bottom: 0.28rem;
-    }
-
-    .motivation-quote {
-      font-size: 0.99rem;
-      font-weight: 500;
-      font-style: italic;
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .motivation-author {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-    }
-
-    .motivation-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-shrink: 0;
-    }
   </style>
 </head>
 <body>
@@ -18037,101 +17980,6 @@
       }
     }
 
-    const DAILY_WISDOM = [
-      { text: '«Ingenting i livet er å frykte, det er bare å forstå. Nå er tiden inne for å forstå mer, slik at vi kan frykte mindre.»', author: 'Marie Curie' },
-      { text: '«Den gode legen behandler sykdommen; den store legen behandler pasienten som har sykdommen.»', author: 'William Osler' },
-      { text: '«Utdanning er det mektigste våpenet du kan bruke for å forandre verden.»', author: 'Nelson Mandela' },
-      { text: '«Lær som om du skulle leve evig, lev som om du skulle dø i morgen.»', author: 'Mahatma Gandhi' },
-      { text: '«Mørke kan ikke drive ut mørke; bare lys kan gjøre det. Hat kan ikke drive ut hat; bare kjærlighet kan gjøre det.»', author: 'Martin Luther King Jr.' },
-      { text: '«Det virker alltid umulig helt til det er gjort.»', author: 'Nelson Mandela' },
-      { text: '«Vær den forandringen du ønsker å se i verden.»', author: 'Mahatma Gandhi' },
-      { text: '«Den største æren i livet ligger ikke i aldri å falle, men i å reise seg hver gang vi faller.»', author: 'Nelson Mandela' },
-      { text: '«Styrke kommer ikke fra fysisk kapasitet. Den kommer fra en ukuelig vilje.»', author: 'Mahatma Gandhi' },
-      { text: '«Hvor legekunst elskes, der er også kjærlighet til menneskeheten.»', author: 'Hippokrates' },
-      { text: '«Mennesker vil glemme hva du sa, mennesker vil glemme hva du gjorde, men mennesker vil aldri glemme hvordan du fikk dem til å føle seg.»', author: 'Maya Angelou' },
-      { text: '«Det er ikke fordi ting er vanskelige at vi ikke tør; det er fordi vi ikke tør at de er vanskelige.»', author: 'Seneca' },
-      { text: '«Midt i enhver vanskelighet ligger det en mulighet.»', author: 'Albert Einstein' },
-      { text: '«Vi er det vi gjentatte ganger gjør. Kvalitet er derfor ikke en handling, men en vane.»', author: 'Aristoteles' },
-      { text: '«Suksess er ikke endelig, fiasko er ikke fatal: det er motet til å fortsette som teller.»', author: 'Winston Churchill' },
-      { text: '«Fremtiden tilhører dem som tror på skjønnheten i sine drømmer.»', author: 'Eleanor Roosevelt' },
-      { text: '«Det spiller ingen rolle hvor sakte du går, så lenge du ikke stopper.»', author: 'Konfucius' },
-      { text: '«Tilfeldigheten favoriserer bare det forberedte sinn.»', author: 'Louis Pasteur' },
-      { text: '«Mellom stimulus og respons finnes et rom. I det rommet ligger vår frihet til å velge vår respons.»', author: 'Viktor E. Frankl' },
-      { text: '«Du har makt over ditt eget sinn – ikke over ytre hendelser. Innse dette, og du vil finne styrke.»', author: 'Marcus Aurelius' },
-      { text: '«Ett barn, én lærer, én bok og én penn kan forandre verden.»', author: 'Malala Yousafzai' },
-      { text: '«Det vanskelige tar litt tid; det umulige tar bare litt lengre tid.»', author: 'Fridtjof Nansen' },
-      { text: '«Livet må forstås baklengs, men det må leves forlengs.»', author: 'Søren Kierkegaard' },
-      { text: '«Jeg har aldri tapt. Enten vinner jeg, eller så lærer jeg.»', author: 'Nelson Mandela' },
-      { text: '«Den beste måten å finne deg selv på, er å miste deg selv i tjeneste for andre.»', author: 'Mahatma Gandhi' },
-      { text: '«Å gi barna kjærlighet, mer kjærlighet og enda mer kjærlighet – så kommer fornuften av seg selv.»', author: 'Astrid Lindgren' },
-      { text: '«Gjør det lille gode der du er; det er disse små bitene av godhet satt sammen som overvelder verden.»', author: 'Desmond Tutu' },
-      { text: '«Lykke er ikke noe ferdiglaget. Den kommer fra dine egne handlinger.»', author: 'Dalai Lama' },
-      { text: '«Visdom begynner i undring.»', author: 'Sokrates' },
-      { text: '«Hold ansiktet alltid mot solskinnet – så faller skyggene bak deg.»', author: 'Walt Whitman' },
-      { text: '«Det viktigste i livet er ikke å overvinne andre, men å overvinne seg selv.»', author: 'Platon' },
-      { text: '«Alene kan vi gjøre så lite; sammen kan vi gjøre så mye.»', author: 'Helen Keller' },
-      { text: '«Begynn der du er. Bruk det du har. Gjør det du kan.»', author: 'Arthur Ashe' },
-      { text: '«Jeg tilskriver min suksess dette: Jeg ga aldri og tok aldri imot en unnskyldning.»', author: 'Florence Nightingale' },
-      { text: '«Man kan ikke oppdage nye hav uten å ha mot til å miste kysten av syne.»', author: 'André Gide' }
-    ];
-
-    let motivationOffset = 0;
-
-    function getDailyMotivationIndex() {
-      const now = new Date();
-      const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-      return ((dayNumber % DAILY_WISDOM.length) + DAILY_WISDOM.length) % DAILY_WISDOM.length;
-    }
-
-    function getCurrentMotivation() {
-      const baseIdx = getDailyMotivationIndex();
-      const idx = (baseIdx + motivationOffset) % DAILY_WISDOM.length;
-      const item = DAILY_WISDOM[idx];
-      return {
-        text: item.text,
-        author: item.author,
-        isTodayDefault: motivationOffset === 0
-      };
-    }
-
-    function renderMotivationHtml() {
-      const m = getCurrentMotivation();
-      const todayLabel = new Date().toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' });
-      return `
-        <section class="motivation-card" aria-label="Dagens visdomsord">
-          <div class="motivation-body">
-            <div class="motivation-label">
-              <span>✨ Dagens visdomsord</span>
-              <span style="font-weight:500; opacity:0.8;">· ${m.isTodayDefault ? esc(todayLabel) : 'Nytt sitat'}</span>
-            </div>
-            <div class="motivation-quote" id="motivationQuoteText">${esc(m.text)}</div>
-            <div class="motivation-author" id="motivationAuthorText">— ${esc(m.author)}</div>
-          </div>
-          <div class="motivation-actions">
-            <button class="btn btn-secondary btn-sm" id="btnNextMotivation" title="Vis et nytt visdomsord">🎲 Nytt visdomsord</button>
-          </div>
-        </section>
-      `;
-    }
-
-    function bindMotivationEvents() {
-      const btn = document.getElementById('btnNextMotivation');
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        motivationOffset = (motivationOffset + 1) % DAILY_WISDOM.length;
-        const m = getCurrentMotivation();
-        const quoteEl = document.getElementById('motivationQuoteText');
-        if (quoteEl) quoteEl.textContent = m.text;
-        const authorEl = document.getElementById('motivationAuthorText');
-        if (authorEl) authorEl.textContent = '— ' + m.author;
-        const labelSpan = btn.closest('.motivation-card')?.querySelector('.motivation-label span:last-child');
-        if (labelSpan) {
-          const todayLabel = new Date().toLocaleDateString('nb-NO', { day: 'numeric', month: 'long' });
-          labelSpan.textContent = '· ' + (m.isTodayDefault ? todayLabel : 'Nytt sitat');
-        }
-      });
-    }
-
     function renderLanding() {
       const cardsHtml = SEMESTER_ORDER.map(semId => {
         const sem = SEMESTERS[semId];
@@ -18182,7 +18030,6 @@
             <h1 class="landing-title">Velg semester</h1>
             <p class="landing-sub">Hvert semester har sin egen oppgavebank, sine egne notater og sin egen progresjon.</p>
           </div>
-          ${renderMotivationHtml()}
           <div class="semester-grid">
             ${cardsHtml}
           </div>
@@ -18191,7 +18038,6 @@
     }
 
     function bindLandingEvents() {
-      bindMotivationEvents();
       document.querySelectorAll('[data-select-sem]').forEach(btn => {
         btn.addEventListener('click', () => {
           selectSemester(btn.dataset.selectSem, 'home');
@@ -18338,7 +18184,6 @@
 
       return `
         ${semesterBarHtml}
-        ${renderMotivationHtml()}
         ${examCountdownHtml}
         ${resumeHtml}
 
@@ -18444,7 +18289,6 @@
     }
 
     function bindHomeEvents() {
-      bindMotivationEvents();
       document.getElementById('btnSwitchSemester')?.addEventListener('click', () => {
         ui.view = 'landing';
         render();
