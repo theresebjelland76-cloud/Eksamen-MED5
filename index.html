@@ -17295,7 +17295,7 @@
       onlyNew: false,
       onlyLow: false,
       onlyFlagged: false,
-      trafficFilter: 'all',  // 'all' | 'red' | 'yellow' | 'green'
+      trafficFilter: { red: false, yellow: false, green: false },
       smartRepetition: false,
       hideMcqOptions: false,
       examMode: false,
@@ -17517,7 +17517,7 @@
         ui.onlyNew = false;
         ui.onlyLow = false;
         ui.onlyFlagged = false;
-        ui.trafficFilter = 'all';
+        ui.trafficFilter = { red: false, yellow: false, green: false };
         ui.smartRepetition = false;
         ui.editingTaskId = null;
         ui.topicManageSearch = '';
@@ -17758,7 +17758,10 @@
         if (ui.onlyNew && prog && prog.attempts > 0) return false;
         if (ui.onlyLow && (!prog || !prog.attempts || prog.lastPct >= 70)) return false;
         if (ui.onlyFlagged && !state.flags[task.id]) return false;
-        if (ui.trafficFilter !== 'all' && (state.trafficLights || {})[task.id] !== ui.trafficFilter) return false;
+        if (ui.trafficFilter.red || ui.trafficFilter.yellow || ui.trafficFilter.green) {
+          const tl = (state.trafficLights || {})[task.id];
+          if (!tl || !ui.trafficFilter[tl]) return false;
+        }
 
         return true;
       });
@@ -18042,6 +18045,17 @@
         const c = tlMap[t.id];
         if (c === 'red' || c === 'yellow' || c === 'green') tlCounts[c]++;
       });
+      const tlAnyActive = !!(ui.trafficFilter.red || ui.trafficFilter.yellow || ui.trafficFilter.green);
+      const tlActiveLabels = [
+        ui.trafficFilter.red ? 'røde' : null,
+        ui.trafficFilter.yellow ? 'gule' : null,
+        ui.trafficFilter.green ? 'grønne' : null
+      ].filter(Boolean);
+      const tlStatusText = !tlAnyActive
+        ? 'Alle farger'
+        : (tlActiveLabels.length === 1
+          ? `Kun ${tlActiveLabels[0]}`
+          : tlActiveLabels.map((l, i) => i === 0 ? l[0].toUpperCase() + l.slice(1) : l).join(' + '));
 
       const semesterBarHtml = `
         ${sem.id === 'MED5' ? '<div class="xmas-banner"><span class="xmas-banner-icons" aria-hidden="true">✨</span><span class="xmas-banner-title">Snart juleferie!</span><span class="xmas-banner-icons" aria-hidden="true">✨</span></div>' : ''}
@@ -18229,13 +18243,13 @@
                 <div class="tl-filter-card">
                   <div class="tl-filter-header">
                     <span>Trafikklys</span>
-                    <span class="toggle-sub">${ui.trafficFilter === 'all' ? 'Alle farger' : (ui.trafficFilter === 'red' ? 'Kun røde' : ui.trafficFilter === 'yellow' ? 'Kun gule' : 'Kun grønne')}</span>
+                    <span class="toggle-sub">${tlStatusText}</span>
                   </div>
                   <div class="tl-filter-pills" role="group" aria-label="Filtrer etter trafikklys">
-                    <button type="button" class="tl-filter-btn ${ui.trafficFilter === 'all' ? 'active' : ''}" data-traffic-filter="all">Alle</button>
-                    <button type="button" class="tl-filter-btn tl-opt-red ${ui.trafficFilter === 'red' ? 'active' : ''}" data-traffic-filter="red"><span class="tl-mini-dot tl-red"></span>Røde (${tlCounts.red})</button>
-                    <button type="button" class="tl-filter-btn tl-opt-yellow ${ui.trafficFilter === 'yellow' ? 'active' : ''}" data-traffic-filter="yellow"><span class="tl-mini-dot tl-yellow"></span>Gule (${tlCounts.yellow})</button>
-                    <button type="button" class="tl-filter-btn tl-opt-green ${ui.trafficFilter === 'green' ? 'active' : ''}" data-traffic-filter="green"><span class="tl-mini-dot tl-green"></span>Grønne (${tlCounts.green})</button>
+                    <button type="button" class="tl-filter-btn ${!tlAnyActive ? 'active' : ''}" data-traffic-filter="all">Alle</button>
+                    <button type="button" class="tl-filter-btn tl-opt-red ${ui.trafficFilter.red ? 'active' : ''}" data-traffic-filter="red"><span class="tl-mini-dot tl-red"></span>Røde (${tlCounts.red})</button>
+                    <button type="button" class="tl-filter-btn tl-opt-yellow ${ui.trafficFilter.yellow ? 'active' : ''}" data-traffic-filter="yellow"><span class="tl-mini-dot tl-yellow"></span>Gule (${tlCounts.yellow})</button>
+                    <button type="button" class="tl-filter-btn tl-opt-green ${ui.trafficFilter.green ? 'active' : ''}" data-traffic-filter="green"><span class="tl-mini-dot tl-green"></span>Grønne (${tlCounts.green})</button>
                   </div>
                 </div>
                 <label class="toggle-row">
@@ -18431,7 +18445,11 @@
       document.querySelectorAll('[data-traffic-filter]').forEach(btn => {
         btn.addEventListener('click', () => {
           const val = btn.dataset.trafficFilter;
-          ui.trafficFilter = (val !== 'all' && ui.trafficFilter === val) ? 'all' : val;
+          if (val === 'all') {
+            ui.trafficFilter = { red: false, yellow: false, green: false };
+          } else {
+            ui.trafficFilter[val] = !ui.trafficFilter[val];
+          }
           render();
         });
       });
