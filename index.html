@@ -1726,6 +1726,151 @@
       padding: 0.42rem 0.72rem;
       font-size: 0.82rem;
     }
+
+    /* Trafikklys i oppgavevisning */
+    .traffic-light-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.55rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tl-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s ease, opacity 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .tl-dot:hover {
+      transform: scale(1.14);
+      opacity: 1 !important;
+    }
+
+    .tl-dot.tl-red {
+      background: #fca5a5;
+      border-color: #ef4444;
+    }
+    .tl-dot.tl-yellow {
+      background: #fde68a;
+      border-color: #eab308;
+    }
+    .tl-dot.tl-green {
+      background: #86efac;
+      border-color: #22c55e;
+    }
+
+    .traffic-light-pill.has-selection .tl-dot:not(.active) {
+      opacity: 0.38;
+    }
+
+    .tl-dot.tl-red.active {
+      background: #dc2626;
+      border-color: #991b1b;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.24);
+    }
+    .tl-dot.tl-yellow.active {
+      background: #eab308;
+      border-color: #a16207;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.28);
+    }
+    .tl-dot.tl-green.active {
+      background: #16a34a;
+      border-color: #166534;
+      transform: scale(1.14);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.24);
+    }
+
+    /* Trafikklys-filter i filtermenyen */
+    .tl-filter-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 0.65rem 0.78rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .tl-filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tl-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tl-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tl-filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tl-filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tl-filter-btn.tl-opt-red.active {
+      background: #fef2f2;
+      border-color: #dc2626;
+      color: #b91c1c;
+    }
+
+    .tl-filter-btn.tl-opt-yellow.active {
+      background: #fefce8;
+      border-color: #ca8a04;
+      color: #a16207;
+    }
+
+    .tl-filter-btn.tl-opt-green.active {
+      background: #f0fdf4;
+      border-color: #16a34a;
+      color: #15803d;
+    }
+
+    .tl-mini-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .tl-mini-dot.tl-red { background: #dc2626; }
+    .tl-mini-dot.tl-yellow { background: #eab308; }
+    .tl-mini-dot.tl-green { background: #16a34a; }
   </style>
 </head>
 <body>
@@ -17130,6 +17275,7 @@
         tasks: sem.defaultTasks.map((t, idx) => normalizeTask(JSON.parse(JSON.stringify(t)), idx)),
         progress: {},        // { [taskId]: { attempts, lastScore, maxPoints, lastPct, bestPct, lastPracticed, history: [] } }
         flags: {},           // { [taskId]: true }
+        trafficLights: {},   // { [taskId]: 'red' | 'yellow' | 'green' }
         notes: {},           // { [taskId]: "..." }
         customStructure: {}, // { [category]: [topic1, ...] }
         activeSession: null  // Lagres automatisk under øving for "Fortsett der du slapp"
@@ -17149,6 +17295,7 @@
       onlyNew: false,
       onlyLow: false,
       onlyFlagged: false,
+      trafficFilter: 'all',  // 'all' | 'red' | 'yellow' | 'green'
       smartRepetition: false,
       hideMcqOptions: false,
       examMode: false,
@@ -17250,6 +17397,7 @@
           tasks: parsed.tasks.map(normalizeTask),
           progress: parsed.progress || {},
           flags: parsed.flags || {},
+          trafficLights: parsed.trafficLights || {},
           notes: parsed.notes || {},
           customStructure: parsed.customStructure || {},
           activeSession: parsed.activeSession || null
@@ -17271,6 +17419,10 @@
                 if (loaded.flags[oldId] && !loaded.flags[newId]) {
                   loaded.flags[newId] = loaded.flags[oldId];
                   delete loaded.flags[oldId];
+                }
+                if (loaded.trafficLights[oldId] && !loaded.trafficLights[newId]) {
+                  loaded.trafficLights[newId] = loaded.trafficLights[oldId];
+                  delete loaded.trafficLights[oldId];
                 }
                 if (loaded.notes[oldId] && !loaded.notes[newId]) {
                   loaded.notes[newId] = loaded.notes[oldId];
@@ -17365,6 +17517,7 @@
         ui.onlyNew = false;
         ui.onlyLow = false;
         ui.onlyFlagged = false;
+        ui.trafficFilter = 'all';
         ui.smartRepetition = false;
         ui.editingTaskId = null;
         ui.topicManageSearch = '';
@@ -17539,12 +17692,22 @@
     function getSmartPriority(task) {
       const prog = state.progress[task.id];
       const isFlagged = !!state.flags[task.id];
+      const tl = (state.trafficLights || {})[task.id];
       let score = 0;
       const reasons = [];
 
       if (prog && prog.lastPct < 70) {
         score += 100 + (70 - prog.lastPct);
         reasons.push('Lav score');
+      }
+      if (tl === 'red') {
+        score += 90;
+        reasons.push('🔴 Rød');
+      } else if (tl === 'yellow') {
+        score += 55;
+        reasons.push('🟡 Gul');
+      } else if (tl === 'green') {
+        score -= 25;
       }
       if (isFlagged) {
         score += 75;
@@ -17595,6 +17758,7 @@
         if (ui.onlyNew && prog && prog.attempts > 0) return false;
         if (ui.onlyLow && (!prog || !prog.attempts || prog.lastPct >= 70)) return false;
         if (ui.onlyFlagged && !state.flags[task.id]) return false;
+        if (ui.trafficFilter !== 'all' && (state.trafficLights || {})[task.id] !== ui.trafficFilter) return false;
 
         return true;
       });
@@ -17872,6 +18036,12 @@
       const sem = getCurrentSemester();
       const structure = getStructure();
       const filtered = getFilteredTasks();
+      const tlMap = state.trafficLights || {};
+      const tlCounts = { red: 0, yellow: 0, green: 0 };
+      state.tasks.forEach(t => {
+        const c = tlMap[t.id];
+        if (c === 'red' || c === 'yellow' || c === 'green') tlCounts[c]++;
+      });
 
       const semesterBarHtml = `
         ${sem.id === 'MED5' ? '<div class="xmas-banner"><span class="xmas-banner-icons" aria-hidden="true">✨</span><span class="xmas-banner-title">Snart juleferie!</span><span class="xmas-banner-icons" aria-hidden="true">✨</span></div>' : ''}
@@ -18056,6 +18226,18 @@
                   <span class="toggle-text">Bare flaggede oppgaver 🚩</span>
                   <span class="switch"><input type="checkbox" id="togOnlyFlagged" ${ui.onlyFlagged ? 'checked' : ''}><span class="slider"></span></span>
                 </label>
+                <div class="tl-filter-card">
+                  <div class="tl-filter-header">
+                    <span>Trafikklys</span>
+                    <span class="toggle-sub">${ui.trafficFilter === 'all' ? 'Alle farger' : (ui.trafficFilter === 'red' ? 'Kun røde' : ui.trafficFilter === 'yellow' ? 'Kun gule' : 'Kun grønne')}</span>
+                  </div>
+                  <div class="tl-filter-pills" role="group" aria-label="Filtrer etter trafikklys">
+                    <button type="button" class="tl-filter-btn ${ui.trafficFilter === 'all' ? 'active' : ''}" data-traffic-filter="all">Alle</button>
+                    <button type="button" class="tl-filter-btn tl-opt-red ${ui.trafficFilter === 'red' ? 'active' : ''}" data-traffic-filter="red"><span class="tl-mini-dot tl-red"></span>Røde (${tlCounts.red})</button>
+                    <button type="button" class="tl-filter-btn tl-opt-yellow ${ui.trafficFilter === 'yellow' ? 'active' : ''}" data-traffic-filter="yellow"><span class="tl-mini-dot tl-yellow"></span>Gule (${tlCounts.yellow})</button>
+                    <button type="button" class="tl-filter-btn tl-opt-green ${ui.trafficFilter === 'green' ? 'active' : ''}" data-traffic-filter="green"><span class="tl-mini-dot tl-green"></span>Grønne (${tlCounts.green})</button>
+                  </div>
+                </div>
                 <label class="toggle-row">
                   <span class="toggle-text">Smart repetisjon ✨ <span class="toggle-sub">Prioriterer lav score, flagg og lenge siden</span></span>
                   <span class="switch"><input type="checkbox" id="togSmart" ${ui.smartRepetition ? 'checked' : ''}><span class="slider"></span></span>
@@ -18246,6 +18428,13 @@
       document.getElementById('togOnlyNew')?.addEventListener('change', e => { ui.onlyNew = e.target.checked; render(); });
       document.getElementById('togOnlyLow')?.addEventListener('change', e => { ui.onlyLow = e.target.checked; render(); });
       document.getElementById('togOnlyFlagged')?.addEventListener('change', e => { ui.onlyFlagged = e.target.checked; render(); });
+      document.querySelectorAll('[data-traffic-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.trafficFilter;
+          ui.trafficFilter = (val !== 'all' && ui.trafficFilter === val) ? 'all' : val;
+          render();
+        });
+      });
       document.getElementById('togSmart')?.addEventListener('change', e => { ui.smartRepetition = e.target.checked; render(); });
       document.getElementById('togHideMcq')?.addEventListener('change', e => { ui.hideMcqOptions = e.target.checked; render(); });
       document.getElementById('togExam')?.addEventListener('change', e => { ui.examMode = e.target.checked; render(); });
@@ -18317,6 +18506,7 @@
 
       const resp = s.responses[task.id] || {};
       const isFlagged = !!state.flags[task.id];
+      const tlColor = (state.trafficLights || {})[task.id] || '';
       const note = state.notes[task.id] || '';
       const pctProgress = Math.round(((s.currentIndex + 1) / s.taskIds.length) * 100);
       const smartInfo = s.smartRepetition ? getSmartPriority(task) : null;
@@ -18431,6 +18621,11 @@
           </div>
           <div class="flex-row">
             ${smartInfo && smartInfo.reason ? `<span class="badge badge-purple">✨ ${esc(smartInfo.reason)}</span>` : ''}
+            <div class="traffic-light-pill ${tlColor ? 'has-selection' : ''}" role="group" aria-label="Trafikklys-markering">
+              <button type="button" class="tl-dot tl-red ${tlColor === 'red' ? 'active' : ''}" data-set-tl="red" title="Rød – må øves mer" aria-label="Marker som rød" aria-pressed="${tlColor === 'red'}"></button>
+              <button type="button" class="tl-dot tl-yellow ${tlColor === 'yellow' ? 'active' : ''}" data-set-tl="yellow" title="Gul – usikker / halvveis" aria-label="Marker som gul" aria-pressed="${tlColor === 'yellow'}"></button>
+              <button type="button" class="tl-dot tl-green ${tlColor === 'green' ? 'active' : ''}" data-set-tl="green" title="Grønn – kan denne godt" aria-label="Marker som grønn" aria-pressed="${tlColor === 'green'}"></button>
+            </div>
             <button class="btn btn-secondary btn-sm flag-btn ${isFlagged ? 'flagged' : ''}" id="btnToggleFlag">
               ${isFlagged ? '🚩 Flagget' : '⚑ Flagg'}
             </button>
@@ -18757,6 +18952,17 @@
         else state.flags[task.id] = true;
         saveState();
         render();
+      });
+
+      document.querySelectorAll('[data-set-tl]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const color = btn.dataset.setTl;
+          if (!state.trafficLights) state.trafficLights = {};
+          if (state.trafficLights[task.id] === color) delete state.trafficLights[task.id];
+          else state.trafficLights[task.id] = color;
+          saveState();
+          render();
+        });
       });
 
       // Eget notat (autolagres)
@@ -19733,6 +19939,7 @@
               tasks: rawTasks.map(normalizeTask),
               progress: normalizedProgress,
               flags: parsed.flags || {},
+              trafficLights: parsed.trafficLights || {},
               notes: parsed.notes || {},
               customStructure: parsed.customStructure || {},
               activeSession: parsed.activeSession || null
