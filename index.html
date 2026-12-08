@@ -1871,6 +1871,199 @@
     .tl-mini-dot.tl-red { background: #dc2626; }
     .tl-mini-dot.tl-yellow { background: #eab308; }
     .tl-mini-dot.tl-green { background: #16a34a; }
+
+    /* Interaktivt FOSKE-vurderingsskjema (sjekklistetabell) */
+    .cl-wrapper {
+      margin-top: 0.75rem;
+    }
+
+    .cl-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cl-heading {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .cl-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .cl-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.87rem;
+    }
+
+    .cl-table th,
+    .cl-table td {
+      border: 1px solid var(--border-strong);
+      vertical-align: middle;
+    }
+
+    .cl-table thead th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      padding: 0.65rem 0.6rem;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .cl-table thead th.cl-col-num {
+      width: 40px;
+    }
+
+    .cl-table thead th.cl-col-item {
+      text-align: left;
+      padding-left: 0.8rem;
+    }
+
+    .cl-table thead th.cl-col-score {
+      width: 132px;
+    }
+
+    .cl-pts-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 0.12rem;
+    }
+
+    .cl-num-cell {
+      text-align: center;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0.55rem 0.4rem;
+      background: var(--surface-subtle);
+    }
+
+    .cl-item-cell {
+      padding: 0.6rem 0.8rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .cl-item-title {
+      font-weight: 600;
+    }
+
+    .cl-item-bullets {
+      margin: 0.28rem 0 0 1.1rem;
+      padding: 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .cl-item-bullets li {
+      margin-bottom: 0.12rem;
+    }
+
+    .cl-score-cell {
+      padding: 0;
+      height: 1px;
+    }
+
+    .cl-cell-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.5rem 0.55rem;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.13s ease, color 0.13s ease, box-shadow 0.13s ease;
+    }
+
+    .cl-cell-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    .cl-cell-btn.selected-0 {
+      background: #fee2e2;
+      color: #991b1b;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px #dc2626;
+    }
+
+    .cl-cell-btn.selected-1 {
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px #d97706;
+    }
+
+    .cl-cell-btn.selected-2 {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px #16a34a;
+    }
+
+    .cl-cell-btn:disabled {
+      cursor: default;
+    }
+
+    .cl-cell-na {
+      background: repeating-linear-gradient(
+        -45deg,
+        #e5e7eb,
+        #e5e7eb 6px,
+        #f3f4f6 6px,
+        #f3f4f6 12px
+      );
+      min-height: 52px;
+    }
+
+    .cl-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .cl-score-readout {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .cl-score-big {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -2017,6 +2210,18 @@
       ],
       "Samfunnsmedisin": [
         "Samfunnsmedisin"
+      ],
+      "FOSKE - vurderingsskjema": [
+        "Anamnese ved diaré",
+        "Anamnese ved hosting",
+        "Blodtrykksmåling",
+        "EKG",
+        "Hjerteanamnese",
+        "Hjerteundersøkelse",
+        "Lungeanamnese",
+        "Lungeundersøkelse",
+        "Sosialtemplaten",
+        "Spirometri"
       ]
     };
 
@@ -15046,6 +15251,1202 @@
           }
         ],
         "correct": "B"
+      },
+      {
+        "id": "foske-skjema-diare",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Anamnese ved diaré",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Anamnese ved diaré",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse på pasienten, introdusere seg selv og bekrefte identitet",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Pasientsentrert åpning med åpent spørsmål og aktiv lytting",
+            "bullets": [
+              "Lar pasienten fortelle med egne ord uten tidlig avbrytelse"
+            ],
+            "opt0": "Kun lukkede spørsmål",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Balansert bruk av åpne og lukkede spørsmål gjennom samtalen",
+            "bullets": [],
+            "opt0": "Avhørspreg / ustrukturert",
+            "opt1": "Delvis",
+            "opt2": "God balanse"
+          },
+          {
+            "item": "Varighet, forløp og frekvens",
+            "bullets": [
+              "Skiller akutt (≤ 14 dager) vs. kronisk (> 4 uker) og forløp",
+              "Antall tømminger i døgnet (dag vs. natt)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Fullstendig"
+          },
+          {
+            "item": "Avføringskarakteristikk og patologiske trekk",
+            "bullets": [
+              "Konsistens (vanntynn / grøtet / vekslende – Bristol)",
+              "Blod (friskt rødt eller melena), slim/puss, fett/steatorré, urge/tenesmer"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Spør om 1–2 trekk",
+            "opt2": "Minst 3 trekk inkl. blod"
+          },
+          {
+            "item": "Alarmsymptomer (røde flagg)",
+            "bullets": [
+              "Nattlig diaré, feber, utilsiktet vekttap, progredierende magesmerter"
+            ],
+            "opt0": "Ingen",
+            "opt1": "Kun 1–2",
+            "opt2": "Minst 3 av 4"
+          },
+          {
+            "item": "Tegn til dehydrering og allmennpåvirkning",
+            "bullets": [
+              "Kvalme/oppkast, væskeinntak, svimmelhet, urinmengde/mørk urin"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Smitte, reise og nylig antibiotikabruk",
+            "bullets": [
+              "Utenlandsreise, andre syke i omgivelser, mistenkelig mat/drikke",
+              "Antibiotikakur siste 2–3 måneder (C. difficile)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun 1–2 punkter",
+            "opt2": "Minst 3 inkl. reise/antibiotika"
+          },
+          {
+            "item": "Medisiner, kosthold og tidligere sykdom/kirurgi",
+            "bullets": [
+              "Nye/faste medisiner (metformin, NSAIDs, PPI, laksantia)",
+              "Kostsammenheng (laktose, gluten, FODMAPs) og tidligere tarmsykdom/operasjoner"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Godt kartlagt"
+          },
+          {
+            "item": "Hereditet og yrke / sosialt",
+            "bullets": [
+              "IBD, kolorektal kreft eller cøliaki i familien",
+              "Yrke – særlig matservering eller helsevesen (smittevern)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun én av delene",
+            "opt2": "Begge kartlagt"
+          },
+          {
+            "item": "Pasientens tanker/bekymringer (FIFE) og kort oppsummering",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kollegial rapport til sensor",
+            "bullets": [
+              "Relevant, kort, konsis og strukturert med tentativ vurdering og videre plan"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Ustrukturert",
+            "opt2": "Strukturert og relevant"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-hosting",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Anamnese ved hosting",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Anamnese ved hosting",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse på pasienten, introdusere seg selv og bekrefte identitet",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Pasientsentrert åpning med åpent spørsmål og aktiv lytting",
+            "bullets": [
+              "Stimulerer pasienten til å fortelle med egne ord i starten"
+            ],
+            "opt0": "Kun lukkede spørsmål",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Adekvat og balansert bruk av åpne og lukkede spørsmål",
+            "bullets": [],
+            "opt0": "Ustrukturert",
+            "opt1": null,
+            "opt2": "God balanse"
+          },
+          {
+            "item": "Varighet, debut og forløp",
+            "bullets": [
+              "Startet etter luftveisinfeksjon? Endring over tid?",
+              "Skiller akutt (< 3 uker), subakutt (3–8 uker) og kronisk (> 8 uker)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Fullstendig"
+          },
+          {
+            "item": "Karakter og oppspytt (ekspektorat)",
+            "bullets": [
+              "Tørr irritasjonshoste vs. produktiv hoste",
+              "Ved slim: mengde, farge og tidspunkt (f.eks. morgenhoste)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun tørr/produktiv",
+            "opt2": "Grundig kartlagt"
+          },
+          {
+            "item": "Døgnvariasjon og utløsende/lindrende faktorer",
+            "bullets": [
+              "Natt/tidlig morgen, liggende stilling, kulde, anstrengelse, allergener, jobb vs. friperioder"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Alarmsymptomer (røde flagg)",
+            "bullets": [
+              "Hemoptyse (blodig oppspytt), vekttap, nattesvette, feber, heshet > 3 uker, brystsmerter"
+            ],
+            "opt0": "Ingen",
+            "opt1": "1–2 punkter",
+            "opt2": "Minst 3 inkl. hemoptyse"
+          },
+          {
+            "item": "Screening mot hovedårsaker til kronisk hoste",
+            "bullets": [
+              "Astma (piping/dyspné), øvre luftveier (postnasal drypp/rhinitt)",
+              "GERD (halsbrann/sure oppstøt), hjertesvikt (ortopné/ankelødem)"
+            ],
+            "opt0": "Ingen",
+            "opt1": "1–2 områder",
+            "opt2": "Minst 3 områder"
+          },
+          {
+            "item": "Medikamenter – spesielt ACE-hemmer (og betablokker)",
+            "bullets": [
+              "Kartlegger faste medisiner og fanger opp blodtrykksmedisin / ACE-hemmer som mulig årsak"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Spør kun generelt",
+            "opt2": "Målrettet kartlagt"
+          },
+          {
+            "item": "Røykeanamnese (pakkeår), yrke/miljø og tidligere sykdommer",
+            "bullets": [
+              "Røyk/vaping (mengde og år), støv/kjemikalier/allergi, tidligere lungesykdom og hereditet"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Godt kartlagt"
+          },
+          {
+            "item": "Pasientens tanker/bekymringer og kort oppsummering",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kollegial rapport til sensor",
+            "bullets": [
+              "Kort, konsis og strukturert med nøkkelfunn, røde flagg, differensialdiagnoser og videre plan"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Ustrukturert",
+            "opt2": "Strukturert og relevant"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-blodtrykk",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Blodtrykksmåling",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Måling av kontorblodtrykk (sittende)",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse på pasienten, presentere seg og forklare undersøkelsen",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Avklarer forutsetninger før måling",
+            "bullets": [
+              "Hvile ca. 5 minutter i rolig rom",
+              "Ingen kaffe/nikotin/trening siste 30 min, ikke full blære"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun 1 punkt",
+            "opt2": "Minst 2–3 punkter"
+          },
+          {
+            "item": "Korrekt sittestilling og armplassering",
+            "bullets": [
+              "Ryggstøtte, begge føtter flatt i gulvet (ikke i kors)",
+              "Bar/ikke-strammende overarm, støttet arm i hjertehøyde, pasienten snakker ikke"
+            ],
+            "opt0": "Feil",
+            "opt1": "Delvis riktig",
+            "opt2": "Korrekt"
+          },
+          {
+            "item": "Valg av riktig mansjettstørrelse",
+            "bullets": [
+              "Blæren dekker ca. 80 % av overarmens omkrets (sjekker 0 mmHg)"
+            ],
+            "opt0": "Feil mansjett",
+            "opt1": null,
+            "opt2": "Riktig mansjett"
+          },
+          {
+            "item": "Korrekt plassering av mansjetten",
+            "bullets": [
+              "Stramt og jevnt, 2–3 cm over albuebøyen, arteriemerke over a. brachialis"
+            ],
+            "opt0": "Feilplassert",
+            "opt1": "Delvis riktig",
+            "opt2": "Riktig plassering"
+          },
+          {
+            "item": "Palpatorisk estimering av systolisk BT først",
+            "bullets": [
+              "Palperer a. radialis ved oppumping (hindrer auskultatorisk gap), slipper luft helt ut og venter kort"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Delvis",
+            "opt2": "Korrekt utført"
+          },
+          {
+            "item": "Plasserer stetoskopet korrekt over a. brachialis",
+            "bullets": [
+              "Palperer arterien først; stetoskopet plasseres IKKE under mansjetten"
+            ],
+            "opt0": "Feil plassering",
+            "opt1": "Under mansjett / usikker",
+            "opt2": "Riktig"
+          },
+          {
+            "item": "Korrekt auskultatorisk måleteknikk",
+            "bullets": [
+              "Pumper 20–30 mmHg over palpatorisk estimat",
+              "Slipper ut luften sakte og jevnt (2–3 mmHg/sek)"
+            ],
+            "opt0": "Feil teknikk",
+            "opt1": "For rask tømming / for lavt trykk",
+            "opt2": "Korrekt"
+          },
+          {
+            "item": "Registrerer både systolisk (Korotkoff I) og diastolisk (Korotkoff V) BT",
+            "bullets": [],
+            "opt0": "Ikke utført",
+            "opt1": "Kun én verdi",
+            "opt2": "Begge registrert"
+          },
+          {
+            "item": "Gjentar målingen 3 ganger (≥ 1 min pause) og angir måling på begge armer",
+            "bullets": [
+              "Ved tidspress holder det å angi høyt at man skal måle begge armer ved første gangs utredning"
+            ],
+            "opt0": "Kun 1 måling / ikke nevnt",
+            "opt1": "For kort pause eller glemmer begge armer",
+            "opt2": "Korrekt"
+          },
+          {
+            "item": "Beregner og formidler resultatet trygt til pasienten",
+            "bullets": [
+              "Gjennomsnitt av de 2 siste målingene; stiller ikke hypertensjonsdiagnose på én enkelt kontormåling"
+            ],
+            "opt0": "Ikke utført / feil",
+            "opt1": "Delvis / feil beregnet",
+            "opt2": "Korrekt formidlet"
+          },
+          {
+            "item": "Kontrollspørsmål til sensor",
+            "bullets": [
+              "Grenseverdier (kontor ≥ 140/90, hjemme ≥ 135/85, 24-t ≥ 130/80) og/eller feilkilder (mansjett, armhøyde)"
+            ],
+            "opt0": "Feil / ingen",
+            "opt1": "Delvis riktig",
+            "opt2": "Korrekt"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-ekg",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "EKG",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Opptak av 12-avlednings hvile-EKG",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 22,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse, presentere seg og forklare prosedyren trygt",
+            "bullets": [
+              "Bekrefter identitet, innhenter samtykke og beroliger at EKG er smertefritt og ikke gir strøm"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Korrekt leiring og forberedelse av pasienten",
+            "bullets": [
+              "Bar overkropp og frie ankler, flatt ryggleie, armer langs siden, beina ikke i kors, ren/tørr hud"
+            ],
+            "opt0": "Feil / glemt",
+            "opt1": "Delvis",
+            "opt2": "Korrekt"
+          },
+          {
+            "item": "Plassering av ekstremitetselektroder (4 stk)",
+            "bullets": [
+              "Rød (høyre arm), Gul (venstre arm), Grønn (venstre bein), Sort (høyre bein/jord) – symmetrisk"
+            ],
+            "opt0": "Feilplassert",
+            "opt1": "Usymmetrisk / én rettet feil",
+            "opt2": "Alle 4 korrekt"
+          },
+          {
+            "item": "Finner anatomiske landemerker korrekt (tenker høyt)",
+            "bullets": [
+              "Lokaliserer angulus sterni → 2. costa → teller ned til 4. og 5. interkostalrom"
+            ],
+            "opt0": "Teller ikke / feil",
+            "opt1": "Usikker telling",
+            "opt2": "Korrekt og tydelig"
+          },
+          {
+            "item": "Plassering av prekordialelektroder V1 og V2",
+            "bullets": [
+              "V1: 4. ICR høyre sternalrand · V2: 4. ICR venstre sternalrand"
+            ],
+            "opt0": "Feil plassering",
+            "opt1": "Kun én riktig",
+            "opt2": "Begge korrekt"
+          },
+          {
+            "item": "Plassering av prekordialelektroder V3 og V4",
+            "bullets": [
+              "V4: 5. ICR venstre medioklavikulærlinje · V3: midt mellom V2 og V4"
+            ],
+            "opt0": "Feil plassering",
+            "opt1": "Kun én riktig",
+            "opt2": "Begge korrekt"
+          },
+          {
+            "item": "Plassering av prekordialelektroder V5 og V6",
+            "bullets": [
+              "Samme horisontale nivå som V4 i fremre aksillærlinje (V5) og midtaksillærlinje (V6)"
+            ],
+            "opt0": "Følger ribbein oppover / feil",
+            "opt1": "Delvis riktig",
+            "opt2": "Begge korrekt"
+          },
+          {
+            "item": "Instruksjon før opptak og gjennomføring",
+            "bullets": [
+              "Ber pasienten ligge helt stille, slappe av og puste rolig uten å snakke"
+            ],
+            "opt0": "Ikke instruert",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Teknisk kvalitetskontroll FØR elektrodene fjernes",
+            "bullets": [
+              "50 mm/s, 10 mm/mV, negativ P/QRS i aVR (feilkoblingssjekk), ren kurve og merking (navn/tid/symptomer)"
+            ],
+            "opt0": "Ikke sjekket",
+            "opt1": "Sjekker kun 1–2 punkter",
+            "opt2": "Grundig sjekk før fjerning"
+          },
+          {
+            "item": "Ryddig avslutning med pasienten",
+            "bullets": [
+              "Fjerner elektroder skånsomt, lar pasienten kle på seg og forklarer videre oppfølging"
+            ],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kontrollspørsmål / systematisk vurdering til sensor",
+            "bullets": [
+              "Frekvens ved 50 mm/s (600 / store ruter), rytme, akse, PQ/QRS-intervaller og tegn på ombyttede armer"
+            ],
+            "opt0": "Feil / ingen",
+            "opt1": "Delvis riktig",
+            "opt2": "Korrekt og systematisk"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-hjerteanamnese",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Hjerteanamnese",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Anamnese ved hjertesykdom (brystsmerter)",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse på pasienten og introdusere seg selv",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Pasientsentrert åpning med åpent spørsmål og aktiv lytting",
+            "bullets": [
+              "Stimulerer til å fortelle med egne ord (bruk av stillhet, non-verbale tegn)"
+            ],
+            "opt0": "Kun lukkede spørsmål",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Adekvat og balansert bruk av åpne og lukkede spørsmål",
+            "bullets": [],
+            "opt0": "Ustrukturert",
+            "opt1": null,
+            "opt2": "God balanse"
+          },
+          {
+            "item": "Systematisk smertebeskrivelse (SOCRATES)",
+            "bullets": [
+              "Lokalisasjon, debut/forløp, karakter (klemmende/trykkende/brennende)",
+              "Utstråling (arm/hals/kjeve/rygg), varighet og styrke"
+            ],
+            "opt0": "Mangelfull",
+            "opt1": "Dekker kun deler",
+            "opt2": "Grundig og systematisk"
+          },
+          {
+            "item": "Utløsende og lindrende faktorer + tidligere episoder",
+            "bullets": [
+              "Fysisk anstrengelse, kulde, stress, hvile, nitroglyserin, stilling/respirasjon"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kardiale ledsagesymptomer og differensialdiagnoser",
+            "bullets": [
+              "Dyspné (ortopné/PND), palpitasjoner, svimmelhet/synkope, kaldsvette/kvalme, ankelødem, feber/refluks"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun 1–2 symptomer",
+            "opt2": "God screening"
+          },
+          {
+            "item": "Kardiovaskulære risikofaktorer",
+            "bullets": [
+              "Røyking/snus, hypertensjon, kolesterol, diabetes, fysisk aktivitet og alkohol"
+            ],
+            "opt0": "Glemt",
+            "opt1": "1–2 faktorer",
+            "opt2": "Minst 3–4 faktorer"
+          },
+          {
+            "item": "Hereditet for tidlig hjerte- og karsykdom",
+            "bullets": [
+              "Spør om nær familie OG alder ved debut (menn < 55 år, kvinner < 65 år)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Spør uten alder/relasjon",
+            "opt2": "Korrekt kartlagt"
+          },
+          {
+            "item": "Tidligere sykdommer, faste medisiner og allergier",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Fullstendig"
+          },
+          {
+            "item": "Sosialt og funksjonsnivå i hverdagen",
+            "bullets": [
+              "Yrke, bosituasjon/nettverk og hvor mye aktivitet pasienten tåler"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Pasientens tanker/bekymringer (FIFE) og kort oppsummering",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kollegial rapport til sensor",
+            "bullets": [
+              "Relevant, kort, konsis og strukturert inkl. vurdering av stabil angina vs. AKS og videre plan"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Uorganisert",
+            "opt2": "Strukturert og relevant"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-hjerteus",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Hjerteundersøkelse",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Klinisk hjerteundersøkelse",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse, forklare undersøkelsen og innhente samtykke til avkledning",
+            "bullets": [
+              "Spør om det er greit å ta av på overkroppen og posisjonerer i ca. 45° overkroppsleie"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Generell inspeksjon og perifere tegn (tenker høyt)",
+            "bullets": [
+              "Allmenntilstand, cyanose, kapillærfylning, clubbing",
+              "Ved feber/endokardittmistanke: splinterblødninger, Osler-knuter, Janeway-lesjoner"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Delvis",
+            "opt2": "Systematisk og høyt"
+          },
+          {
+            "item": "Radialispuls og halsvener (JVP)",
+            "bullets": [
+              "Frekvens, rytme, fylde/sideforskjell; vurderer halsvenestuvning i 45° (aldri begge carotis samtidig!)"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Kun én av delene",
+            "opt2": "Begge korrekt"
+          },
+          {
+            "item": "Inspeksjon og palpasjon av prekordiet",
+            "bullets": [
+              "Ser etter arr/deformitet, palperer ictus cordis (5. ICR venstre MCL) og vurderer heave/thrill"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Kun deler",
+            "opt2": "Korrekt utført"
+          },
+          {
+            "item": "Palperer perifer/carotis-puls samtidig som auskultasjon",
+            "bullets": [
+              "Brukes for å skille systole (S1) fra diastole (S2) og vurdere pulsdefisit"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Ikke samtidig",
+            "opt2": "Korrekt samtidig"
+          },
+          {
+            "item": "Systematisk auskultasjon over alle klassiske lyttepunkter",
+            "bullets": [
+              "Aorta (2. ICR høyre), pulmonalis (2. ICR venstre), Erbs punkt / venstre sternalrand og mitral/apex (5. ICR venstre MCL)"
+            ],
+            "opt0": "Ukomplett utført",
+            "opt1": "Delvis eller usystematisk",
+            "opt2": "Alle punkter systematisk"
+          },
+          {
+            "item": "Utstråling og spesialmanøvre",
+            "bullets": [
+              "Lytter over a. carotis og i venstre aksille",
+              "Venstre sideleie med klokke og/eller fremoverlent i full ekspirasjon"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Kun én manøver/utstråling",
+            "opt2": "Minst to korrekt utført"
+          },
+          {
+            "item": "Kompletterende hjertesvikt-undersøkelse",
+            "bullets": [
+              "Lytter basalt på lungene (knatrelyder/stuvning) og sjekker ankel-/pretibiale ødemer (og fotpulser)"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Kun én av delene",
+            "opt2": "Begge utført"
+          },
+          {
+            "item": "Forklarer funn forståelig til pasienten",
+            "bullets": [],
+            "opt0": "Ikke utført",
+            "opt1": "Delvis / mye fagspråk",
+            "opt2": "Tydelig og beroligende"
+          },
+          {
+            "item": "Kollegial rapport / beskrivelse av status presens",
+            "bullets": [
+              "F.eks. regelmessig aksjon, normale S1/S2, ingen bilyd/gnidningslyd, klare lunger, ingen ødemer"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Mangelfull / ustrukturert",
+            "opt2": "Strukturert og presis"
+          },
+          {
+            "item": "Kontrollspørsmål: Differensialdiagnoser",
+            "bullets": [
+              "F.eks. infeksiøs endokarditt, perikarditt/myokarditt, klaffefeil/akutt hjertesvikt"
+            ],
+            "opt0": "Ingen",
+            "opt1": "Kun 1",
+            "opt2": "Minst 2 relevante"
+          },
+          {
+            "item": "Kontrollspørsmål: Supplerende undersøkelser",
+            "bullets": [
+              "F.eks. vitalia, 12-avlednings EKG, blodkulturer før antibiotika, lab (CRP/troponin/NT-proBNP), rtg. thorax, ekkokardiografi"
+            ],
+            "opt0": "Ingen",
+            "opt1": "Kun 1–2",
+            "opt2": "Minst 3 relevante"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-lungeanamnese",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Lungeanamnese",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Anamnese ved lungesykdom",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse på pasienten og introdusere seg selv",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Pasientsentrert åpning med åpent spørsmål og aktiv lytting",
+            "bullets": [
+              "Lar pasienten beskrive plagene fritt i starten"
+            ],
+            "opt0": "Kun lukkede spørsmål",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Adekvat og balansert bruk av åpne og lukkede spørsmål",
+            "bullets": [],
+            "opt0": "Ustrukturert",
+            "opt1": null,
+            "opt2": "God balanse"
+          },
+          {
+            "item": "Tungpust (dyspné) – debut, mønster og funksjonsnivå",
+            "bullets": [
+              "Akutt vs. gradvis, anfallsvis vs. vedvarende, inn- vs. utpust",
+              "Funksjonsnivå i hverdagen (gangdistanse/trapper – mMRC)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Grundig kartlagt"
+          },
+          {
+            "item": "Øvrige kardinalsymptomer fra lungene",
+            "bullets": [
+              "Hoste/ekspektorat (farge/mengde), piping/hvesing i brystet, brysttetthet, pleurittiske smerter"
+            ],
+            "opt0": "Glemt",
+            "opt1": "1–2 symptomer",
+            "opt2": "Minst 3 symptomer"
+          },
+          {
+            "item": "Alarmsymptomer (røde flagg)",
+            "bullets": [
+              "Hemoptyse (blodig oppspytt), feber, nattesvette, utilsiktet vekttap"
+            ],
+            "opt0": "Ingen",
+            "opt1": "1–2 punkter",
+            "opt2": "Minst 3 inkl. hemoptyse"
+          },
+          {
+            "item": "Røykeanamnese (pakkeår)",
+            "bullets": [
+              "Nåværende/tidligere røyking, antall per dag og år (pakkeår), vaping/passiv røyk"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun ja/nei uten mengde",
+            "opt2": "Kartlegger pakkeår/omfang"
+          },
+          {
+            "item": "Yrke, miljøeksponering og allergi/atopi",
+            "bullets": [
+              "Støv/kjemikalier/asbest, bedring i helger/ferier (yrkesastma), kjæledyr/fukt, høysnue/eksem"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Godt kartlagt"
+          },
+          {
+            "item": "Kardiell og tromboembolisk differensialdiagnose",
+            "bullets": [
+              "Ortopné/PND, ankelødem, anstrengelsesbrystsmerter, immobilisering/kirurgi/hovent bein"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Tidligere sykdommer, medisiner og hereditet",
+            "bullets": [
+              "Barneastma/KOLS/pneumoni, inhalasjonsmedisiner (inkl. SABA-forbruk), betablokker/ACE-hemmer, arv"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Fullstendig"
+          },
+          {
+            "item": "Pasientens tanker/bekymringer (FIFE) og kort oppsummering",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kollegial rapport til sensor",
+            "bullets": [
+              "Strukturert, kort og konsis med vurdering av astma vs. KOLS/differensialdiagnoser og videre plan"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Ustrukturert",
+            "opt2": "Strukturert og relevant"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-lungeus",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Lungeundersøkelse",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Klinisk lungeundersøkelse",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse, forklare undersøkelsen og innhente samtykke til avkledning",
+            "bullets": [
+              "Ber pasienten ta av på overkroppen og sitte avslappet på kanten av benken"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Generell inspeksjon og perifere tegn (tenker høyt)",
+            "bullets": [
+              "Allmenntilstand, respirasjonsfrekvens, tungpust/hjelpemuskulatur, cyanose, clubbing, tremor"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Delvis",
+            "opt2": "Systematisk og høyt"
+          },
+          {
+            "item": "Inspeksjon av thorax",
+            "bullets": [
+              "Form (tønnebryst/pectus/kyfoskoliose), arr, symmetri og respirasjonsbevegelser forfra og bakfra"
+            ],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Palpasjon",
+            "bullets": [
+              "Trakeas stilling i jugulum, symmetrisk toraks-ekskursjon basalt bakfra (og ev. stemmefremitus)"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Kun ett element",
+            "opt2": "Minst to korrekt utført"
+          },
+          {
+            "item": "Perkusjon av lungefelt",
+            "bullets": [
+              "God teknikk fra håndleddet, sidelik sammenligning bak (armer i kors), lateralt og foran"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Dårlig teknikk / usystematisk",
+            "opt2": "Korrekt og symmetrisk"
+          },
+          {
+            "item": "Instruksjon til pasienten før auskultasjon",
+            "bullets": [
+              "Puste litt dypere inn og ut gjennom åpen munn, si fra ved svimmelhet; lytter på hele inspirasjon + ekspirasjon"
+            ],
+            "opt0": "Ikke instruert / for rask",
+            "opt1": "Delvis",
+            "opt2": "God instruksjon og ro"
+          },
+          {
+            "item": "Auskultasjon bakfra",
+            "bullets": [
+              "Minst 3–4 symmetriske nivåer bilateralt fra topp til basis (sammenligner høyre og venstre)"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Delvis / ikke sidelikt",
+            "opt2": "Korrekt utført"
+          },
+          {
+            "item": "Auskultasjon fortil og i aksiller/flanker",
+            "bullets": [
+              "Minst 2 nivåer bilateralt fortil samt i aksiller/flanker"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Glemmer fortil eller aksiller",
+            "opt2": "Begge utført"
+          },
+          {
+            "item": "Beskriver systematisk hva som vurderes (tenker høyt)",
+            "bullets": [
+              "Vesikulær vs. svekket/bronkial lyd, forlenget ekspirium, pipelyder, knatrelyder, gnidningslyd"
+            ],
+            "opt0": "Ikke nevnt",
+            "opt1": "Delvis",
+            "opt2": "Tydelig og presist"
+          },
+          {
+            "item": "Kollegial rapport til sensor (I-P-P-A)",
+            "bullets": [
+              "Relevant, kort, konsis og strukturert etter inspeksjon, palpasjon, perkusjon og auskultasjon"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Ustrukturert",
+            "opt2": "Strukturert og relevant"
+          },
+          {
+            "item": "Kontrollspørsmål: Mest sannsynlig diagnose og betydning av normalfunn",
+            "bullets": [
+              "Yrkesrelatert astma; normal lungeundersøkelse i symptomfri/arbeidsfri periode utelukker ikke astma"
+            ],
+            "opt0": "Feil / ingen",
+            "opt1": "Delvis",
+            "opt2": "Korrekt og begrunnet"
+          },
+          {
+            "item": "Kontrollspørsmål: Videre utredning",
+            "bullets": [
+              "Spirometri med reversibilitetstest, PEF-dagbok (arbeids- vs. fridager), ev. FeNO/metakolin, yrkesmedisinsk vurdering"
+            ],
+            "opt0": "Ingen",
+            "opt1": "Kun 1",
+            "opt2": "Minst 2–3 inkl. spirometri/PEF"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-sosial",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Sosialtemplaten",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Pasientsentrert samtale – Sosialtemplaten",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 22,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse varmt, presentere seg og sette tydelig agenda",
+            "bullets": [
+              "Forklarer at målet er å bli kjent med pasienten som person og hverdagen før senere helsesjekk"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Pasientsentrert åpning og aktiv lytting",
+            "bullets": [
+              "Åpent spørsmål, øyekontakt, bruk av stillhet/non-verbale tegn, lar pasienten fortelle med egne ord"
+            ],
+            "opt0": "Kun lukkede spørsmål",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Respekterer oppgavens rammer",
+            "bullets": [
+              "Spør IKKE om sykdomssymptomer, gjør IKKE undersøkelse og kartlegger IKKE naturlige funksjoner"
+            ],
+            "opt0": "Bryter instruksjonen tydelig",
+            "opt1": "Glipper kort, henter seg inn",
+            "opt2": "Følger instruksjonen"
+          },
+          {
+            "item": "Familiesituasjon og nære relasjoner",
+            "bullets": [
+              "Sivilstand, barn/foreldre/søsken, kontakt og eventuelt omsorgsansvar"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Godt kartlagt"
+          },
+          {
+            "item": "Boforhold og nærmiljø",
+            "bullets": [
+              "Boligtype, bor alene eller med andre, trivsel og praktisk hverdag"
+            ],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Utdanning, yrke og arbeidssituasjon",
+            "bullets": [
+              "Jobb/studier/pensjon, stillingsprosent, trivsel, stress eller belastninger"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Sosialt nettverk, økonomi og viktige livshendelser",
+            "bullets": [
+              "Venner/støtteapparat (ensomhet?), økonomisk/praktisk hverdag og eventuelle nylige livshendelser"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun 1 punkt",
+            "opt2": "Minst 2–3 punkter"
+          },
+          {
+            "item": "Fritid, interesser og ressurser",
+            "bullets": [
+              "Hobbyer, fysisk aktivitet og hva som gir glede og mestring"
+            ],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Levevaner / stimulantia (respektfullt og nøytralt)",
+            "bullets": [
+              "Røyk/snus, alkohol (mengde/frekvens) og ev. andre rusmidler uten dømming"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun én av delene",
+            "opt2": "Respektfullt kartlagt"
+          },
+          {
+            "item": "Empatisk respons på hint (cues) og varm oppsummering",
+            "bullets": [
+              "Validerer følelser/sårbarheter, oppsummerer kort og sjekker om noe viktig ble utelatt"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kollegial rapport til sensor",
+            "bullets": [
+              "Strukturert, respektfull og konsis som journalpunktet Familie/Sosialt inkl. ressurser og sårbarheter"
+            ],
+            "opt0": "Ikke utført",
+            "opt1": "Delvis / ustrukturert",
+            "opt2": "Alle sentrale elementer"
+          }
+        ]
+      },
+      {
+        "id": "foske-skjema-spirometri",
+        "category": "FOSKE - vurderingsskjema",
+        "topic": "Spirometri",
+        "subtopic": "",
+        "type": "checklist",
+        "title": "Gjennomføring og tolkning av spirometri",
+        "tag": "FOSKE · 3. år",
+        "maxPoints": 24,
+        "prompt": "",
+        "image": "",
+        "solutionImage": "",
+        "checklist": [
+          {
+            "item": "Hilse, presentere seg og forklare hensikten med spirometri",
+            "bullets": [],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Sjekker kontraindikasjoner og forberedelser før test",
+            "bullets": [
+              "Kontraindikasjoner (nylig hjerteinfarkt, kirurgi, pneumotoraks, hemoptyse)",
+              "Bruk av bronkodilatator i dag, røyking siste time / stort måltid"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Kun én av delene",
+            "opt2": "Begge sjekket"
+          },
+          {
+            "item": "Registrerer referansedata og klargjør utstyr",
+            "bullets": [
+              "Høyde uten sko, alder og kjønn",
+              "Monterer nytt engangsmunnstykke / bakteriefilter (BV-filter)"
+            ],
+            "opt0": "Glemt",
+            "opt1": "Delvis",
+            "opt2": "Utført"
+          },
+          {
+            "item": "Korrekt sittestilling og neseklype",
+            "bullets": [
+              "Sitter rett i ryggen på stol (helst med armlener), begge føtter i gulvet, haken lett hevet, neseklype på"
+            ],
+            "opt0": "Feil / glemmer neseklype",
+            "opt1": "Delvis riktig",
+            "opt2": "Korrekt"
+          },
+          {
+            "item": "Tydelig demonstrasjon og instruksjon før forsøk",
+            "bullets": [
+              "1) Fyll lungene helt fulle · 2) Munnstykke mellom tennene og lepper helt tett rundt",
+              "3) Blås ut så hardt og raskt som mulig og tøm lungene helt"
+            ],
+            "opt0": "Mangelfull",
+            "opt1": "Mangler 1 av 3 faser",
+            "opt2": "Alle 3 faser tydelig forklart"
+          },
+          {
+            "item": "Aktiv og engasjert coaching under utblåsning",
+            "bullets": [
+              "Heier pasienten tydelig gjennom hele ekspirasjonen («HARDT, RASKT, FORTSETT, TØM HELT!»)"
+            ],
+            "opt0": "Passiv / ingen coaching",
+            "opt1": "Noe passiv",
+            "opt2": "Tydelig og engasjert"
+          },
+          {
+            "item": "Sikrer fullstendig utblåsning og observerer pasienten",
+            "bullets": [
+              "Blåser til platå på volum–tid-kurven / minst 6 sekunder; følger med på hoste, lekkasje og svimmelhet"
+            ],
+            "opt0": "Avbryter for tidlig / ingen kontroll",
+            "opt1": "Delvis",
+            "opt2": "Korrekt utført"
+          },
+          {
+            "item": "Tilstrekkelig antall forsøk og vurdering av reproduserbarhet",
+            "bullets": [
+              "Minst 3 akseptable forsøk der de 2 beste FEV1 og FVC er innenfor ≤ 150 mL"
+            ],
+            "opt0": "Kun 1 forsøk",
+            "opt1": "Flere forsøk, men ikke reproduserbart",
+            "opt2": "Minst 3 akseptable + reproduserbarhet"
+          },
+          {
+            "item": "Ryddig avslutning med pasienten",
+            "bullets": [
+              "Tar av neseklype, kaster engangsmunnstykke, roser pasienten og forklarer videre steg"
+            ],
+            "opt0": "Glemt",
+            "opt1": null,
+            "opt2": "Utført"
+          },
+          {
+            "item": "Kontrollspørsmål: Kvalitets- og reproduserbarhetskriterier",
+            "bullets": [
+              "Rask/skarp start uten hoste/lekkasje, ≥ 6 sek / platå, og ≤ 150 mL mellom de to beste FEV1 og FVC"
+            ],
+            "opt0": "Feil",
+            "opt1": "Delvis riktig",
+            "opt2": "Korrekt"
+          },
+          {
+            "item": "Kontrollspørsmål: Tolkning av hovedparametre (obstruktivt vs. restriktivt)",
+            "bullets": [
+              "FEV1, FVC, FEV1/FVC (< 0,70 / < LLN = obstruktivt; normal ratio + lav FVC = mistanke om restriktivt; referanseverdier)"
+            ],
+            "opt0": "Feil",
+            "opt1": "Delvis riktig",
+            "opt2": "Korrekt"
+          },
+          {
+            "item": "Kontrollspørsmål: Reversibilitetstest",
+            "bullets": [
+              "Salbutamol (f.eks. 0,4 mg), vent 15 min; positiv ved FEV1-økning ≥ 12 % og ≥ 200 mL (astma); vedvarende FEV1/FVC < 0,70 = KOLS"
+            ],
+            "opt0": "Feil",
+            "opt1": "Delvis riktig",
+            "opt2": "Korrekt"
+          }
+        ]
       }
     ];
 
@@ -17226,13 +18627,13 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 30;
+    const DEFAULT_TASKS_VERSION = 31;
 
     const SEMESTERS = {
       MED5: {
         id: 'MED5',
         title: 'MED5',
-        subtitle: '5. semester · Propedeutikk, Grunnkurs klinikk, Farmakologi, Samfunnsmedisin & Kollokvie',
+        subtitle: '5. semester · Propedeutikk, Grunnkurs klinikk, Farmakologi, Samfunnsmedisin & FOSKE',
         examDate: '2026-12-11T09:00:00+01:00',
         examLabel: 'Fredag 11. desember kl. 09:00',
         storageKey: STORAGE_KEY,
@@ -17459,6 +18860,7 @@
               t.category = dt.category;
               t.topic = dt.topic;
               t.subtopic = dt.subtopic || '';
+              t.type = dt.type || t.type;
               t.title = dt.title;
               t.prompt = dt.prompt;
               t.image = dt.image || '';
@@ -17466,6 +18868,9 @@
               if (dt.type === 'mcq' && Array.isArray(dt.options)) {
                 t.options = JSON.parse(JSON.stringify(dt.options));
                 t.correct = dt.correct;
+              } else if (dt.type === 'checklist' && Array.isArray(dt.checklist)) {
+                t.checklist = JSON.parse(JSON.stringify(dt.checklist));
+                t.maxPoints = dt.maxPoints || dt.checklist.length * 2;
               } else if (dt.type === 'short' && Array.isArray(dt.solution)) {
                 t.solution = JSON.parse(JSON.stringify(dt.solution));
               }
@@ -17536,7 +18941,7 @@
       t.topic = (t.topic && String(t.topic).trim()) ? String(t.topic).trim() : 'Generelt';
       t.subtopic = (t.subtopic && String(t.subtopic).trim()) ? String(t.subtopic).trim() : '';
       // Bakoverkompatibilitet: manglende type -> "short"
-      t.type = (t.type === 'mcq') ? 'mcq' : 'short';
+      t.type = (t.type === 'mcq') ? 'mcq' : (t.type === 'checklist' ? 'checklist' : 'short');
       t.title = (t.title && String(t.title).trim()) ? String(t.title).trim() : 'Uten tittel';
       t.tag = (t.tag && String(t.tag).trim()) ? String(t.tag).trim() : '';
       t.prompt = (t.prompt !== undefined && t.prompt !== null) ? String(t.prompt) : '';
@@ -17576,6 +18981,16 @@
           if (correctOpt && !correctOpt.explanation) correctOpt.explanation = t.explanation;
         }
         t.maxPoints = (typeof t.maxPoints === 'number' && t.maxPoints > 0) ? t.maxPoints : 1;
+        t.solution = Array.isArray(t.solution) ? t.solution : [];
+      } else if (t.type === 'checklist') {
+        t.checklist = Array.isArray(t.checklist) ? t.checklist.map(row => ({
+          item: row && row.item ? String(row.item) : '',
+          bullets: Array.isArray(row && row.bullets) ? row.bullets.map(b => String(b)) : [],
+          opt0: row && row.opt0 !== undefined && row.opt0 !== null ? String(row.opt0) : 'Glemt / feil',
+          opt1: (row && row.opt1 !== undefined && row.opt1 !== null && String(row.opt1).trim() !== '') ? String(row.opt1) : null,
+          opt2: row && row.opt2 !== undefined && row.opt2 !== null ? String(row.opt2) : 'Utført'
+        })) : [];
+        t.maxPoints = (typeof t.maxPoints === 'number' && t.maxPoints > 0) ? t.maxPoints : Math.max(2, t.checklist.length * 2);
         t.solution = Array.isArray(t.solution) ? t.solution : [];
       } else {
         t.maxPoints = (typeof t.maxPoints === 'number' && t.maxPoints > 0) ? t.maxPoints : 2;
@@ -17905,6 +19320,13 @@
           resp.scored = true;
           resp.revealed = true;
           recordTaskProgress(task, resp.score);
+        } else if (task.type === 'checklist') {
+          const scores = resp.checklistScores || {};
+          const earned = (task.checklist || []).reduce((acc, _, i) => acc + (typeof scores[i] === 'number' ? scores[i] : 0), 0);
+          resp.score = earned;
+          resp.scored = true;
+          resp.revealed = true;
+          recordTaskProgress(task, resp.score);
         }
       });
 
@@ -18219,7 +19641,7 @@
             <div class="filter-group">
               <span class="filter-label">Oppgavetype</span>
               <div class="segmented">
-                <button class="segmented-btn ${ui.typeFilter === 'all' ? 'active' : ''}" data-type="all">Begge</button>
+                <button class="segmented-btn ${ui.typeFilter === 'all' ? 'active' : ''}" data-type="all">Alle</button>
                 <button class="segmented-btn ${ui.typeFilter === 'short' ? 'active' : ''}" data-type="short">Kortsvar</button>
                 <button class="segmented-btn ${ui.typeFilter === 'mcq' ? 'active' : ''}" data-type="mcq">Flervalg</button>
               </div>
@@ -18541,7 +19963,7 @@
             <div class="exam-nav-grid" style="margin-bottom:0;">
               ${s.taskIds.map((id, idx) => {
                 const r = s.responses[id] || {};
-                const answered = !!(r.mcqChoice || (r.textAnswer && r.textAnswer.trim()));
+                const answered = !!(r.mcqChoice || (r.textAnswer && r.textAnswer.trim()) || (r.checklistScores && Object.keys(r.checklistScores).length > 0));
                 const flg = !!state.flags[id];
                 return `<button class="exam-nav-btn ${idx === s.currentIndex ? 'current' : (answered ? 'answered' : '')} ${flg ? 'flagged' : ''}" data-jump="${idx}">${idx + 1}</button>`;
               }).join('')}
@@ -18554,7 +19976,9 @@
       const isFreeTextMcq = (task.type === 'mcq' && s.hideMcqOptions);
       let interactionHtml = '';
 
-      if (task.type === 'short' || isFreeTextMcq) {
+      if (task.type === 'checklist') {
+        interactionHtml = renderChecklistHtml(task, resp, false);
+      } else if (task.type === 'short' || isFreeTextMcq) {
         interactionHtml = `
           <textarea class="answer-textarea" id="shortAnswerInput" placeholder="Skriv svaret ditt her... ${!s.examMode ? '(Trykk Ctrl/Cmd + Enter for å vise fasit)' : ''}">${esc(resp.textAnswer || '')}</textarea>
           ${!s.examMode && !resp.revealed ? `
@@ -18661,11 +20085,11 @@
             <span>${esc(task.topic)}</span>
             ${task.subtopic ? `<span>›</span><span style="color:var(--accent); font-weight:600;">${esc(task.subtopic)}</span>` : ''}
             ${task.tag ? `<span class="badge badge-purple" style="margin-left:0.35rem;">${esc(task.tag)}</span>` : ''}
-            <span class="badge" style="margin-left:auto;">${task.type === 'mcq' ? 'Flervalg' : 'Kortsvar'} • ${fmtNum(task.maxPoints)} p</span>
+            <span class="badge" style="margin-left:auto;">${task.type === 'mcq' ? 'Flervalg' : (task.type === 'checklist' ? 'Vurderingsskjema' : 'Kortsvar')} • ${fmtNum(task.maxPoints)} p</span>
           </div>
 
           <h1 class="task-title">${esc(task.title)}</h1>
-          <div class="task-prompt">${esc(task.prompt)}</div>
+          ${task.prompt ? `<div class="task-prompt">${esc(task.prompt)}</div>` : ''}
 
           ${task.image ? `
             <div class="task-image-wrap">
@@ -18687,6 +20111,95 @@
 
           ${navButtonsHtml}
         </article>
+      `;
+    }
+
+    function renderChecklistHtml(task, resp, readonly = false) {
+      const rows = task.checklist || [];
+      const scores = resp.checklistScores || {};
+      let earned = 0;
+      let ratedCount = 0;
+      rows.forEach((_, idx) => {
+        if (typeof scores[idx] === 'number') {
+          earned += scores[idx];
+          ratedCount += 1;
+        }
+      });
+      const maxPts = task.maxPoints || rows.length * 2;
+      const pct = maxPts > 0 ? Math.round((earned / maxPts) * 100) : 0;
+      const pctBadge = ratedCount === 0
+        ? 'badge'
+        : (pct >= 70 ? 'badge badge-green' : (pct >= 50 ? 'badge badge-yellow' : 'badge badge-red'));
+
+      return `
+        <div class="cl-wrapper">
+          <div class="cl-header-bar">
+            <span class="cl-heading">Sjekkliste for bedømming</span>
+            <span class="muted" style="font-size:0.82rem;">Vurdert: <strong>${ratedCount} / ${rows.length}</strong> punkter · Klikk på rutene for å gi poeng</span>
+          </div>
+          <div class="cl-table-wrap">
+            <table class="cl-table">
+              <thead>
+                <tr>
+                  <th class="cl-col-num">#</th>
+                  <th class="cl-col-item">Sjekkpunkter for evaluering</th>
+                  <th class="cl-col-score">Glemt / feil<span class="cl-pts-sub">(0 poeng)</span></th>
+                  <th class="cl-col-score">Akseptabelt<span class="cl-pts-sub">(1 poeng)</span></th>
+                  <th class="cl-col-score">Korrekt<span class="cl-pts-sub">(2 poeng)</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map((row, idx) => {
+                  const val = typeof scores[idx] === 'number' ? scores[idx] : null;
+                  const bulletsHtml = (row.bullets && row.bullets.length > 0)
+                    ? `<ul class="cl-item-bullets">${row.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`
+                    : '';
+                  return `
+                    <tr>
+                      <td class="cl-num-cell">${idx + 1}</td>
+                      <td class="cl-item-cell">
+                        <div class="cl-item-title">${esc(row.item)}</div>
+                        ${bulletsHtml}
+                      </td>
+                      <td class="cl-score-cell">
+                        <button type="button" class="cl-cell-btn ${val === 0 ? 'selected-0' : ''}" data-cl-row="${idx}" data-cl-pts="0" ${readonly ? 'disabled' : ''}>
+                          ${val === 0 ? '✓ ' : ''}${esc(row.opt0)}
+                        </button>
+                      </td>
+                      <td class="cl-score-cell ${row.opt1 === null ? 'cl-cell-na' : ''}">
+                        ${row.opt1 === null ? '' : `
+                          <button type="button" class="cl-cell-btn ${val === 1 ? 'selected-1' : ''}" data-cl-row="${idx}" data-cl-pts="1" ${readonly ? 'disabled' : ''}>
+                            ${val === 1 ? '✓ ' : ''}${esc(row.opt1)}
+                          </button>
+                        `}
+                      </td>
+                      <td class="cl-score-cell">
+                        <button type="button" class="cl-cell-btn ${val === 2 ? 'selected-2' : ''}" data-cl-row="${idx}" data-cl-pts="2" ${readonly ? 'disabled' : ''}>
+                          ${val === 2 ? '✓ ' : ''}${esc(row.opt2)}
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="cl-summary-bar">
+            <div class="cl-score-readout">
+              <span class="cl-score-big">Poengsum: ${fmtNum(earned)} / ${fmtNum(maxPts)} poeng</span>
+              <span class="${pctBadge}">${pct} %</span>
+              ${resp.scored ? `<span class="badge badge-green">✓ Lagret i progresjon</span>` : ''}
+            </div>
+            ${!readonly ? `
+              <div class="flex-row">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnChecklistReset" ${ratedCount === 0 ? 'disabled' : ''}>Nullstill skjema</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btnChecklistSave" ${ratedCount === 0 ? 'disabled' : ''}>
+                  ${resp.scored ? 'Oppdater resultat ✓' : 'Lagre resultat ✓'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
       `;
     }
 
@@ -18843,7 +20356,9 @@
           const b = pct === null ? 'badge-yellow' : (pct >= 70 ? 'badge-green' : (pct >= 50 ? 'badge-yellow' : 'badge-red'));
 
           let bodyHtml = '';
-          if (task.type === 'mcq' && !isFreeTextMcq) {
+          if (task.type === 'checklist') {
+            bodyHtml = renderChecklistHtml(task, r, true);
+          } else if (task.type === 'mcq' && !isFreeTextMcq) {
             bodyHtml = `
               <div class="mcq-options">
                 ${task.options.map(opt => {
@@ -19010,6 +20525,56 @@
         saveState();
         render();
       });
+
+      // Interaktivt vurderingsskjema (FOSKE-sjekkliste)
+      if (task.type === 'checklist') {
+        document.querySelectorAll('[data-cl-row]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rowIdx = Number(btn.dataset.clRow);
+            const pts = Number(btn.dataset.clPts);
+            const r = getResp();
+            if (!r.checklistScores) r.checklistScores = {};
+            if (r.checklistScores[rowIdx] === pts) {
+              delete r.checklistScores[rowIdx];
+            } else {
+              r.checklistScores[rowIdx] = pts;
+            }
+            const earned = (task.checklist || []).reduce((acc, _, i) => acc + (typeof r.checklistScores[i] === 'number' ? r.checklistScores[i] : 0), 0);
+            r.score = earned;
+            saveState();
+            const keepY = window.scrollY;
+            render();
+            window.scrollTo(0, keepY);
+          });
+        });
+
+        document.getElementById('btnChecklistReset')?.addEventListener('click', () => {
+          const r = getResp();
+          r.checklistScores = {};
+          r.score = 0;
+          r.scored = false;
+          saveState();
+          const keepY = window.scrollY;
+          render();
+          window.scrollTo(0, keepY);
+        });
+
+        document.getElementById('btnChecklistSave')?.addEventListener('click', () => {
+          const r = getResp();
+          const scores = r.checklistScores || {};
+          const earned = (task.checklist || []).reduce((acc, _, i) => acc + (typeof scores[i] === 'number' ? scores[i] : 0), 0);
+          const maxPts = task.maxPoints || (task.checklist || []).length * 2;
+          const pct = maxPts > 0 ? Math.round((earned / maxPts) * 100) : 0;
+          r.score = earned;
+          r.scored = true;
+          recordTaskProgress(task, earned);
+          saveState();
+          showToast(`Vurdering lagret: ${fmtNum(earned)} / ${fmtNum(maxPts)} poeng (${pct} %)`);
+          const keepY = window.scrollY;
+          render();
+          window.scrollTo(0, keepY);
+        });
+      }
 
       // Egenvurdering halve poeng
       document.querySelectorAll('.score-btn').forEach(btn => {
@@ -20079,7 +21644,7 @@
       }
 
       // Enter for neste oppgave etter besvart flervalg
-      if (e.key === 'Enter' && !s.examMode && resp.scored) {
+      if (e.key === 'Enter' && !s.examMode && resp.scored && task.type !== 'checklist') {
         e.preventDefault();
         document.getElementById('btnNextTask')?.click();
       }
