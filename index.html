@@ -2064,6 +2064,224 @@
       font-weight: 800;
       color: var(--text);
     }
+
+    /* Interaktiv legemiddeloversikt (type: 'overview') */
+    .ov-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin: 0.75rem 0 1rem;
+    }
+
+    .ov-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .ov-pill-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .ov-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .ov-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .ov-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .ov-pill.active-gold {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    .ov-search-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .ov-search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.5rem 0.8rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    .ov-search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .ov-group-card {
+      margin-bottom: 1.15rem;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .ov-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .ov-group-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ov-group-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .ov-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .ov-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.84rem;
+    }
+
+    .ov-table th {
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ov-table td {
+      padding: 0.62rem 0.75rem;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .ov-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ov-table tbody tr.ov-row-focus {
+      background: #fffbeb;
+    }
+
+    .ov-table tbody tr.ov-row-clickable {
+      cursor: pointer;
+    }
+
+    .ov-table tbody tr.ov-row-clickable:hover {
+      background: var(--accent-soft);
+    }
+
+    .ov-drug-name {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+
+    .ov-star {
+      display: inline-block;
+      padding: 0.08rem 0.38rem;
+      border-radius: 999px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .ov-sub-class {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      margin-top: 0.16rem;
+    }
+
+    .ov-target-tag {
+      display: inline-block;
+      padding: 0.1rem 0.42rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.73rem;
+      font-weight: 700;
+      margin-bottom: 0.22rem;
+    }
+
+    .ov-exam-note {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+
+    .ov-hidden-box {
+      display: inline-block;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
@@ -2206,7 +2424,8 @@
         "Plastikkirurgi"
       ],
       "Farmakologi": [
-        "Farmakologi"
+        "Farmakologi",
+        "Legemiddeloversikt"
       ],
       "Samfunnsmedisin": [
         "Samfunnsmedisin"
@@ -16684,6 +16903,758 @@
             ]
           }
         ]
+      },
+      {
+        "id": "farm-legemiddeloversikt",
+        "category": "Farmakologi",
+        "topic": "Legemiddeloversikt",
+        "subtopic": "",
+        "type": "overview",
+        "title": "MED5 Legemiddeloversikt – gruppert etter virkemåte og målorgan",
+        "tag": "Farmakologi · Nøkkellegemidler",
+        "maxPoints": 1,
+        "prompt": "Komplett oversikt over nøkkellegemidlene i MED5-farmakologi (⭐ = eksplisitt fokuslegemiddel fra egenstudium, fellesseanser og TBL). Veksle mellom gruppering etter hvordan de virker (legemiddelmål) eller hva de virker på (organsystem), filtrer på MED5-fokus, eller slå på puggemodus for å teste deg selv.",
+        "image": "",
+        "solutionImage": "",
+        "overviewItems": [
+          {
+            "name": "Salbutamol",
+            "focus": true,
+            "drugClass": "Korttidsvirkende β2-agonist (SABA)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Luftveier & allergi",
+            "target": "GPCR · β2-reseptor (agonist)",
+            "mech": "Stimulerer β2-adrenerge reseptorer på glatt muskulatur i bronkiene → rask bronkodilatasjon innen få minutter.",
+            "indication": "Hurtigvirkende anfallsmedisin ved astma og KOLS.",
+            "examNote": "Klassisk eksempel på GPCR (rask effekt) og β2-selektivitet (minimerer β1-takykardi i hjertet)."
+          },
+          {
+            "name": "Formoterol",
+            "focus": true,
+            "drugClass": "Langtidsvirkende β2-agonist (LABA)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Luftveier & allergi",
+            "target": "GPCR · β2-reseptor (agonist)",
+            "mech": "Stimulerer β2-reseptorer i bronkiene med både rask innsettende og langvarig bronkodilatasjon (~12 timer).",
+            "indication": "Fast vedlikeholdsbehandling ved KOLS og astma (ved astma alltid sammen med inhalasjonssteroid).",
+            "examNote": "Skiller seg fra salbutamol ved lang virketid (KK2); ved astma må LABA aldri brukes alene uten ICS."
+          },
+          {
+            "name": "Metoprolol",
+            "focus": true,
+            "drugClass": "Betablokker (β1-selektiv)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "GPCR · β1-reseptor (antagonist)",
+            "mech": "Blokkerer β1-adrenerge reseptorer i hjertet → reduserer puls, slagkraft, AV-ledning og O2-behov.",
+            "indication": "Hypertensjon, angina pectoris, etter hjerteinfarkt, hjertesvikt og frekvenskontroll ved atrieflimmer.",
+            "examNote": "Klassisk eksempel på reseptorantagonist og doseavhengig selektivitet: ved høye doser blokkeres også β2 i bronkiene (obs astma!)."
+          },
+          {
+            "name": "Adrenalin",
+            "focus": true,
+            "drugClass": "Ikke-selektiv adrenerg agonist",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "GPCR · α1-, β1- og β2-reseptorer (agonist)",
+            "mech": "α1 gir vasokonstriksjon (hever BT, demper slimhinneødem), β1 øker puls/slagkraft, β2 gir bronkodilatasjon og hemmer mastceller.",
+            "indication": "Førstevalg ved anafylaksi (i.m. i lår) og ved hjertestans (i.v.).",
+            "examNote": "Livreddende ved anafylaksi: 0,5 mg (0,5 mL av 1 mg/mL) INTRAMUSKULÆRT i utsiden av låret – ikke s.c. eller ufortynnet i.v."
+          },
+          {
+            "name": "Ipratropium",
+            "focus": true,
+            "drugClass": "Korttidsvirkende antikolinergikum (SAMA)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Luftveier & allergi",
+            "target": "GPCR · Muskarin M3-reseptor (antagonist)",
+            "mech": "Kompetitiv antagonist på muskarine acetylkolinreseptorer i luftveiene → hemmer parasympatisk bronkokonstriksjon og slimsekresjon.",
+            "indication": "KOLS og akutte forverringer av astma/KOLS.",
+            "examNote": "Reseptorantagonist som motvirker kolinerg (vagal) bronkial tonus; inhaleres lokalt med lav systemisk absorpsjon."
+          },
+          {
+            "name": "Tiotropium",
+            "focus": false,
+            "drugClass": "Langtidsvirkende antikolinergikum (LAMA)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Luftveier & allergi",
+            "target": "GPCR · Muskarin M3-reseptor (antagonist)",
+            "mech": "Langvarig blokade av muskarine M3-reseptorer i bronkiene → vedvarende bronkodilatasjon (~24 timer).",
+            "indication": "Fast vedlikeholdsbehandling ved KOLS (og tillegg ved alvorlig astma).",
+            "examNote": "Langtidsvirkende motstykke til ipratropium; doseres 1 gang daglig."
+          },
+          {
+            "name": "Morfin",
+            "focus": true,
+            "drugClass": "Sterkt opioid (full agonist)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "GPCR · μ-opioidreseptor (full agonist)",
+            "mech": "Aktiverer μ-opioidreseptorer i ryggmarg og hjerne → hemmer oppadstigende smertesignaler og endrer smerteopplevelsen.",
+            "indication": "Sterke akutte og kroniske smerter (traumer, postoperativt, kreft).",
+            "examNote": "Full agonist (høy Emax). Høy førstepassasjemetabolisme (lav p.o. biotilgjengelighet ~20–30 % → mye høyere p.o. enn i.v. dose). Obs respirasjonsdepresjon og obstipasjon."
+          },
+          {
+            "name": "Buprenorfin",
+            "focus": true,
+            "drugClass": "Sterkt opioid (partiell agonist)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "GPCR · μ-opioidreseptor (partiell agonist)",
+            "mech": "Binder til μ-opioidreseptoren med svært høy affinitet, men lavere maksimal effektivitet (Emax) enn morfin.",
+            "indication": "Moderate–sterke smerter (plaster/sublingualt) og LAR ved opioidavhengighet.",
+            "examNote": "KK3 (struktur–aktivitet): takeffekt på respirasjonsdepresjon, men så høy affinitet at det kan fortrenge fulle agonister (funksjonell antagonisme / abstinens)."
+          },
+          {
+            "name": "Kodein (+ paracetamol)",
+            "focus": true,
+            "drugClass": "Svakt opioid (prodrug)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "GPCR · μ-opioidreseptor (via morfin)",
+            "mech": "Inaktivt prodrug som O-demetyleres i leveren via CYP2D6 til aktivt morfin, som virker på μ-reseptorer.",
+            "indication": "Moderate til sterke smerter (ofte i kombinasjon med paracetamol – Paralgin forte).",
+            "examNote": "KK14 farmakogenetikk: CYP2D6-variasjon! Langsomme omsettere får null effekt; ultraraske danner mye morfin → kraftig sedasjon/overdosefare."
+          },
+          {
+            "name": "Tramadol",
+            "focus": false,
+            "drugClass": "Svakt/moderat opioid",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "GPCR · Svak μ-agonist + 5-HT/NA-reopptakshemmer",
+            "mech": "Svak μ-opioidagonist (delvis via CYP2D6) som i tillegg hemmer reopptak av serotonin og noradrenalin i CNS.",
+            "indication": "Moderate smerter når paracetamol/NSAID ikke strekker til.",
+            "examNote": "Lavere maksimal effektivitet (Emax) enn morfin; obs serotonergt syndrom sammen med SSRI."
+          },
+          {
+            "name": "Nalokson",
+            "focus": true,
+            "drugClass": "Opioidantidot",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "GPCR · μ-opioidreseptor (kompetitiv antagonist)",
+            "mech": "Ren kompetitiv antagonist (null egenaktivitet) som fortrenger opioider fra reseptoren og reverserer respirasjonsdepresjon raskt.",
+            "indication": "Akutt opioidoverdose (heroin, morfin, metadon) – nesespray eller injeksjon.",
+            "examNote": "Klassisk eksempel på affinitet (KK6): må ha høyere affinitet (lavere Kd) enn heroin/morfin for å fortrenge dem og vekke pasienten."
+          },
+          {
+            "name": "Klopidogrel",
+            "focus": true,
+            "drugClass": "Platehemmer (P2Y12-hemmer)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Blod & blodpropp",
+            "target": "GPCR · P2Y12 (ADP)-reseptor på blodplater",
+            "mech": "Blokkerer irreversibelt ADP-reseptoren P2Y12 på trombocytter → hemmer plateaktivering og plateaggregering.",
+            "indication": "Sekundærprofylakse etter hjerneslag/TIA, hjerteinfarkt og etter PCI/stenting.",
+            "examNote": "KK14 prodrug: må aktiveres i lever via CYP2C19! Genetisk nedsatt CYP2C19 eller enzymhemmere (f.eks. omeprazol) kan gi behandlingssvikt (nytt TIA)."
+          },
+          {
+            "name": "Valsartan",
+            "focus": false,
+            "drugClass": "Angiotensin II-reseptorblokker (ARB)",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "GPCR · AT1-reseptor (antagonist)",
+            "mech": "Blokkerer direkte AT1-reseptoren for angiotensin II → vasodilatasjon og mindre aldosteron, UTEN å hemme bradykininnedbrytning.",
+            "indication": "Hypertensjon og hjertesvikt (ofte alternativ ved tørrhoste av ACE-hemmer).",
+            "examNote": "Gir ikke tørrhoste slik ACE-hemmere gjør, men har samme forsiktighetsregler (graviditet, hyperkalemi, efferent arteriole/NSAID)."
+          },
+          {
+            "name": "Semaglutid",
+            "focus": false,
+            "drugClass": "GLP-1-reseptoragonist",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "GPCR · GLP-1-reseptor (agonist)",
+            "mech": "Etterligner tarmhormonet GLP-1 → stimulerer glukoseavhengig insulinutskillelse, hemmer glukagon, forsinker magetømming og øker metthet.",
+            "indication": "Diabetes mellitus type 2 og vektreduksjon ved fedme/overvekt.",
+            "examNote": "Glukoseavhengig mekanisme gir lav risiko for hypoglykemi alene; gunstig kardiovaskulær profil."
+          },
+          {
+            "name": "Metoklopramid",
+            "focus": false,
+            "drugClass": "Antiemetikum / prokinetikum",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "GPCR · Dopamin D2-reseptor (antagonist)",
+            "mech": "Blokkerer dopamin D2-reseptorer i kvalmesenteret og GI-traktus → demper kvalme og øker tømmingshastigheten fra magesekken.",
+            "indication": "Kvalme og oppkast (f.eks. migrene, postoperativt, cellegift).",
+            "examNote": "Krysser blod-hjerne-barrieren → kan gi ekstrapyramidale bivirkninger (dystoni/parkinsonisme), brukes derfor kortvarig."
+          },
+          {
+            "name": "Desloratadin",
+            "focus": false,
+            "drugClass": "2. generasjons antihistamin",
+            "mechGroup": "1. G-proteinkoplede reseptorer (GPCR)",
+            "sysGroup": "Luftveier & allergi",
+            "target": "GPCR · Histamin H1-reseptor (antagonist)",
+            "mech": "Blokkerer perifere H1-reseptorer og demper kløe, nysing, renning og hevelse utløst av histamin.",
+            "indication": "Allergisk rhinitt (pollenallergi) og elveblest (urtikaria).",
+            "examNote": "Krysser blod-hjerne-barrieren i liten grad → langt mindre tretthet enn 1. generasjons antihistaminer."
+          },
+          {
+            "name": "Diazepam",
+            "focus": true,
+            "drugClass": "Benzodiazepin",
+            "mechGroup": "2. Ionekanaler (ligand- og spenningsstyrte)",
+            "sysGroup": "Nervesystemet (CNS)",
+            "target": "Ligandstyrt ionekanal · GABA-A (positiv allosterisk modulator)",
+            "mech": "Binder til et allosterisk sete på GABA-A-reseptoren og forsterker kroppens egen GABA → økt Cl⁻-innstrømning og dempet nerveaktivitet.",
+            "indication": "Akutte krampeanfall/status epilepticus, akutt angst/uro, muskelspasmer og alkoholabstinens.",
+            "examNote": "KK2 (allosterisk) + KK13 (Vd): 98–99 % proteinbundet, men likevel STORT distribusjonsvolum (Vd) fordi det er svært fettløselig (fordeles til hjerne/fett)."
+          },
+          {
+            "name": "Zopiklon",
+            "focus": false,
+            "drugClass": "Z-hypnotikum (innsovningsmiddel)",
+            "mechGroup": "2. Ionekanaler (ligand- og spenningsstyrte)",
+            "sysGroup": "Nervesystemet (CNS)",
+            "target": "Ligandstyrt ionekanal · GABA-A (positiv allosterisk modulator)",
+            "mech": "Binder allosterisk på GABA-A-reseptoren (ligner benzodiazepiner) og gir rask søvninduksjon.",
+            "indication": "Kortvarig behandling av alvorlige søvnvansker (insomni).",
+            "examNote": "Toleranse, avhengighet og økt fall-/deliriumrisiko hos eldre ved lengre tids bruk."
+          },
+          {
+            "name": "Amlodipin",
+            "focus": false,
+            "drugClass": "Kalsiumkanalblokker (dihydropyridin)",
+            "mechGroup": "2. Ionekanaler (ligand- og spenningsstyrte)",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "Spenningsstyrt L-type Ca²⁺-kanal (blokker)",
+            "mech": "Blokkerer spenningsstyrte L-type Ca²⁺-kanaler i glatt karmuskulatur → avslapning av arterioler (vasodilatasjon) og lavere perifer motstand.",
+            "indication": "Hypertensjon og stabil angina pectoris.",
+            "examNote": "Typisk bivirkning er deklive ankelødemer (dilaterer prekapillære arterioler mer enn venoler)."
+          },
+          {
+            "name": "Insulin (s.c.)",
+            "focus": true,
+            "drugClass": "Hormon / antidiabetikum",
+            "mechGroup": "3. Kinasekoplede reseptorer",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "Kinasekoplet reseptor · Insulinreseptor (tyrosinkinase)",
+            "mech": "Aktiverer insulinreseptorer i cellemembranen → øker glukoseopptak i muskel/fettvev (GLUT4) og hemmer glukoneogenese og lipolyse.",
+            "indication": "Diabetes mellitus type 1 (livsnødvendig) og type 2 ved utilstrekkelig effekt av andre midler.",
+            "examNote": "KK10–11: Langtidsvirkende insulin har forlenget virketid fordi produsenten har endret ABSORPSJONEN fra subkutant vev. Hovedrisiko: hypoglykemi."
+          },
+          {
+            "name": "Flutikason",
+            "focus": true,
+            "drugClass": "Inhalasjonsglukokortikoid (ICS)",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Luftveier & allergi",
+            "target": "Kjernereseptor · Glukokortikoidreseptor",
+            "mech": "Diffunderer inn i cellene, binder kjernereseptorer og endrer gentranskripsjon → demper kronisk betennelse i luftveiene.",
+            "indication": "Forebyggende vedlikeholdsbehandling ved astma (og utvalgte KOLS-pasienter).",
+            "examNote": "KK1/KK5 (Case Vera): Kjernereseptorer gir treg innsettende effekt (dager–uker til full effekt). Pasienten må informeres for å unngå tidlig seponering! Skyll munn mot sopp."
+          },
+          {
+            "name": "Mometason",
+            "focus": true,
+            "drugClass": "Sterkt lokalt glukokortikoid",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Luftveier & allergi",
+            "target": "Kjernereseptor · Glukokortikoidreseptor",
+            "mech": "Binder intracellulære glukokortikoidreseptorer og demper lokal inflammasjon i neseslimhinne eller hud.",
+            "indication": "Allergisk rhinitt og nesepolypper (nesespray), samt eksem/psoriasis (krem/salve).",
+            "examNote": "KK10–11: Som nesespray har mometason svært lav systemisk biotilgjengelighet (< 1 %) → gir normalt ikke systemiske bivirkninger som høyt blodsukker."
+          },
+          {
+            "name": "Prednisolon",
+            "focus": false,
+            "drugClass": "Systemisk glukokortikoid",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "Kjernereseptor · Glukokortikoidreseptor",
+            "mech": "Regulerer gentranskripsjon i de fleste vev → hemmer inflammatoriske cytokiner og demper immunsystemet kraftig.",
+            "indication": "Akutt astma-/KOLS-forverring, autoimmune/inflammatoriske sykdommer (PMR, IBD) og kraftige allergiske reaksjoner.",
+            "examNote": "Ved langvarig bruk (> 2–3 uker): aldri bråseponer (fare for binyrebarksvikt!). Bivirkninger: hyperglykemi, osteoporose, infeksjonsfare, sårbar hud."
+          },
+          {
+            "name": "Hydrokortisonbutyrat",
+            "focus": false,
+            "drugClass": "Middels sterkt lokalt glukokortikoid (gr. II)",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Kjernereseptor · Glukokortikoidreseptor (hud)",
+            "mech": "Demper lokal inflammasjon, kløe og rødme i huden via glukokortikoidreseptorer.",
+            "indication": "Atopisk eksem, kontakteksem og andre inflammatoriske hudlidelser.",
+            "examNote": "Lokal behandling begrenser systemisk eksponering; langvarig overbruk på tynn hud kan gi hudatrofi."
+          },
+          {
+            "name": "Betametason + kalsipotriol",
+            "focus": false,
+            "drugClass": "Lokal kombinasjon mot psoriasis",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Kjernereseptorer · Glukokortikoid- + vitamin D-reseptor",
+            "mech": "Betametason (sterkt steroid) demper betennelsen, mens kalsipotriol (vit D-analog) bremser overproduksjon av keratinocytter.",
+            "indication": "Lokalbehandling av psoriasis vulgaris.",
+            "examNote": "Kombinerer antiinflammatorisk og antiproliferativ virkning via to ulike kjernereseptorer i huden."
+          },
+          {
+            "name": "Spironolakton",
+            "focus": false,
+            "drugClass": "Kaliumsparende diuretikum / MRA",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "Kjernereseptor · Mineralkortikoid- (aldosteron-) reseptor",
+            "mech": "Blokkerer aldosteronreseptorer i nyrenes samlerør → økt utskillelse av Na⁺ og vann mens K⁺ holdes tilbake.",
+            "indication": "Hjertesvikt (HFrEF), resistent hypertensjon, ascites ved levercirrhose og hyperaldosteronisme.",
+            "examNote": "Kaliumsparende! Obs hyperkalemi, særlig i kombinasjon med ACE-hemmer/ARB eller ved redusert nyrefunksjon."
+          },
+          {
+            "name": "Levotyroksinnatrium",
+            "focus": false,
+            "drugClass": "Syntetisk stoffskiftehormon (T4)",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "Kjernereseptor · Tyreoideahormonreseptor (via T3)",
+            "mech": "Omdannes i perifert vev til aktivt T3 som binder kjernereseptorer og regulerer stoffskifte, energiomsetning og vekst.",
+            "indication": "Lavt stoffskifte (hypotyreose).",
+            "examNote": "Lang halveringstid; absorpsjonen hemmes av kalsium/jern (bør tas adskilt, f.eks. fastende om morgenen)."
+          },
+          {
+            "name": "Levonorgestrel + etinyløstradiol",
+            "focus": false,
+            "drugClass": "Kombinasjons-p-pille (gestagen + østrogen)",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "Kjernereseptorer · Østrogen- og progesteronreseptorer",
+            "mech": "Gir negativ tilbakekobling til hypofysen (hemmer LH og FSH) → hindrer eggløsning og gjør livmorhalsslimet seigt.",
+            "indication": "Prevensjon (samt menstruasjonssmerter/-blødninger).",
+            "examNote": "Østrogen øker risikoen for venøs tromboembolisme (DVT/LE); CYP-induktorer (f.eks. johannesurt) kan gi sviktende effekt."
+          },
+          {
+            "name": "Kolekalsiferol (vitamin D3)",
+            "focus": false,
+            "drugClass": "Vitamin / hormonforløper",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Kjernereseptor · Vitamin D-reseptor (via kalsitriol)",
+            "mech": "Omdannes i lever og nyre til aktivt kalsitriol → øker opptaket av kalsium og fosfat fra tarmen og sikrer benmineralisering.",
+            "indication": "Vitamin D-mangel og forebygging/behandling av osteoporose.",
+            "examNote": "Fettløselig vitamin som aktiveres i to steg (lever → nyre)."
+          },
+          {
+            "name": "Adapalen + benzoylperoksid",
+            "focus": false,
+            "drugClass": "Kombinasjonsmiddel mot akne",
+            "mechGroup": "4. Intracellulære kjernereseptorer",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Kjernereseptor (retinoid) + oksidativ antibakteriell effekt",
+            "mech": "Adapalen (retinoid) normaliserer cellefornyelsen i talgkjertler og demper betennelse; benzoylperoksid dreper aknebakterier og løser hudormer.",
+            "indication": "Lokalbehandling av akne vulgaris.",
+            "examNote": "Gir ikke antibiotikaresistens; retinoider er kontraindisert i graviditet."
+          },
+          {
+            "name": "Acetylsalisylsyre (ASA)",
+            "focus": true,
+            "drugClass": "Platehemmer (lavdose)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Enzym · COX-1 (irreversibel/kovalent inhibitor)",
+            "mech": "Binder kovalent (irreversibelt) til COX-1 i blodplater → stopper tromboksan A2-syntese → hemmer plateaggregering.",
+            "indication": "Forebygging av hjerteinfarkt, hjerneslag og koronarsykdom (typisk 75 mg daglig).",
+            "examNote": "KK2 klassiker: Blodplater mangler cellekjerne og kan ikke lage nytt COX-1 → effekten varer hele platens levetid (7–10 dager)!"
+          },
+          {
+            "name": "Ibuprofen",
+            "focus": true,
+            "drugClass": "NSAID (ikke-steroid antiinflammatorisk)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "Enzym · COX-1 og COX-2 (reversibel inhibitor)",
+            "mech": "Hemmer reversibelt COX-1/COX-2 → redusert prostaglandinsyntese → smertestillende, febernedsettende og betennelsesdempende.",
+            "indication": "Lette–moderate smerter, feber, muskel-/leddplager og menstruasjonssmerter.",
+            "examNote": "TBL Arve: Gir konstriksjon av AFFERENT arteriole i nyren! Sammen med ACE-hemmer (dilaterer efferent) faller GFR bratt → akutt nyreskade og metformin-fare. Obs magesår/blødning."
+          },
+          {
+            "name": "Diklofenak",
+            "focus": true,
+            "drugClass": "NSAID",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "Enzym · COX-1 og COX-2 (reversibel inhibitor)",
+            "mech": "Hemmer reversibelt COX-1/COX-2 → redusert prostaglandindannelse → kraftig analgetisk og antiinflammatorisk effekt.",
+            "indication": "Akutt smerte (særlig nyresteinskolikk), artrose, revmatoid artritt og Bekhterevs sykdom.",
+            "examNote": "KK10–11: Finnes som tabletter, stikkpiller, gel og injeksjon. Høyere kardiovaskulær tromboserisiko enn ibuprofen; unngå ved ulcus, hjerte- eller nyresvikt."
+          },
+          {
+            "name": "Paracetamol",
+            "focus": true,
+            "drugClass": "Analgetikum og antipyretikum",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "Enzym · Sentral COX-peroksidase (+ AM404 → TRPV1/CB1)",
+            "mech": "Virker primært i CNS (hemmer sentral prostaglandinsyntese og danner AM404) → smertestillende og febernedsettende, minimalt antiinflammatorisk.",
+            "indication": "Førstevalg ved lette–moderate smerter og feber (skånsomt for mage og nyrer).",
+            "examNote": "KK15 + TBL Helene: Overdose metter fase 2 (nullteordens kinetikk) → CYP2E1 danner levertoksisk NAPQI → glutation tømmes → leversvikt. Antidot: N-acetylcystein!"
+          },
+          {
+            "name": "Ramipril",
+            "focus": true,
+            "drugClass": "ACE-hemmer (prodrug)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "Enzym · ACE (reversibel inhibitor via ramiprilat)",
+            "mech": "Hemmer omdanning av angiotensin I til II → vasodilatasjon (inkl. efferent arteriole i nyren) og mindre aldosteron; øker også bradykinin.",
+            "indication": "Hypertensjon, hjertesvikt (HFrEF), etter hjerteinfarkt og diabetisk nyrebeskyttelse.",
+            "examNote": "KK4 + TBL Arve: Opphopning av bradykinin gir TØRRHOSTE (og sjeldent angioødem). Sammen med NSAID faller GFR kraftig. Kontraindisert i graviditet."
+          },
+          {
+            "name": "Apiksaban",
+            "focus": true,
+            "drugClass": "Direktevirkende peroral antikoagulant (DOAK)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Enzym · Koagulasjonsfaktor Xa (direkte, reversibel inhibitor)",
+            "mech": "Hemmer faktor Xa direkte i blodet → redusert omdanning av protrombin til trombin → hemmer fibrindannelse og blodproppvekst.",
+            "indication": "Slagprofylakse ved atrieflimmer samt behandling/forebygging av DVT og lungeemboli.",
+            "examNote": "KK18 + TBL Vera: Skilles ut via BÅDE lever/galle (~75 %) og nyrer (~25 %). Ukompliserte blåmerker er IKKE grunn til å bråseponere under DVT-behandling!"
+          },
+          {
+            "name": "Dalteparin",
+            "focus": true,
+            "drugClass": "Antikoagulant (lavmolekylært heparin / LMWH)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Antitrombin III → hemmer faktor Xa (og noe trombin)",
+            "mech": "Binder til antitrombin III og forsterker hemmingen av koagulasjonsfaktor Xa kraftig → hemmer koagulasjonskaskaden.",
+            "indication": "Forebygging og behandling av DVT/lungeemboli (s.c.) og ved akutt koronarsyndrom.",
+            "examNote": "KK13: Svært lavt distribusjonsvolum (Vd ≈ 40–60 mL/kg = plasmavolumet), noe som er ideelt fordi målet er i blodbanen."
+          },
+          {
+            "name": "Warfarin",
+            "focus": false,
+            "drugClass": "Antikoagulant (vitamin K-antagonist)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Enzym · Vitamin K-epoksidreduktase (lever)",
+            "mech": "Reduserer leversyntesen av vitamin K-avhengige koagulasjonsfaktorer (II, VII, IX og X).",
+            "indication": "Mekanisk hjerteventil, moderat–alvorlig revmatisk mitralstenose, atrieflimmer og VTE.",
+            "examNote": "Smalt terapeutisk vindu, krever jevnlig INR-måling (typisk 2–3), langsom innsettende effekt og mange interaksjoner."
+          },
+          {
+            "name": "Atorvastatin",
+            "focus": false,
+            "drugClass": "Statin (lipidsenkende)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "Enzym · HMG-CoA-reduktase (lever)",
+            "mech": "Hemmer kolesterolsyntesen i leveren → levercellene oppregulerer LDL-reseptorer og fjerner mer LDL-kolesterol fra blodet.",
+            "indication": "Hyperkolesterolemi og primær-/sekundærprofylakse mot hjerteinfarkt og hjerneslag.",
+            "examNote": "Obs muskelsmerter/myopati, spesielt ved CYP3A4-hemming (f.eks. makrolider som erytromycin/klaritromycin med simvastatin/atorvastatin)."
+          },
+          {
+            "name": "Allopurinol",
+            "focus": true,
+            "drugClass": "Urinsyresenkende middel",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Enzym · Xantinoksidase (inhibitor)",
+            "mech": "Hemmer xantinoksidase → reduserer dannelsen av urinsyre fra puriner → senker urinsyrenivået i blodet.",
+            "indication": "Forebygging av anfall ved urinsyregikt (podagra).",
+            "examNote": "KK18: Den aktive metabolitten (oksypurinol) utskilles via nyrene → dosen MÅ reduseres ved nedsatt nyrefunksjon!"
+          },
+          {
+            "name": "Metformin",
+            "focus": true,
+            "drugClass": "Antidiabetikum (biguanid)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "Levermetabolisme (hemmer glukoneogenese / AMPK)",
+            "mech": "Reduserer glukoseproduksjonen i leveren og øker insulinfølsomheten i muskel og fettvev → senker blodsukkeret uten hypoglykemi alene.",
+            "indication": "Førstevalg ved diabetes mellitus type 2.",
+            "examNote": "KK16/KK18/TBL: Skilles ut UENDRET renalt (renal clearance ∝ eGFR). Ved akutt nyresvikt/lav eGFR: fare for akkumulering og livstruende LAKTACIDOSE → pauser ved akutt sykdom, kontraindisert ved eGFR < 30."
+          },
+          {
+            "name": "Nitroglycerin (s.l.)",
+            "focus": true,
+            "drugClass": "Organisk nitrat (vasodilatator)",
+            "mechGroup": "5. Enzymer (enzymhemmere & NO-donor)",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "NO-donor → aktiverer guanylyl syklase (↑ cGMP)",
+            "mech": "Omdannes til nitrogenmonoksid (NO) i karveggen → relakserer glatt karmuskulatur (særlig vener → lavere preload/O2-behov + koronardilatasjon).",
+            "indication": "Akutte anfall av angina pectoris (brystsmerter).",
+            "examNote": "KK11: Gis sublingualt for å gå rett i systemisk blod og unngå nesten 100 % førstepassasjemetabolisme i leveren! Kontraindisert ved PDE5-hemmer / hypotensjon."
+          },
+          {
+            "name": "Furosemid",
+            "focus": true,
+            "drugClass": "Slyngediuretikum",
+            "mechGroup": "6. Transportproteiner & pumper",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "Transportør · Na⁺/K⁺/2Cl⁻ (NKCC2) i Henles sløyfe",
+            "mech": "Hemmer NKCC2 i tykk ascenderende del av Henles sløyfe (der ~25 % av Na⁺ reabsorberes) → kraftig diurese og natriurese (+ K⁺-tap).",
+            "indication": "Ødemer (hjerte-, nyre-, leversvikt) og akutt lungeødem.",
+            "examNote": "KK7–8/KK10–11: Høyere maksimal effektivitet (high ceiling, Emax = 2,5), men lavere potens (ED50 = 1,0) enn hydroklortiazid. Gis i.v. ved lungeødem for umiddelbar effekt."
+          },
+          {
+            "name": "Hydroklortiazid",
+            "focus": true,
+            "drugClass": "Tiaziddiuretikum",
+            "mechGroup": "6. Transportproteiner & pumper",
+            "sysGroup": "Hjerte, blodtrykk & kar",
+            "target": "Transportør · Na⁺/Cl⁻ (NCC) i distale tubulus",
+            "mech": "Hemmer Na⁺/Cl⁻-kotransportøren i distale tubulus (~5–7 % av Na⁺) → økt utskillelse av Na⁺/vann og lavere perifer karmotstand over tid.",
+            "indication": "Hypertensjon og milde ødemer.",
+            "examNote": "KK7–8: Høyere POTENS (lavere ED50 = 0,1), men lavere maksimal EFFEKTIVITET (low ceiling, Emax = 1,0) enn furosemid. Kan gi hypokalemi/hyponatremi."
+          },
+          {
+            "name": "Pantoprazol",
+            "focus": false,
+            "drugClass": "Protonpumpehemmer (PPI)",
+            "mechGroup": "6. Transportproteiner & pumper",
+            "sysGroup": "Stoffskifte, hormoner & mage/tarm",
+            "target": "Pumpe · H⁺/K⁺-ATPase i magesekkens parietalceller",
+            "mech": "Hemmer irreversibelt protonpumpen i parietalcellene → blokkerer siste trinn i magesyresekresjonen kraftig.",
+            "indication": "Reflukssykdom (GØRS), magesår (ulcus), H. pylori-kur og magesårprofylakse ved NSAID.",
+            "examNote": "Irreversibel pumpehemmer; pantoprazol har mindre CYP2C19-interaksjon med klopidogrel enn omeprazol."
+          },
+          {
+            "name": "Sertralin",
+            "focus": false,
+            "drugClass": "Antidepressivum (SSRI)",
+            "mechGroup": "6. Transportproteiner & pumper",
+            "sysGroup": "Nervesystemet (CNS)",
+            "target": "Transportør · Serotonintransportøren (SERT)",
+            "mech": "Blokkerer selektivt reopptak av serotonin (5-HT) i presynaptiske nerveceller → økt serotonin i synapsespalten i CNS.",
+            "indication": "Depresjon, angstlidelser, panikklidelse, tvangslidelse (OCD) og PTSD.",
+            "examNote": "Klassisk eksempel på selektiv transporterhemmer (KK2). Obs økt blødningsrisiko med NSAIDs og serotonergt syndrom med tramadol."
+          },
+          {
+            "name": "Benzylpenicillin",
+            "focus": true,
+            "drugClass": "Smalspektret betalaktamantibiotikum (i.v.)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakteriell cellevegg (PBP – baktericid)",
+            "mech": "Binder penicillinbindende proteiner og hemmer celleveggsyntesen → bakterien sprekker (særlig grampositive kokker som pneumokokker/streptokokker).",
+            "indication": "Alvorlige sykehusinfeksjoner: pneumoni, sepsis og bakteriell meningitt.",
+            "examNote": "KK12–13: Vd ≈ 0,35 L/kg. Krysser normalt blod-hjerne-barrieren dårlig, men ved MENINGITT øker inflammasjon permeabiliteten slik at det virker i CNS!"
+          },
+          {
+            "name": "Fenoksymetylpenicillin",
+            "focus": false,
+            "drugClass": "Smalspektret betalaktamantibiotikum (p.o.)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakteriell cellevegg (PBP – baktericid)",
+            "mech": "Syrestabilt penicillin (tåler magesyre) som hemmer bakteriell celleveggsyntese med smalt grampositivt spektrum.",
+            "indication": "Førstevalg ved luftveisinfeksjoner (streptokokk-halsbetennelse, pneumoni, otitt) og erysipelas.",
+            "examNote": "Norsk smalspektret førstevalg i allmennpraksis – skåner normalfloraen og begrenser resistens."
+          },
+          {
+            "name": "Pivmecillinam",
+            "focus": false,
+            "drugClass": "Betalaktamantibiotikum (p.o., prodrug)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakteriell cellevegg (gramnegative staver)",
+            "mech": "Prodrug som omdannes til mecillinam, hemmer celleveggsyntesen hos gramnegative staver (særlig E. coli) og oppkonsentreres kraftig i urinen.",
+            "indication": "Førstevalg ved ukomplisert urinveisinfeksjon (blærekatarr).",
+            "examNote": "Smalt urinveismiddel med lav resistensutvikling."
+          },
+          {
+            "name": "Amoksicillin",
+            "focus": false,
+            "drugClass": "Bredere betalaktamantibiotikum (p.o.)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakteriell cellevegg (PBP – baktericid)",
+            "mech": "Hemmer bakteriell celleveggsyntese og dekker i tillegg til streptokokker også flere gramnegative bakterier (f.eks. H. influenzae).",
+            "indication": "KOLS-forverring, pneumoni, otitt/sinusitt, borreliose og H. pylori-behandling.",
+            "examNote": "Ikke stabilt mot betalaktamase fra gule stafylokokker (bruk dikloksacillin mot S. aureus)."
+          },
+          {
+            "name": "Dikloksacillin",
+            "focus": false,
+            "drugClass": "Penicillinasestabilt betalaktamantibiotikum",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakteriell cellevegg (resistent mot penicillinase)",
+            "mech": "Hemmer bakteriell celleveggsyntese og motstår nedbrytning fra betalaktamase (penicillinase) produsert av gule stafylokokker.",
+            "indication": "Hud- og bløtdelsinfeksjoner med S. aureus (sårinfeksjon, mastitt, abscesser).",
+            "examNote": "Førstevalg ved mistenkt gule stafylokokker i hud/bløtvev."
+          },
+          {
+            "name": "Gentamicin",
+            "focus": true,
+            "drugClass": "Aminoglykosid (i.v.)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakterielt ribosom · 30S-subenheten (baktericid)",
+            "mech": "Binder 30S-ribosomet og gir feilavlesning av mRNA → raskt baktericid, særlig mot gramnegative staver.",
+            "indication": "Alvorlige sykehusinfeksjoner som sepsis og alvorlig pyelonefritt (ofte sammen med benzylpenicillin).",
+            "examNote": "KK12–13: HYDROFILT molekyl som fordeler seg i ekstracellulærvæsken. Ved sepsis + ødemer/væsketilførsel ØKER Vd → lavere toppkonsentrasjon (Cmax)! Obs nyre-/øretoksisitet."
+          },
+          {
+            "name": "Erytromycin",
+            "focus": true,
+            "drugClass": "Makrolidantibiotikum",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakterielt ribosom · 50S-subenheten (bakteriostatisk)",
+            "mech": "Binder 50S-ribosomsubenheten og hemmer bakteriell proteinsyntese.",
+            "indication": "Atypiske luftveisinfeksjoner (Mycoplasma, Chlamydia) og ved penicillinallergi.",
+            "examNote": "Introcase: KRAFTIG CYP3A4-hemmer! Sammen med simvastatin ga det statinakkumulering og myopati/rabdomyolyse."
+          },
+          {
+            "name": "Doksysyklin",
+            "focus": false,
+            "drugClass": "Tetrasyklin",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakterielt ribosom · 30S-subenheten (bakteriostatisk)",
+            "mech": "Binder 30S-subenheten på bakteriens ribosom og hemmer proteinsyntesen.",
+            "indication": "Genital klamydia, atypisk pneumoni, KOLS-forverring, borreliose og akne.",
+            "examNote": "Unngå samtidig kalsium/jern/melk (kelering hemmer absorpsjon) og sollys (fotosensitivitet); unngås hos barn < 8 år og gravide."
+          },
+          {
+            "name": "Fusidinsyre",
+            "focus": false,
+            "drugClass": "Lokalt antibiotikum",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakteriell proteinsyntese (lokal)",
+            "mech": "Hemmer bakteriell proteinsyntese, særlig effektiv mot gule stafylokokker (S. aureus).",
+            "indication": "Overfladiske hudinfeksjoner (impetigo/brennkopper) og bakteriell øyekatarr.",
+            "examNote": "Brukes lokalt (salve/øyedråper), men restriktivt ved impetigo pga. resistensfare."
+          },
+          {
+            "name": "Ciprofloksacin",
+            "focus": false,
+            "drugClass": "Fluorokinolon",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Bakterielle DNA-enzymer (DNA-gyrase / topoisomerase IV)",
+            "mech": "Blokkerer bakterienes DNA-kopiering og dreper bakterien (bredt gramnegativt spektrum inkl. Pseudomonas).",
+            "indication": "Kompliserte UVI/pyelonefritt, prostatitt og visse alvorlige GI-/vevsinfeksjoner.",
+            "examNote": "Bredspektret og sterkt resistensdrivende → brukes kun når smalspektrede midler ikke kan brukes (obs seneskader)."
+          },
+          {
+            "name": "Trimetoprim-sulfa",
+            "focus": false,
+            "drugClass": "Folsyresyntesehemmer (kombinasjon)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "To påfølgende enzymer i bakteriell folsyresyntese",
+            "mech": "Trimetoprim + sulfametoksazol blokkerer bakterienes folsyre- og DNA-syntese i to trinn (synergistisk effekt).",
+            "indication": "UVI/pyelonefritt, visse luftveisinfeksjoner og Pneumocystis-pneumoni.",
+            "examNote": "Klassisk eksempel på farmakodynamisk synergisme; kan gi hyperkalemi og lett falsk kreatininstigning."
+          },
+          {
+            "name": "Flukonazol",
+            "focus": false,
+            "drugClass": "Antimykotikum (azol)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Soppens cellemembran (ergosterolsyntese)",
+            "mech": "Hemmer syntesen av ergosterol i soppens cellemembran → soppen slutter å vokse / dør.",
+            "indication": "Soppinfeksjoner (særlig Candida i skjede, munn/spiserør eller systemisk).",
+            "examNote": "Azoler hemmer ofte menneskelige CYP-enzymer (f.eks. CYP2C9/CYP2C19/CYP3A4) → sjekk alltid interaksjoner."
+          },
+          {
+            "name": "Valaciklovir",
+            "focus": false,
+            "drugClass": "Antiviralt middel (prodrug)",
+            "mechGroup": "7. Mikrobielle mål (bakterier, sopp & virus)",
+            "sysGroup": "Infeksjoner (bakterier, sopp & virus)",
+            "target": "Viral DNA-polymerase (aktiveres selektivt i virusinfiserte celler)",
+            "mech": "Prodrug til aciklovir (bedre peroral biotilgjengelighet) som aktiveres av viralt enzym og stopper virusets DNA-replikasjon.",
+            "indication": "Herpes simplex (munnsår, genital herpes) og helvetesild (herpes zoster).",
+            "examNote": "Høy selektivitet for infiserte celler gir lite bivirkninger; krever tidlig oppstart og nyretilpasning."
+          },
+          {
+            "name": "N-acetylcystein (NAC)",
+            "focus": true,
+            "drugClass": "Antidot ved paracetamolforgiftning",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Smerte, feber & betennelse",
+            "target": "Biokjemisk substrat → gjenoppfyller glutation i lever",
+            "mech": "Tilfører cystein slik at leveren danner nytt glutation, som binder og inaktiverer den levertoksiske paracetamolmetabolitten NAPQI.",
+            "indication": "Akutt eller gjentatt paracetamoloverdose (gis i.v.).",
+            "examNote": "TBL Helene: Tilnærmet full beskyttelse mot alvorlig leverskade dersom oppstart innen 8 timer etter inntak."
+          },
+          {
+            "name": "Alendronsyre",
+            "focus": false,
+            "drugClass": "Bisfosfonat",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Beinvev · Hemmer osteoklaster",
+            "mech": "Binder seg til hydroksyapatitt/kalsium i skjelettet og hemmer osteoklastenes nedbrytning av beinvev → økt bentetthet.",
+            "indication": "Behandling og forebygging av osteoporose (benskjørhet).",
+            "examNote": "Må tas fastende med rikelig vann i oppreist stilling (unngå øsofagitt og dårlig absorpsjon)."
+          },
+          {
+            "name": "Kaliumklorid",
+            "focus": false,
+            "drugClass": "Elektrolytttilskudd",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Elektrolyttbalanse · Hvilemembranpotensial",
+            "mech": "Tilfører K⁺-ioner som er avgjørende for normalt hvilemembranpotensial og elektrisk ledning i hjerte, nerver og muskler.",
+            "indication": "Forebygging og behandling av hypokalemi (f.eks. ved bruk av furosemid eller hydroklortiazid).",
+            "examNote": "Aldri ufortynnet bolus i.v. (dødelig arytmi!); følg s-kalium ved kombinasjon med RAAS-hemmere."
+          },
+          {
+            "name": "Jern(II)sulfat",
+            "focus": false,
+            "drugClass": "Jerntilskudd",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Hemoglobinsyntese i beinmarg",
+            "mech": "Tilfører toverdig jern (Fe²⁺) som byggestein for hemoglobin i røde blodceller.",
+            "indication": "Jernmangel og jernmangelanemi.",
+            "examNote": "Kan hemme absorpsjon av bl.a. tetrasykliner og levotyroksin; gir ofte mørk avføring og GI-plager."
+          },
+          {
+            "name": "Vitamin B12 (kobalamin)",
+            "focus": false,
+            "drugClass": "Vitamin",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Kofaktor · DNA-syntese og myelin",
+            "mech": "Essensiell kofaktor for DNA-syntese, erytropoese og vedlikehold av nervenes myelinskjeder.",
+            "indication": "Vitamin B12-mangel, megaloblastisk anemi og B12-nevropati.",
+            "examNote": "Krever intrinsic factor i ventrikkelen for normalt opptak (ellers injeksjon eller høydose p.o.)."
+          },
+          {
+            "name": "Folsyre (vitamin B9)",
+            "focus": false,
+            "drugClass": "Vitamin",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Kofaktor · DNA-syntese og celledeling",
+            "mech": "Nødvendig kofaktor for DNA-syntese og rask celledeling i beinmarg og hos foster.",
+            "indication": "Folatmangel, megaloblastisk anemi og forebygging av nevralrørsdefekter i tidlig svangerskap.",
+            "examNote": "Sjekk alltid B12 samtidig ved anemi – folsyre alene kan maskere B12-mangel mens nerveskaden fortsetter."
+          },
+          {
+            "name": "Kalsium med vitamin D",
+            "focus": false,
+            "drugClass": "Mineral- og vitamintilskudd",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Hud, skjelett, urinsyre & mineraler",
+            "target": "Beinmineralisering og tarmabsorpsjon",
+            "mech": "Tilfører kalsium som hovedbyggestein i beinvev, sammen med vitamin D som sikrer effektivt opptak fra tarmen.",
+            "indication": "Grunnbehandling ved osteoporose (særlig med alendronsyre eller langvarig prednisolon) og mangeltilstander.",
+            "examNote": "Tas adskilt fra bisfosfonater, levotyroksin og doksysyklin (binder seg og reduserer absorpsjon)."
+          },
+          {
+            "name": "Glukose 5 %",
+            "focus": false,
+            "drugClass": "Intravenøs væske",
+            "mechGroup": "8. Antidoter, beinvev, tilskudd & væske",
+            "sysGroup": "Blod & blodpropp",
+            "target": "Væskerom (fordeles i hele kroppens vannfase)",
+            "mech": "Etter at glukosen tas opp i cellene og forbrennes, blir løsningen i praksis fritt vann som fordeles i både ekstra- og intracellulærrommet.",
+            "indication": "Erstatning av fritt vanntap/dehydrering og som bærervæske for i.v. legemidler.",
+            "examNote": "Egner seg IKKE alene som volumekspander ved blødningssjokk (blir ikke værende i blodbanen)."
+          }
+        ]
       }
     ];
 
@@ -18864,7 +19835,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 32;
+    const DEFAULT_TASKS_VERSION = 33;
 
     const SEMESTERS = {
       MED5: {
@@ -18945,7 +19916,12 @@
       manageTab: 'import',   // 'import' | 'editor' | 'topics' | 'backup'
       editingTaskId: null,
       topicManageSearch: '',
-      lightboxZoom: 1
+      lightboxZoom: 1,
+      overviewGroupBy: 'mechanism',
+      overviewOnlyFocus: false,
+      overviewSearch: '',
+      overviewQuizMode: false,
+      overviewRevealed: {}
     };
 
     let examTimerInterval = null;
@@ -19108,6 +20084,9 @@
               } else if (dt.type === 'checklist' && Array.isArray(dt.checklist)) {
                 t.checklist = JSON.parse(JSON.stringify(dt.checklist));
                 t.maxPoints = dt.maxPoints || dt.checklist.length * 2;
+              } else if (dt.type === 'overview' && Array.isArray(dt.overviewItems)) {
+                t.overviewItems = JSON.parse(JSON.stringify(dt.overviewItems));
+                t.maxPoints = 1;
               } else if (dt.type === 'short' && Array.isArray(dt.solution)) {
                 t.solution = JSON.parse(JSON.stringify(dt.solution));
               }
@@ -19178,7 +20157,7 @@
       t.topic = (t.topic && String(t.topic).trim()) ? String(t.topic).trim() : 'Generelt';
       t.subtopic = (t.subtopic && String(t.subtopic).trim()) ? String(t.subtopic).trim() : '';
       // Bakoverkompatibilitet: manglende type -> "short"
-      t.type = (t.type === 'mcq') ? 'mcq' : (t.type === 'checklist' ? 'checklist' : 'short');
+      t.type = (t.type === 'mcq') ? 'mcq' : (t.type === 'checklist' ? 'checklist' : (t.type === 'overview' ? 'overview' : 'short'));
       t.title = (t.title && String(t.title).trim()) ? String(t.title).trim() : 'Uten tittel';
       t.tag = (t.tag && String(t.tag).trim()) ? String(t.tag).trim() : '';
       t.prompt = (t.prompt !== undefined && t.prompt !== null) ? String(t.prompt) : '';
@@ -19228,6 +20207,10 @@
           opt2: row && row.opt2 !== undefined && row.opt2 !== null ? String(row.opt2) : 'Utført'
         })) : [];
         t.maxPoints = (typeof t.maxPoints === 'number' && t.maxPoints > 0) ? t.maxPoints : Math.max(2, t.checklist.length * 2);
+        t.solution = Array.isArray(t.solution) ? t.solution : [];
+      } else if (t.type === 'overview') {
+        t.overviewItems = Array.isArray(t.overviewItems) ? t.overviewItems : [];
+        t.maxPoints = 1;
         t.solution = Array.isArray(t.solution) ? t.solution : [];
       } else {
         t.maxPoints = (typeof t.maxPoints === 'number' && t.maxPoints > 0) ? t.maxPoints : 2;
@@ -19564,6 +20547,10 @@
           resp.scored = true;
           resp.revealed = true;
           recordTaskProgress(task, resp.score);
+        } else if (task.type === 'overview') {
+          resp.score = task.maxPoints;
+          resp.scored = true;
+          resp.revealed = true;
         }
       });
 
@@ -20213,7 +21200,9 @@
       const isFreeTextMcq = (task.type === 'mcq' && s.hideMcqOptions);
       let interactionHtml = '';
 
-      if (task.type === 'checklist') {
+      if (task.type === 'overview') {
+        interactionHtml = renderOverviewHtml(task);
+      } else if (task.type === 'checklist') {
         interactionHtml = renderChecklistHtml(task, resp, false);
       } else if (task.type === 'short' || isFreeTextMcq) {
         interactionHtml = `
@@ -20277,14 +21266,14 @@
           </div>
         `;
       } else {
-        const canNext = !!resp.scored;
+        const canNext = !!resp.scored || task.type === 'overview';
         navButtonsHtml = `
           <div class="flex-between mt-2">
             <button class="btn btn-secondary" id="btnPrevTask" ${s.currentIndex === 0 ? 'disabled' : ''}>← Forrige</button>
             <div class="flex-row">
               ${!canNext ? `<button class="btn btn-secondary" id="btnSkipTask">Hopp over →</button>` : ''}
               <button class="btn btn-primary" id="btnNextTask" ${!canNext ? 'disabled' : ''}>
-                ${isLast ? 'Fullfør økt ✓' : 'Neste oppgave →'}
+                ${isLast ? (task.type === 'overview' && s.taskIds.length === 1 ? 'Tilbake til forsiden' : 'Fullfør økt ✓') : 'Neste oppgave →'}
               </button>
             </div>
           </div>
@@ -20322,7 +21311,7 @@
             <span>${esc(task.topic)}</span>
             ${task.subtopic ? `<span>›</span><span style="color:var(--accent); font-weight:600;">${esc(task.subtopic)}</span>` : ''}
             ${task.tag ? `<span class="badge badge-purple" style="margin-left:0.35rem;">${esc(task.tag)}</span>` : ''}
-            <span class="badge" style="margin-left:auto;">${task.type === 'mcq' ? 'Flervalg' : (task.type === 'checklist' ? 'Vurderingsskjema' : 'Kortsvar')} • ${fmtNum(task.maxPoints)} p</span>
+            <span class="badge" style="margin-left:auto;">${task.type === 'mcq' ? 'Flervalg' : (task.type === 'checklist' ? 'Vurderingsskjema' : (task.type === 'overview' ? `Oversikt • ${(task.overviewItems || []).length} legemidler` : 'Kortsvar'))}${task.type === 'overview' ? '' : ` • ${fmtNum(task.maxPoints)} p`}</span>
           </div>
 
           <h1 class="task-title">${esc(task.title)}</h1>
@@ -20348,6 +21337,136 @@
 
           ${navButtonsHtml}
         </article>
+      `;
+    }
+
+    function renderOverviewGroupsHtml(task) {
+      const items = task.overviewItems || [];
+      const q = (ui.overviewSearch || '').trim().toLowerCase();
+      const filtered = items.filter(it => {
+        if (ui.overviewOnlyFocus && !it.focus) return false;
+        if (q) {
+          const hay = `${it.name} ${it.drugClass} ${it.target} ${it.mech} ${it.indication} ${it.examNote} ${it.mechGroup} ${it.sysGroup}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        return `<div class="muted" style="text-align:center; padding:1.5rem 1rem;">Ingen legemidler matcher filteret/søket ditt.</div>`;
+      }
+
+      const groupKey = ui.overviewGroupBy === 'system' ? 'sysGroup' : 'mechGroup';
+      const groupOrder = ui.overviewGroupBy === 'system'
+        ? [
+            { key: 'Hjerte, blodtrykk & kar', sub: 'Blodtrykk, hjertesvikt, angina, lipider og akutt sirkulasjon' },
+            { key: 'Blod & blodpropp', sub: 'Platehemmere, antikoagulantia, anemi og i.v. væske' },
+            { key: 'Luftveier & allergi', sub: 'Astma, KOLS og allergisk rhinitt / urtikaria' },
+            { key: 'Smerte, feber & betennelse', sub: 'Analgetika, NSAIDs, opioider og antidoter' },
+            { key: 'Infeksjoner (bakterier, sopp & virus)', sub: 'Antibiotika, soppmidler og antivirale midler' },
+            { key: 'Stoffskifte, hormoner & mage/tarm', sub: 'Diabetes, magesyre/kvalme, tyreoidea, steroider og prevensjon' },
+            { key: 'Nervesystemet (CNS)', sub: 'Angst/kramper, søvn og depresjon' },
+            { key: 'Hud, skjelett, urinsyre & mineraler', sub: 'Osteoporose, podagra, elektrolytter/vitaminer og hudmidler' }
+          ]
+        : [
+            { key: '1. G-proteinkoplede reseptorer (GPCR)', sub: 'Cellemembran · rask effekt (sekunder–minutter) · agonister og antagonister' },
+            { key: '2. Ionekanaler (ligand- og spenningsstyrte)', sub: 'Cellemembran · svært rask effekt (ms–sek) · allosterisk modulasjon / kanalblokade' },
+            { key: '3. Kinasekoplede reseptorer', sub: 'Cellemembran · effekt på minutter–timer (tyrosinkinase)' },
+            { key: '4. Intracellulære kjernereseptorer', sub: 'Inne i cellen · påvirker gentranskripsjon · effekt på timer–dager–uker' },
+            { key: '5. Enzymer (enzymhemmere & NO-donor)', sub: 'Hemmer spesifikke enzymer (reversibelt eller irreversibelt) i blod, kar, nyre eller lever' },
+            { key: '6. Transportproteiner & pumper', sub: 'Blokkerer ionetransportører i nyretubuli, syrepumpe i mage eller reopptak i CNS' },
+            { key: '7. Mikrobielle mål (bakterier, sopp & virus)', sub: 'Cellevegg, ribosomer (30S/50S), DNA/folsyre, ergosterol og viral polymerase' },
+            { key: '8. Antidoter, beinvev, tilskudd & væske', sub: 'Glutation-forløper, osteoklasthemming, vitaminer, mineraler og i.v. væske' }
+          ];
+
+      const buckets = new Map();
+      groupOrder.forEach(g => buckets.set(g.key, { meta: g, rows: [] }));
+      filtered.forEach(it => {
+        const k = it[groupKey] || 'Øvrige';
+        if (!buckets.has(k)) buckets.set(k, { meta: { key: k, sub: '' }, rows: [] });
+        buckets.get(k).rows.push(it);
+      });
+
+      let html = '';
+      buckets.forEach(({ meta, rows }) => {
+        if (rows.length === 0) return;
+        html += `
+          <section class="ov-group-card">
+            <div class="ov-group-head">
+              <div>
+                <div class="ov-group-title">${esc(meta.key)} <span class="badge" style="margin-left:0.3rem;">${rows.length}</span></div>
+                ${meta.sub ? `<div class="ov-group-sub">${esc(meta.sub)}</div>` : ''}
+              </div>
+            </div>
+            <div class="ov-table-wrap">
+              <table class="ov-table">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">Legemiddel</th>
+                    <th style="width:32%;">Mål & hvordan det virker</th>
+                    <th style="width:22%;">Brukes til</th>
+                    <th style="width:26%;">Viktig til MED5-eksamen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(it => {
+                    const isHidden = ui.overviewQuizMode && !ui.overviewRevealed[it.name];
+                    return `
+                      <tr class="${it.focus ? 'ov-row-focus' : ''} ${ui.overviewQuizMode ? 'ov-row-clickable' : ''}" ${ui.overviewQuizMode ? `data-ov-reveal="${esc(it.name)}"` : ''}>
+                        <td>
+                          <div class="ov-drug-name">
+                            <span>${esc(it.name)}</span>
+                            ${it.focus ? `<span class="ov-star" title="Eksplisitt MED5-fokuslegemiddel">⭐ MED5</span>` : ''}
+                          </div>
+                          <div class="ov-sub-class">${esc(it.drugClass)}</div>
+                        </td>
+                        <td>
+                          ${isHidden
+                            ? `<span class="ov-hidden-box">Klikk på raden for å vise</span>`
+                            : `${it.target ? `<div><span class="ov-target-tag">${esc(it.target)}</span></div>` : ''}<div>${esc(it.mech)}</div>`
+                          }
+                        </td>
+                        <td>
+                          ${isHidden ? `<span class="ov-hidden-box">Skjult</span>` : esc(it.indication)}
+                        </td>
+                        <td class="ov-exam-note">
+                          ${isHidden ? `<span class="ov-hidden-box">Skjult</span>` : esc(it.examNote)}
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      });
+      return html;
+    }
+
+    function renderOverviewHtml(task) {
+      const items = task.overviewItems || [];
+      const focusCount = items.filter(i => i.focus).length;
+      return `
+        <div class="ov-toolbar">
+          <div class="ov-controls-row">
+            <div class="ov-pill-group" role="group" aria-label="Gruppering">
+              <button type="button" class="ov-pill ${ui.overviewGroupBy === 'mechanism' ? 'active' : ''}" data-ov-group="mechanism">🧬 Etter hvordan de virker (mål)</button>
+              <button type="button" class="ov-pill ${ui.overviewGroupBy === 'system' ? 'active' : ''}" data-ov-group="system">🫀 Etter hva de virker på (organ)</button>
+            </div>
+            <div class="ov-pill-group" role="group" aria-label="Filter og puggemodus">
+              <button type="button" class="ov-pill ${!ui.overviewOnlyFocus ? 'active' : ''}" data-ov-focus="all">Alle (${items.length})</button>
+              <button type="button" class="ov-pill ${ui.overviewOnlyFocus ? 'active-gold' : ''}" data-ov-focus="focus">⭐ Kun MED5-fokus (${focusCount})</button>
+              <button type="button" class="ov-pill ${ui.overviewQuizMode ? 'active' : ''}" id="btnOverviewQuiz">${ui.overviewQuizMode ? '👁️ Vis alle detaljer' : '🧠 Puggemodus (skjul svar)'}</button>
+            </div>
+          </div>
+          <div class="ov-search-row">
+            <input type="text" class="ov-search-input" id="overviewSearchInput" placeholder="Søk på legemiddel, virkemekanisme, reseptor, CYP, organ eller indikasjon..." value="${esc(ui.overviewSearch)}">
+          </div>
+        </div>
+        <div id="overviewGroupsContainer">
+          ${renderOverviewGroupsHtml(task)}
+        </div>
       `;
     }
 
@@ -20593,7 +21712,9 @@
           const b = pct === null ? 'badge-yellow' : (pct >= 70 ? 'badge-green' : (pct >= 50 ? 'badge-yellow' : 'badge-red'));
 
           let bodyHtml = '';
-          if (task.type === 'checklist') {
+          if (task.type === 'overview') {
+            bodyHtml = `<p class="muted">Oversiktsside (${(task.overviewItems || []).length} legemidler).</p>`;
+          } else if (task.type === 'checklist') {
             bodyHtml = renderChecklistHtml(task, r, true);
           } else if (task.type === 'mcq' && !isFreeTextMcq) {
             bodyHtml = `
@@ -20763,6 +21884,59 @@
         render();
       });
 
+      // Interaktiv legemiddeloversikt (type: 'overview')
+      if (task.type === 'overview') {
+        const bindOverviewRowClicks = () => {
+          document.querySelectorAll('[data-ov-reveal]').forEach(tr => {
+            tr.addEventListener('click', () => {
+              const name = tr.dataset.ovReveal;
+              ui.overviewRevealed[name] = !ui.overviewRevealed[name];
+              const box = document.getElementById('overviewGroupsContainer');
+              if (box) {
+                box.innerHTML = renderOverviewGroupsHtml(task);
+                bindOverviewRowClicks();
+              }
+            });
+          });
+        };
+        bindOverviewRowClicks();
+
+        document.querySelectorAll('[data-ov-group]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.overviewGroupBy = btn.dataset.ovGroup;
+            const keepY = window.scrollY;
+            render();
+            window.scrollTo(0, keepY);
+          });
+        });
+
+        document.querySelectorAll('[data-ov-focus]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.overviewOnlyFocus = (btn.dataset.ovFocus === 'focus');
+            const keepY = window.scrollY;
+            render();
+            window.scrollTo(0, keepY);
+          });
+        });
+
+        document.getElementById('btnOverviewQuiz')?.addEventListener('click', () => {
+          ui.overviewQuizMode = !ui.overviewQuizMode;
+          ui.overviewRevealed = {};
+          const keepY = window.scrollY;
+          render();
+          window.scrollTo(0, keepY);
+        });
+
+        document.getElementById('overviewSearchInput')?.addEventListener('input', e => {
+          ui.overviewSearch = e.target.value;
+          const box = document.getElementById('overviewGroupsContainer');
+          if (box) {
+            box.innerHTML = renderOverviewGroupsHtml(task);
+            bindOverviewRowClicks();
+          }
+        });
+      }
+
       // Interaktivt vurderingsskjema (FOSKE-sjekkliste)
       if (task.type === 'checklist') {
         document.querySelectorAll('[data-cl-row]').forEach(btn => {
@@ -20854,6 +22028,14 @@
       });
 
       const goNext = () => {
+        if (task.type === 'overview' && s.taskIds.length === 1) {
+          state.activeSession = null;
+          saveState();
+          ui.view = 'home';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
         if (s.currentIndex < s.taskIds.length - 1) {
           s.currentIndex += 1;
           saveState();
