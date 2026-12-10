@@ -2282,6 +2282,276 @@
       font-size: 0.78rem;
       font-style: italic;
     }
+
+    /* Repetisjonsbobler / Flashcards (type: 'flashcards') */
+    .fc-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin: 0.75rem 0 1.25rem;
+    }
+
+    .fc-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .fc-progress-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .fc-mini-track {
+      flex: 1;
+      max-width: 240px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .fc-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.28s ease;
+    }
+
+    .fc-bubble-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.9rem;
+      padding: 1.25rem 0.75rem 1.5rem;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff8f8 100%);
+      border: 1px solid var(--border);
+    }
+
+    .fc-bubble {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3.5px solid var(--bcolor, #dc2626);
+      background: var(--bcolor, #dc2626);
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14), inset 0 -4px 8px rgba(0, 0, 0, 0.12);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .fc-bubble::after {
+      content: '';
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      width: 15px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: rotate(-28deg);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .fc-bubble:hover {
+      transform: scale(1.14) translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.18), inset 0 -4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .fc-bubble:active {
+      transform: scale(0.95);
+    }
+
+    .fc-bubble.popped {
+      background: #ffffff;
+      border: 3.5px solid var(--bcolor, #dc2626);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .fc-bubble.popped::after {
+      opacity: 0;
+    }
+
+    .fc-bubble.popped:hover {
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .fc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      animation: fcFadeIn 0.16s ease;
+    }
+
+    @keyframes fcFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fcPopIn {
+      from { opacity: 0; transform: scale(0.86) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .fc-modal-inner {
+      width: 100%;
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      animation: fcPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fc-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      border-top: 7px solid var(--bcolor, var(--accent));
+      padding: 1.65rem 1.75rem;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      user-select: none;
+      max-height: 78vh;
+      overflow-y: auto;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .fc-card:hover {
+      box-shadow: 0 28px 56px rgba(15, 23, 42, 0.28);
+    }
+
+    .fc-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .fc-topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.26rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    .fc-color-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bcolor, var(--accent));
+      display: inline-block;
+    }
+
+    .fc-question {
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      margin-bottom: 1.15rem;
+    }
+
+    .fc-card.flipped .fc-question {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      padding-bottom: 0.9rem;
+      border-bottom: 1px dashed var(--border-strong);
+    }
+
+    .fc-answer-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--bcolor, var(--accent));
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+      animation: fcFadeIn 0.18s ease;
+    }
+
+    .fc-answer-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--bcolor, var(--accent));
+      margin-bottom: 0.45rem;
+    }
+
+    .fc-answer-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.97rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .fc-answer-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .fc-answer-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .fc-tap-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-top: 0.25rem;
+    }
+
+    .fc-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .fc-bubble {
+        width: 48px;
+        height: 48px;
+      }
+      .fc-bubble::after {
+        top: 7px;
+        left: 9px;
+        width: 12px;
+        height: 7px;
+      }
+      .fc-card {
+        padding: 1.25rem 1.25rem;
+      }
+      .fc-question {
+        font-size: 1.08rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2442,6 +2712,9 @@
         "Lungeundersøkelse",
         "Sosialtemplaten",
         "Spirometri"
+      ],
+      "Repetisjon": [
+        "Flashcards"
       ]
     };
 
@@ -18808,6 +19081,771 @@
           }
         ],
         "correct": "B"
+      },
+      {
+        "id": "rep-flashcards-med5",
+        "category": "Repetisjon",
+        "topic": "Flashcards",
+        "subtopic": "",
+        "type": "flashcards",
+        "title": "MED5 Kollokvie-flashcards",
+        "tag": "Repetisjon · 75 bobler",
+        "maxPoints": 1,
+        "prompt": "Trykk på en farget boble for å åpne spørsmålet, trykk på kortet igjen for fasit, og gå tilbake for å poppe boblen!",
+        "image": "",
+        "solutionImage": "",
+        "flashcards": [
+          {
+            "id": "fc-01",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hvor perkuterer man for å undersøke hjertedempning, og hva tyder henholdsvis stor og opphevet hjertedempning på?",
+            "a": [
+              "Man perkuterer fortil over hjertet og til venstre for sternum.",
+              "Stor hjertedempning: kan tyde på forstørret hjerte (kardiomegali) eller stor perikardvæske.",
+              "Opphevet hjertedempning: gir mistanke om lungesykdom (f.eks. emfysem/KOLS med hyperinflasjon eller venstresidig pneumotoraks)."
+            ]
+          },
+          {
+            "id": "fc-02",
+            "area": "Farmakologi",
+            "q": "Hva er de fire hovedtypene reseptorer som legemiddelmål (fra raskest til langsomst), og gi ett MED5-eksempel på hver?",
+            "a": [
+              "Ligandstyrte ionekanaler (ms–sek): Diazepam på GABA-A.",
+              "G-proteinkoplede reseptorer / GPCR (sek–min): Salbutamol (β2-agonist), metoprolol (β1-antagonist), morfin (μ-agonist).",
+              "Kinasekoplede reseptorer (min–timer): Insulin på insulinreseptoren.",
+              "Intracellulære kjernereseptorer (timer–dager–uker): Flutikason, prednisolon, levotyroksin."
+            ]
+          },
+          {
+            "id": "fc-03",
+            "area": "Grunnkurs klinikk · Infeksjonsmedisin",
+            "q": "Hva er de tre kriteriene i qSOFA, og hva er førstevalget av empirisk antibiotika ved sepsis med ukjent utgangspunkt på norsk sykehus?",
+            "a": [
+              "qSOFA (≥ 2 = høy risiko for dårlig utfall): Respirasjonsfrekvens ≥ 22/min, endret mental status (GCS < 15), systolisk BT ≤ 100 mmHg.",
+              "Standard empirisk sepsisbehandling i Norge: Benzylpenicillin i.v. + gentamicin i.v. (gir bred grampositiv + gramnegativ dekning med lavt resistenspress).",
+              "Husk: Blodkulturer × 2 tas FØR antibiotika (uten å forsinke behandling ved septisk sjokk!), og antibiotika gis innen 1 time ved septisk sjokk."
+            ]
+          },
+          {
+            "id": "fc-04",
+            "area": "Grunnkurs klinikk · Lungesykdommer",
+            "q": "Hvordan skiller du obstruktivt fra restriktivt mønster på spirometri, og hva definerer en positiv reversibilitetstest?",
+            "a": [
+              "Obstruktivt mønster: FEV1/FVC < 0,70 (eller < LLN) – f.eks. astma og KOLS (konkav/hengekøye-kurve).",
+              "Mistanke om restriktivt mønster: Normal/høy FEV1/FVC (≥ 0,70), men redusert FVC (< 80 % / < LLN) – må bekreftes med total lungekapasitet (TLC).",
+              "Positiv reversibilitetstest (15 min etter salbutamol): Økning i FEV1 ≥ 12 % OG ≥ 200 mL → taler for astma. Vedvarende post-BD FEV1/FVC < 0,70 = KOLS."
+            ]
+          },
+          {
+            "id": "fc-05",
+            "area": "Propedeutikk · Brystsmerter",
+            "q": "Hvilke fem–seks livstruende årsaker må alltid utelukkes først ved akutte brystsmerter, og hva er de tre kriteriene for typisk angina?",
+            "a": [
+              "Livstruende («Big Five/Six»): Akutt koronarsyndrom (STEMI/NSTEMI/UAP), aortadisseksjon, lungeemboli, trykkpneumotoraks, øsofagusruptur (Boerhaave) og hjertetamponade.",
+              "Typisk angina (3/3): (1) Retrosternalt trykk/klemming, (2) utløst av fysisk/psykisk anstrengelse, (3) lindres av hvile eller nitroglyserin innen få minutter."
+            ]
+          },
+          {
+            "id": "fc-06",
+            "area": "Grunnkurs klinikk · Ortopedi",
+            "q": "Hva er «de 6 P-ene» ved akutt kompartmentsyndrom/iskemi, og hvilket enkelt symptom er det viktigste TIDLIGE faresignalet på kompartmentsyndrom?",
+            "a": [
+              "Tidligste og viktigste faresignal: Uforholdsmessig sterke smerter (out of proportion) som ikke lindres av morfin, samt smerter ved passiv strekk av muskulaturen i losjen!",
+              "De 6 P-ene: Pain, Paresthesia, Pallor, Paralysis, Poikilothermy (kald), Pulselessness (sent tegn – normal puls utelukker IKKE kompartmentsyndrom!).",
+              "Tiltak: Fjern stramme bandasjer/gips umiddelbart, hold ekstremiteten i hjertehøyde, kontakt ortoped for akutt fasciotomi."
+            ]
+          },
+          {
+            "id": "fc-07",
+            "area": "Grunnkurs klinikk · Endokrinologi",
+            "q": "Hvilket hormon- og elektrolyttmønster kjennetegner henholdsvis SIADH, primær hyperaldosteronisme og primær hyperparatyroidisme?",
+            "a": [
+              "SIADH: For høyt ADH → hyponatremi (euvolemisk), lav s-osmolalitet, uhensiktsmessig høy urin-osmolalitet og høy urin-Na+.",
+              "Primær hyperaldosteronisme (Conn): Høyt aldosteron + lavt renin → hypertensjon, hypokalemi og metabolsk alkalose.",
+              "Primær hyperparatyroidisme: Høyt PTH + hyperkalsemi (høyt fritt Ca²⁺) + lavt fosfat (hypofosfatemi)."
+            ]
+          },
+          {
+            "id": "fc-08",
+            "area": "Farmakologi",
+            "q": "Forklar «Triple Whammy» (og NSAID + ACE-hemmer) i nyrene – hva skjer med afferent/efferent arteriole, GFR og metformin?",
+            "a": [
+              "NSAID (ibuprofen/diklofenak) hemmer prostaglandiner → konstriksjon av AFFERENT arteriole (mindre blod inn).",
+              "ACE-hemmer (ramipril) / ARB reduserer Ang II → dilatasjon av EFFERENT arteriole (blodet renner lettere ut uten trykk).",
+              "Sammen (+ ev. diuretikum som gir volumtap) faller intraglomerulært filtrasjonstrykk og GFR kraftig → akutt nyreskade og kreatininstigning.",
+              "Konsekvens for metformin: Utelukkende renal utskillelse → akkumulering og livstruende laktacidose → metformin må pauseres!"
+            ]
+          },
+          {
+            "id": "fc-09",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hva er pulstrykk, hvordan gir økt arteriestivhet organskade, og hvilken klaffefeil gir klassisk svært høyt pulstrykk?",
+            "a": [
+              "Pulstrykk: PP = SBP − DBP.",
+              "Stiv aorta mister «vindkjele»-funksjonen → SBP øker og DBP faller → høy pulsatilitet overføres til mikrosirkulasjonen (særlig hjerne og nyrer) og gir organskade: VVH, HFpEF, atrieflimmer, hjerteinfarkt, slag, kognitiv svikt og kronisk nyresykdom.",
+              "Klaffefeil: Alvorlig aortainsuffisiens (høyt slagvolum øker SBP + tilbakestrømning i diastolen senker DBP; høres som diastolisk decrescendo dusjlyd langs venstre sternalrand)."
+            ]
+          },
+          {
+            "id": "fc-10",
+            "area": "Grunnkurs klinikk · Nefrologi",
+            "q": "Hvordan deler vi inn akutt nyreskade (AKI) i prerenal, renal og postrenal, og hvilke enkle undersøkelser avklarer raskt postrenal årsak?",
+            "a": [
+              "Prerenal (vanligst): Hypoperfusjon (dehydrering, blødning, sepsis, hjertesvikt, NSAID/ACEi).",
+              "Renal (intrinsisk): Skade i selve nyrevevet (ATN, glomerulonefritt, interstitiell nefritt, nefrotoksiske legemidler).",
+              "Postrenal: Avløpshinder (BPH/urinretensjon, stein, tumor, koagel) → avklares raskt med blæreskanning (resturin) og ultralyd nyrer/urinveier (hydronefrose)!"
+            ]
+          },
+          {
+            "id": "fc-11",
+            "area": "Grunnkurs klinikk · Gastromedisin",
+            "q": "Hvordan skiller du inflammatorisk tarmsykdom (IBD) fra irritabel tarmsyndrom (IBS) i anamnesen og med én sentral avføringsprøve?",
+            "a": [
+              "IBD (Crohn / ulcerøs kolitt): Gir ofte blodig avføring, nattlig diaré, feber, vekttap og forhøyet CRP/anemi.",
+              "IBS: Funksjonell lidelse – gir ALDRI blod, ikke nattlig diaré, ikke vekttap/feber; ofte magesmerter relatert til avføring og vekslende konsistens.",
+              "Nøkkelprøve: Fekal kalprotektin! Normal kalprotektin (< 50 mg/kg) utelukker i praksis IBD med svært høy sikkerhet."
+            ]
+          },
+          {
+            "id": "fc-12",
+            "area": "Grunnkurs klinikk · Hematologi",
+            "q": "Hva er den kliniske forskjellen på blødning ved defekt i primær hemostase (blodplater/vWF) vs. sekundær hemostase (koagulasjonsfaktorer)?",
+            "a": [
+              "Primær hemostase (trombocytopeni, platefunksjonsdefekt, vWD): Umiddelbare, overfladiske mukokutane blødninger – petekkier, blåmerker, neseblødning, tannkjøttsblødning og kraftig menstruasjon.",
+              "Sekundær hemostase (hemofili A/B, antikoagulasjon): Dype vevsblødninger i ledd (hemartros) og muskler, samt forsinket reblødning etter skade/inngrep."
+            ]
+          },
+          {
+            "id": "fc-13",
+            "area": "Propedeutikk · Akutt abdomen",
+            "q": "Hva skiller mekanisk ileus fra paralytisk ileus ved inspeksjon og auskultasjon av abdomen?",
+            "a": [
+              "Mekanisk ileus (f.eks. adheranser, inneklemt brokk, tumor): Takvise/kolikkpregede smerter, oppkast, manglende luft-/avføringsavgang, og HØYE, klingende/metalliske tarmlyder tidlig i forløpet.",
+              "Paralytisk ileus (f.eks. peritonitt, postoperativt, hypokalemi): Jevne/murrende smerter, utspilt buk og OPPHEVEDE (stille) tarmlyder."
+            ]
+          },
+          {
+            "id": "fc-14",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hva kjennetegner Wellens syndrom og andre STEMI-ekvivalenter på EKG, og hva er den viktigste kliniske fallgruven?",
+            "a": [
+              "Wellens syndrom: Dype symmetriske (type B) eller bifasiske (type A) T-inversjoner i V2–V3 hos en nå smertefri pasient etter nylige brystsmerter → kritisk proksimal LAD-stenose!",
+              "Andre STEMI-ekvivalenter: Posteriort infarkt (ST-depresjon + høye R i V1–V3), De Winter-mønster, global ST-depresjon + STE i aVR (hovedstamme), hyperakutte T-bølger, Sgarbossa ved LBBB.",
+              "Kritisk fallgruve: Normal første troponin eller smertefrihet utelukker IKKE høyrisiko stenose – ALDRI arbeids-EKG, legg inn til tidlig koronar angiografi!"
+            ]
+          },
+          {
+            "id": "fc-15",
+            "area": "Farmakologi",
+            "q": "Hvorfor gir paracetamoloverdose akutt leverskade, og hvordan virker antidoten N-acetylcystein (NAC)?",
+            "a": [
+              "Ved overdose mettes fase 2-veiene (glukuronidering/sulfatering) → overgang til nullteordens (metnings-) kinetikk.",
+              "Mer omdannes via CYP2E1 til den reaktive, levertoksiske metabolitten NAPQI → tømmer leverens glutationlagre → levercellenekrose.",
+              "Behandling: Aktivt kull innen 1–2 t, S-paracetamol måles tidligst 4 t etter inntak (nomogram), og i.v. N-acetylcystein (NAC) som gjenoppfyller glutation (best effekt < 8 timer)."
+            ]
+          },
+          {
+            "id": "fc-16",
+            "area": "Grunnkurs klinikk · Urologi",
+            "q": "En 68 år gammel mann forteller om én episode med smertefri synlig rød urin (makroskopisk hematuri) for to uker siden. Hva MÅ du gjøre?",
+            "a": [
+              "Smertefri makroskopisk hematuri hos voksne (> 50 år, særlig røykere) er et klassisk alarmsymptom på blære- eller nyrekreft!",
+              "Skal henvises raskt til pakkeforløp for blærekreft/urinveiskreft (cystoskopi + CT urinveier) – selv om urinen nå er helt klar igjen."
+            ]
+          },
+          {
+            "id": "fc-17",
+            "area": "Grunnkurs klinikk · Geriatri",
+            "q": "Hvordan skiller du delirium fra demens, og hva er de fire punktene i 4AT-testen?",
+            "a": [
+              "Delirium: Akutt debut (timer–dager), fluktuerende forløp, forstyrret oppmerksomhet/årvåkenhet, ofte utløst av somatisk sykdom (infeksjon, hypoksi, smerte, urinretensjon, obstipasjon, medisiner).",
+              "Demens: Gradvis, kronisk progresjon over måneder–år med bevart årvåkenhet til sent i forløpet.",
+              "4AT (≥ 4 = sannsynlig delirium): (1) Årvåkenhet, (2) AMT4 (alder, fødselsdato, sted, årstall), (3) Oppmerksomhet (måneder baklengs fra desember), (4) Akutt endring/fluktuasjon siste 2 uker."
+            ]
+          },
+          {
+            "id": "fc-18",
+            "area": "Grunnkurs klinikk · Antibiotika",
+            "q": "Hva er norsk førstevalgsantibiotikum ved: (1) streptokokk-halsbetennelse/erysipelas, (2) ukomplisert UVI, (3) hudinfeksjon med S. aureus, (4) atypisk pneumoni/klamydia?",
+            "a": [
+              "(1) Streptokokker/erysipelas: Fenoksymetylpenicillin (p.o.).",
+              "(2) Ukomplisert UVI (E. coli): Pivmecillinam (ev. nitrofurantoin eller trimetoprim).",
+              "(3) S. aureus (hud/bløtvev/mastitt): Dikloksacillin (penicillinasestabilt!).",
+              "(4) Atypisk pneumoni / genital klamydia: Doksysyklin (ev. makrolid som erytromycin/azitromycin)."
+            ]
+          },
+          {
+            "id": "fc-19",
+            "area": "Grunnkurs klinikk · Ortopedi",
+            "q": "Hva er Ottawa Ankle Rules (indikasjon for røntgen etter akutt ankelovertråkk), og hvordan utelukker du akillesseneruptur?",
+            "a": [
+              "Røntgen ankel ved smerte i malleolområdet + MINST ÉN av: palpasjonsømhet bakre kant/spiss av lateral eller medial malleol (nederste 6 cm), ELLER manglende evne til å ta 4 skritt.",
+              "Røntgen fot ved mellomfotsmerte + ømhet over basis av 5. metatars, os naviculare, eller manglende evne til 4 skritt.",
+              "Akillesseneruptur: Palper søkk i senen + Thompsons test (klem på leggen i mageleie → manglende plantarfleksjon = positiv/ruptur). Husk også å palpere proksimale fibula (Maisonneuve-fraktur)!"
+            ]
+          },
+          {
+            "id": "fc-20",
+            "area": "Grunnkurs klinikk · Gastrokirurgi",
+            "q": "Beskriv den klassiske smerteutviklingen ved akutt appendisitt og nevn minst tre kliniske tegn på lokal peritonitt.",
+            "a": [
+              "Smertevandring: Starter ofte diffust periumbilikalt (visceral smerte) og flytter seg i løpet av timer til høyre fossa iliaca / McBurneys punkt (somatisk/peritoneal smerte), med kvalme, anoreksi og lett feber.",
+              "Peritonitt-tegn: Direkte og indirekte slippømhet (Rovsings tegn), perkusjons-/hoste-/hoppeømhet, ufrivillig muskelstramming (défense) og at pasienten ligger helt stille.",
+              "Husk alltid graviditetstest (hCG) hos kvinner i fertil alder (utelukke ekstrauterin graviditet)!"
+            ]
+          },
+          {
+            "id": "fc-21",
+            "area": "Farmakologi",
+            "q": "Hva er forskjellen på affinitet, effektivitet (Emax), potens (ED50) og selektivitet – illustrert med furosemid vs. hydroklortiazid og metoprolol?",
+            "a": [
+              "Affinitet (Kd): Hvor sterkt legemidlet binder til målet (lav Kd = høy affinitet, f.eks. nalokson fortrenger morfin).",
+              "Effektivitet (Emax): Maksimal respons – furosemid (Henles sløyfe, high ceiling) har HØYERE effektivitet enn hydroklortiazid (distale tubulus, low ceiling).",
+              "Potens (ED50): Lavere dose for samme effekt – hydroklortiazid har HØYERE potens (lavere ED50) enn furosemid.",
+              "Selektivitet: Relativ og doseavhengig – metoprolol er β1-selektiv ved normale doser, men ved høye doser blokkeres også β2 i bronkiene (obs astma!)."
+            ]
+          },
+          {
+            "id": "fc-22",
+            "area": "Grunnkurs klinikk · Mottaksmedisin",
+            "q": "Nevn de fire hovedtypene sirkulasjonssjokk, gi ett klassisk eksempel på hver, og si hvordan halsvenene ser ut.",
+            "a": [
+              "Hypovolemisk sjokk (blødning, kraftig dehydrering): Flate halsvener, kald/klam hud.",
+              "Distributivt sjokk (sepsis, anafylaksi, nevrogent): Perifer vasodilatasjon (ofte varme ekstremiteter tidlig ved sepsis), flate/normale halsvener.",
+              "Kardiogent sjokk (stort hjerteinfarkt, alvorlig hjertesvikt): Fylte halsvener (halsvenestuvning), lungestuvning, kald/klam hud.",
+              "Obstruktivt sjokk (trykkpneumotoraks, hjertetamponade, massiv lungeemboli): Uttalt halsvenestuvning, klar hindring for fylling/utpumping."
+            ]
+          },
+          {
+            "id": "fc-23",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hva er Sokolow-Lyon-kriteriet og Cornell-produktet for venstre ventrikkelhypertrofi (VVH), og hva er den kliniske betydningen av VVH?",
+            "a": [
+              "Sokolow-Lyon: S i V1 + R i V5 eller V6 > 35 mm (ev. > 38 mm i forelesning).",
+              "Cornell-produktet: (R i aVL + S i V3 [+ 6 mm hos kvinner]) × QRS-varighet (ms) > 2440 mm·ms.",
+              "Klinisk betydning: VVH er hypertensjonsmediert organskade (HMOD) som gir kraftig økt risiko for hjertesvikt, atrieflimmer, hjerteinfarkt, slag og død. Merk: Normalt EKG utelukker IKKE VVH (ekko er mer sensitivt)."
+            ]
+          },
+          {
+            "id": "fc-24",
+            "area": "Propedeutikk · Ikterus",
+            "q": "Hvordan skiller du prehepatisk, hepatisk og posthepatisk ikterus på blodprøver og klinikk (urin/avføring), og hva er Courvoisiers tegn?",
+            "a": [
+              "Prehepatisk (hemolyse): Ukonjugert bilirubin ↑, normal avføring/urin, forhøyet LD/retikulocytter og lavt haptoglobin.",
+              "Hepatisk (hepatitt/cirrhose): Blandet bilirubin ↑, kraftig forhøyet ALAT/ASAT.",
+              "Posthepatisk (obstruksjon – gallestein/pankreaskreft): Konjugert bilirubin ↑, ALP/GT ↑, MØRK urin og AVFARGET (kittfarget) avføring + hudkløe.",
+              "Courvoisiers tegn: Smertefri ikterus + palpabel, uøm galleblære → sterk mistanke om malignitet (pankreashode-/galleveiskreft), ikke gallestein."
+            ]
+          },
+          {
+            "id": "fc-25",
+            "area": "Grunnkurs klinikk · Endokrinologi",
+            "q": "Hva er den diagnostiske triaden og de tre viktigste behandlingssøylene ved diabetisk ketoacidose (DKA)?",
+            "a": [
+              "Triade: Hyperglykemi (ofte > 11–14 mmol/L, men obs euglykemisk DKA ved SGLT2-hemmer!), ketonemi/ketonuri og metabolsk acidose (pH < 7,3 / lav HCO3⁻ / høyt aniongap).",
+              "Behandling: (1) Rikelig i.v. væske (NaCl 0,9 % / krystalloid – aller viktigst først!), (2) i.v. hurtigvirkende insulininfusjon (etter at K+ er sjekket > 3,3!), (3) Kaliumtilskudd og tett monitorering av K+, glukose og syre–base (+ behandle utløsende årsak som infeksjon)."
+            ]
+          },
+          {
+            "id": "fc-26",
+            "area": "Grunnkurs klinikk · Plastikkirurgi",
+            "q": "Hva er hovedforskjellen på et hudtransplantat og en lapp, og hvordan beregner du forbrent kroppsoverflate (TBSA) hos voksne?",
+            "a": [
+              "Hudtransplantat: Flyttes UTEN egen blodforsyning (avhenger av godt vaskularisert sårbunn for å gro – fester ikke på blottet bein/sene uten periost/paratenon).",
+              "Lapp (stilket eller fri): Har EGEN blodforsyning → nødvendig ved dårlig sårbunn, blottet bein/sene/implantat eller dype defekter.",
+              "9-er-regelen (voksen): Hode 9 %, hver arm 9 %, fremre trunkus 18 %, bakre trunkus 18 %, hvert bein 18 %, perineum 1 %. Håndflateregelen: Pasientens egen hånd inkl. fingre ≈ 1 % TBSA."
+            ]
+          },
+          {
+            "id": "fc-27",
+            "area": "Grunnkurs klinikk · Nefrologi",
+            "q": "Hvordan skiller du nefrittisk syndrom fra nefrotisk syndrom i urin og klinikk?",
+            "a": [
+              "Nefrittisk syndrom (glomerulær inflammasjon): Hematuri (dysmorfe erytrocytter / erytrocyttsylindre), moderat proteinuri, hypertensjon, oliguri/stigende kreatinin og lette ødemer.",
+              "Nefrotisk syndrom (lekk filtrasjonsbarriere): Kraftig proteinuri (> 3,5 g/døgn), hypoalbuminemi, uttalte ødemer, hyperlipidemi og økt tromboserisiko (tap av antitrombin III)."
+            ]
+          },
+          {
+            "id": "fc-28",
+            "area": "Farmakologi",
+            "q": "Forklar forskjellen på distribusjonsvolum (Vd) for dalteparin, gentamicin (ved sepsis), benzylpenicillin (ved meningitt) og diazepam.",
+            "a": [
+              "Dalteparin: Svært lavt Vd (40–60 mL/kg = plasmavolumet) – ideelt fordi målet er i blodbanen.",
+              "Gentamicin: Hydrofilt → fordeler seg i ekstracellulærvæsken. Ved sepsis med ødemer/væsketilførsel ØKER Vd → lavere toppkonsentrasjon (Cmax).",
+              "Benzylpenicillin: Krysser normalt blod-hjerne-barrieren dårlig, men ved meningitt øker inflammasjon permeabiliteten slik at det virker i CNS.",
+              "Diazepam: 98–99 % proteinbundet, men likevel STORT Vd fordi det er svært fettløselig og fordeler seg rikelig ut i hjerne og fettvev."
+            ]
+          },
+          {
+            "id": "fc-29",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hvorfor er AV-blokk grad II Mobitz type II og grad III langt farligere enn grad I og Mobitz type I (Wenckebach)?",
+            "a": [
+              "Grad I (fast PQ > 200 ms) og Mobitz I / Wenckebach (gradvis lengre PQ til bortfalt QRS) sitter oftest i AV-knuten og er vanligvis benigne/forbigående.",
+              "Mobitz II (plutselig bortfalt QRS med konstant PQ) og grad III / totalblokk (uavhengige P-er og langsomme QRS – AV-dissosiasjon) sitter oftest infranodalt (His–Purkinje) med høy risiko for synkope (Adams–Stokes), alvorlig bradykardi, asystoli og plutselig død."
+            ]
+          },
+          {
+            "id": "fc-30",
+            "area": "Grunnkurs klinikk · Mamma og endokrin",
+            "q": "Hva består «trippeldiagnostikk» av ved nyoppdaget kul i brystet, og hvilke kliniske funn gir særlig mistanke om malignitet?",
+            "a": [
+              "Trippeldiagnostikk: (1) Klinisk undersøkelse (bryst + aksille/lymfeknuter), (2) Bildediagnostikk (mammografi + ultralyd), (3) Vevsprøve/celleprøve (sylinderbiopsi / FNAC).",
+              "Malignitetssuspekte funn: Hard, uregelmessig, dårlig avgrenset, uøm kul som er fiksert til hud eller underlag, hudinndragning, appelsinhud (peau d'orange), nyoppstått mamilleinndragning, blodig sekresjon eller forstørrede aksillære lymfeknuter."
+            ]
+          },
+          {
+            "id": "fc-31",
+            "area": "Grunnkurs klinikk · Ortopedi",
+            "q": "Hvilken håndrotsknokkel må du alltid mistenke ved fall på utstrakt hånd og ømhet i «snusdåsen» (foveola radialis), og hvorfor er den farlig å overse?",
+            "a": [
+              "Scaphoidfraktur (os scaphoideum).",
+              "Farlig å overse pga. retrograd blodforsyning → høy risiko for manglende tilheling (pseudartrose), avaskulær nekrose av proksimale pol og tidlig håndleddsartrose.",
+              "Håndtering: Normalt første røntgen utelukker IKKE fraktur! Ved klinisk mistanke (snusdåseømhet / aksial smerte i tommel): gips/immobiliser og ta MR (eller kontrollrøntgen/CT etter 10–14 dager)."
+            ]
+          },
+          {
+            "id": "fc-32",
+            "area": "Grunnkurs klinikk · Lungesykdommer",
+            "q": "Hvordan skiller du pleuravæske, lobær pneumoni og pneumotoraks ved perkusjon og auskultasjon av lungene?",
+            "a": [
+              "Pleuravæske: Kraftig dempet (matt) perkusjonslyd + sterkt svekket/opphevet respirasjonslyd (og redusert stemmefremitus).",
+              "Lobær pneumoni (konsolidering): Dempet perkusjonslyd + bronkial respirasjonslyd, lokale knatrelyder (krepitasjoner) og økt stemmefremitus.",
+              "Pneumotoraks: Hypersonor perkusjonslyd + svekket/opphevet respirasjonslyd (ved trykkpneumotoraks også hypotensjon, halsvenestuvning og trakeadeviasjon mot frisk side → akutt nåleavlasting!)."
+            ]
+          },
+          {
+            "id": "fc-33",
+            "area": "Propedeutikk · Nevrologi / Rygg",
+            "q": "Hvilke røde flagg krever øyeblikkelig innleggelse ved ryggsmerter, og hvordan skiller du L4-, L5- og S1-rotpåvirkning?",
+            "a": [
+              "Cauda equina (Ø-HJELP!): Urinretensjon/inkontinens, avføringsinkontinens, ridebukseanestesi (nummenhet i skrittet), bilaterale/progredierende pareser.",
+              "L4: Medial legg (sensibilitet), kneekstensjon/quadriceps (kraft), patellarrefleks.",
+              "L5: Lateral legg → stortå (sensibilitet), hælgange / stortå-dorsalfleksjon EHL (kraft), ingen klassisk refleks.",
+              "S1: Lateral fotrand/lilletå/fotsåle (sensibilitet), tågange / plantarfleksjon (kraft), akillesrefleks."
+            ]
+          },
+          {
+            "id": "fc-34",
+            "area": "Grunnkurs klinikk · Dyspepsi",
+            "q": "Hvilke alarmsymptomer ved dyspepsi krever rask gastroskopi, og hvordan tester og behandler man H. pylori ved ukomplisert dyspepsi (< 50–55 år)?",
+            "a": [
+              "Alarmsymptomer: Svelgevansker (dysfagi), gjentatt oppkast, GI-blødning (melena/hematemese), jernmangelanemi, utilsiktet vekttap, eller nyoppståtte plager hos pasient > 50–55 år.",
+              "Non-invasiv H. pylori-test («test and treat»): Fekal H. pylori-antigen eller urea-pusteprøve (NB: pause PPI i minst 2 uker og antibiotika i 4 uker før test for å unngå falskt negativt svar!).",
+              "Eradikasjon: Trippel-/kvadruppelkur med PPI + antibiotika."
+            ]
+          },
+          {
+            "id": "fc-35",
+            "area": "Farmakologi",
+            "q": "Hvorfor varer platehemmingen av lavdose acetylsalisylsyre (ASA) i 7–10 dager, og hvorfor kan klopidogrel svikte hos enkelte pasienter?",
+            "a": [
+              "ASA binder irreversibelt (kovalent) til COX-1 i blodplatene. Fordi blodplater mangler cellekjerne kan de ikke lage nytt COX-1 → effekten varer hele platens levetid (7–10 dager).",
+              "Klopidogrel (P2Y12-hemmer) er et inaktivt prodrug som må aktiveres i leveren via CYP2C19. Genetisk nedsatt CYP2C19-aktivitet eller enzymhemmere (f.eks. omeprazol) kan derfor gi behandlingssvikt."
+            ]
+          },
+          {
+            "id": "fc-36",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hva er de fire prognosebedrende legemiddelsøylene ved hjertesvikt med redusert ejeksjonsfraksjon (HFrEF), og hva gis for symptomlindring ved stuvning?",
+            "a": [
+              "De 4 søylene ved HFrEF: (1) ACE-hemmer / ARB / ARNI, (2) Betablokker, (3) MRA (aldosteronantagonist – f.eks. spironolakton), (4) SGLT2-hemmer.",
+              "Symptomlindring ved væskeretensjon/stuvning: Slyngediuretika (furosemid / bumetanid) – gir effektiv avvanning (men bedrer ikke prognosen alene på samme måte som de 4 søylene)."
+            ]
+          },
+          {
+            "id": "fc-37",
+            "area": "Grunnkurs klinikk · Nefrologi",
+            "q": "En pasient har alvorlig hyperkalemi (K+ 6,9 mmol/L) med spisse T-bølger og brede QRS på EKG. Hva gir du aller FØRST, og hva skifter kalium inn i cellene?",
+            "a": [
+              "1) Membranstabilisering ALLER FØRST (beskytter hjertet innen minutter): Kalsiumglukonat (eller kalsiumklorid) i.v. – senker ikke K+, men hindrer hjertestans!",
+              "2) Skifte K+ inn i cellene (rask, midlertidig senkning): Insulin + glukose i.v. (og ev. inhalert salbutamol / natriumbikarbonat ved acidose).",
+              "3) Fjerne K+ fra kroppen: Slyngediuretika (hvis diurese), kaliumbindere p.o., eller akutt dialyse + stopp kaliumøkende medisiner (ACEi, spironolakton, NSAID)."
+            ]
+          },
+          {
+            "id": "fc-38",
+            "area": "Grunnkurs klinikk · Hematologi",
+            "q": "Hvordan deler du inn anemi etter MCV, og hva er de to viktigste årsakene i hver av de tre gruppene?",
+            "a": [
+              "Mikrocytær (MCV < 80 fL): Jernmangelanemi (lavt ferritin! Husk alltid å utrede blødningskilde/GI-kreft hos eldre/menn!) og talassemi (ev. langvarig kronisk sykdom).",
+              "Normocytær (MCV 80–100 fL): Anemi ved kronisk sykdom/inflammasjon (høyt/normalt ferritin), akutt blødning, nyresvikt (lav EPO), hemolyse eller beinmargssvikt.",
+              "Makrocytær (MCV > 100 fL): Vitamin B12-mangel og folatmangel (megaloblastisk), samt alkoholoverforbruk, leversykdom og hypotyreose."
+            ]
+          },
+          {
+            "id": "fc-39",
+            "area": "Grunnkurs klinikk · Chirurgia minor",
+            "q": "Hvilke tre ting må du alltid undersøke FØR du setter lokalanestesi i et kuttsår på en finger/underarm, og når tas suturer i ansikt vs. underarm vs. over ledd/rygg?",
+            "a": [
+              "FØR bedøvelse: (1) Distal sirkulasjon (kapillærfylling/puls), (2) Distal sensibilitet (nerveskade!), (3) Aktiv motorikk/senefunksjon!",
+              "Husk også: Tetanusstatus (booster hvis > 10 år ved rent sår, > 5 år ved urent sår) og skylling med rikelig NaCl.",
+              "Suturfjerning: Ansikt 5–7 dager · Underarm/ekstremitet 7–10 dager · Rygg/over ledd/fotsåle 10–14 dager."
+            ]
+          },
+          {
+            "id": "fc-40",
+            "area": "Grunnkurs klinikk · Infeksjonsmedisin",
+            "q": "Hva er den klassiske symptomtriaden ved bakteriell meningitt, hva er akutt tiltak ved mistanke, og hvorfor må man ta CT caput før spinalpunksjon hos enkelte?",
+            "a": [
+              "Klassisk triade: Feber, nakkestivhet og endret bevissthet (pluss hodepine, lysskyhet, kvalme; petekkier ved meningokokksykdom!).",
+              "Akutt tiltak: Øyeblikkelig innleggelse, blodkulturer, deksametason + empirisk i.v. antibiotika (cefotaksim/ceftriakson + ampicillin ved > 50 år/immunsupprimert for Listeria) UTEN forsinkelse!",
+              "CT caput FØR spinalpunksjon (fare for herniering ved høyt ICP): Ved fokale nevrologiske utfall, nyoppståtte kramper, uttalt bevissthetsreduksjon (GCS ≤ 10) eller immunsuppresjon."
+            ]
+          },
+          {
+            "id": "fc-41",
+            "area": "Farmakologi",
+            "q": "Hvorfor gis nitroglycerin sublingualt og hvorfor må peroral morfindose være mye høyere enn i.v. dose? Og hvorfor gir mometason nesespray sjelden høyt blodsukker?",
+            "a": [
+              "Førstepassasjemetabolisme (KK11): Både nitroglycerin (nesten 100 %) og morfin (~70–80 %) brytes kraftig ned i tarmvegg/lever via portvenen når de svelges → lav peroral biotilgjengelighet (F).",
+              "Sublingualt nitroglycerin absorberes direkte over munnslimhinnen inn i systemisk sirkulasjon og omgår leveren.",
+              "Mometason nesespray har svært lav systemisk biotilgjengelighet (< 1 %), slik at det virker lokalt i nesen uten systemiske steroidbivirkninger."
+            ]
+          },
+          {
+            "id": "fc-42",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hvorfor er ekkokardiografi (EKKO) førstevalg ved de fleste kardiologiske problemstillinger, og hva brukes forenklet Bernoulli-likning og kontinuitetslikningen til?",
+            "a": [
+              "Førstevalg fordi det er strålefritt, raskt, bedside, rimelig og viser sanntids anatomi + hemodynamikk (klaffer, LVEF, veggbevegelse, perikardvæske/tamponade, endokarditt, VVH).",
+              "Forenklet Bernoulli (ΔP = 4 · Vmax²): Regner om blodstrømshastighet (Doppler) til trykkgradient over en klaff.",
+              "Kontinuitetslikningen (A1·VTI1 = A2·VTI2): Beregner klaffeareal (f.eks. alvorlig aortastenose < 1,0 cm²)."
+            ]
+          },
+          {
+            "id": "fc-43",
+            "area": "Grunnkurs klinikk · Endokrinologi",
+            "q": "Hvordan skiller du primær fra sekundær hypotyreose på blodprøver, og hvorfor kan kveldskortisol kl. 23:00 bli falskt forhøyet hos en frisk student?",
+            "a": [
+              "Primær hypotyreose (svikt i skjoldbruskkjertelen – vanligst): Høy TSH + lav FT4.",
+              "Sekundær (sentral) hypotyreose (hypofyse/hypothalamus): Lav/normal TSH + lav FT4.",
+              "Kortisol kl. 23:00 (brukes ved Cushing-utredning fordi kortisol normalt er lavest sent på kvelden): Falskt forhøyet ved stress, eksamensnerver, våkenhet/nattarbeid, akutt sykdom eller alkohol."
+            ]
+          },
+          {
+            "id": "fc-44",
+            "area": "Grunnkurs klinikk · Urinveisinfeksjon",
+            "q": "Hvordan skiller du ukomplisert cystitt (nedre UVI) fra akutt pyelonefritt (øvre UVI), og når skal asymptomatisk bakteriuri behandles?",
+            "a": [
+              "Cystitt: Dysuri, pollakisuri, urgency uten feber/flankesmerter/allmennpåvirkning → kort kur med smalspektret p.o. (pivmecillinam, nitrofurantoin, trimetoprim).",
+              "Pyelonefritt: Feber, frysninger, bankeømhet over nyrelosje/flankesmerter, kvalme, forhøyet CRP → alltid urindyrkning, lengre og bredere behandling (ev. i.v. på sykehus ved sepsis/oppkast).",
+              "Asymptomatisk bakteriuri: Skal IKKE behandles hos eldre/kateterpasienter! Behandles kun hos GRAVIDE (og før invasive urologiske inngrep)."
+            ]
+          },
+          {
+            "id": "fc-45",
+            "area": "Propedeutikk · Hematemese og melena",
+            "q": "Hva betyr hematemese, melena og hematokezi, og hvor i GI-traktus sitter blødningen vanligvis ved hver av dem?",
+            "a": [
+              "Hematemese (oppkast av friskt blod eller «kaffegrut»): Øvre GI-blødning (proksimalt for Treitz' ligament – f.eks. ulcus, øsofagusvaricer, Mallory-Weiss).",
+              "Melena (svart, tjæreaktig, illeluktende avføring): Øvre GI-blødning (blod fordøyd av magesyre/enzymer; husk jern/vismut som ufarlig diff!).",
+              "Hematokezi (friskt rødt blod per rektum): Vanligvis nedre GI-blødning (hemoroider, divertikler, kolitt, kreft) – MEN kraftig, rask øvre GI-blødning kan også gi hematokezi!"
+            ]
+          },
+          {
+            "id": "fc-46",
+            "area": "Grunnkurs klinikk · Ortopedi",
+            "q": "Hva skiller artrose fra revmatoid artritt / inflammatorisk artritt i anamnese og funn, og hva er de fire røntgentegnene på artrose?",
+            "a": [
+              "Artrose: Belastningsrelaterte smerter (verre utover dagen), kort morgenstivhet (< 30 min), beinaktig hevelse (Heberden/Bouchard), typisk vektbærende ledd (hofte/kne) og DIP/CMC1.",
+              "Inflammatorisk artritt (f.eks. RA): Hvile-/nattsmerter, lang morgenstivhet (> 30–60 min), bløt/varm synovitt, symmetrisk i små ledd (MCP, PIP, håndledd), ofte forhøyet CRP/SR.",
+              "4 røntgentegn ved artrose («LOSS»): Redusert leddspalte, subkondral sklerose, osteofytter og subkondrale cyster."
+            ]
+          },
+          {
+            "id": "fc-47",
+            "area": "Grunnkurs klinikk · Lungesykdommer",
+            "q": "Hva står CRB-65 for ved samfunnservervet pneumoni, og hvordan brukes skåren klinisk?",
+            "a": [
+              "C: Confusion (nyoppstått forvirring) – 1 p",
+              "R: Respirasjonsfrekvens ≥ 30/min – 1 p",
+              "B: Blodtrykk (SBP < 90 eller DBP ≤ 60 mmHg) – 1 p",
+              "65: Alder ≥ 65 år – 1 p",
+              "Bruk: 0 p = vanligvis poliklinisk (fenoksymetylpenicillin p.o.); 1–2 p = vurder sykehusinnleggelse; 3–4 p = alvorlig pneumoni / øyeblikkelig sykehusinnleggelse!"
+            ]
+          },
+          {
+            "id": "fc-48",
+            "area": "Farmakologi",
+            "q": "Hvordan skiller apiksaban, dalteparin og warfarin seg i virkningsmekanisme, eliminasjon/oppfølging og klinisk håndtering av ukompliserte blåmerker?",
+            "a": [
+              "Apiksaban (DOAK): Direkte, reversibel faktor Xa-hemmer; utskilles via både lever/galle (~75 %) og nyrer (~25 %). Ukompliserte blåmerker ved fersk DVT er IKKE grunn til å bråseponere!",
+              "Dalteparin (LMWH, s.c.): Forsterker antitrombin III → hemmer faktor Xa; lavt Vd (plasma).",
+              "Warfarin: Hemmer vitamin K-epoksidreduktase (faktor II, VII, IX, X); smalt terapeutisk vindu, krever INR-måling (2–3), brukes bl.a. ved mekanisk klaff og moderat–alvorlig mitralstenose."
+            ]
+          },
+          {
+            "id": "fc-49",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hva er den kliniske betydningen av atrieflimmer/atrieflutter vs. re-entry SVT vs. ventrikkeltakykardi (VT)?",
+            "a": [
+              "Atrieflimmer (uregelmessig, ingen P) & atrieflutter (sagtannmønster ~300/min, ofte 2:1 = 150/min): Blodstase i venstre aurikkel → høy slagrisiko (vurder antikoagulasjon med CHA2DS2-VA) + risiko for hjertesvikt ved høy frekvens.",
+              "Re-entry SVT (regelmessig smal takykardi): Plutselig hjertebank, ofte godartet hos hjertefriske, brytes med vagale manøvre / adenosin.",
+              "VT (bredkomplekstakykardi, ofte arr etter infarkt): Akutt livstruende! Rask hemodynamisk kollaps og høy fare for overgang til ventrikkelflimmer (VF) og hjertestans."
+            ]
+          },
+          {
+            "id": "fc-50",
+            "area": "Grunnkurs klinikk · Tarmens mikrobiota",
+            "q": "Hva er hovedårsaken til Clostridioides difficile-infeksjon, hvordan stilles diagnosen, og hva er førstevalget av behandling?",
+            "a": [
+              "Årsak: Bredspektret antibiotika (f.eks. klindamycin, cefalosporiner, fluorokinoloner) slår ut normal tarmflora → overvekst av toksinproduserende C. difficile (gir vanntynn, illeluktende diaré, feber, evt. pseudomembranøs kolitt).",
+              "Diagnostikk: Avføringsprøve (PCR/GDH + påvisning av toksin A/B).",
+              "Behandling: Seponer utløsende antibiotikum om mulig! Gi peroral vankomycin eller fidaksomicin (ved residiv: vurder fekal mikrobiotatransplantasjon, FMT)."
+            ]
+          },
+          {
+            "id": "fc-51",
+            "area": "Grunnkurs klinikk · Urologi",
+            "q": "Hvilke symptomer gir mistanke om akutt testikkeltorsjon, og hva er det kritiske tidsvinduet og viktigste tiltaket?",
+            "a": [
+              "Klinikk: Plutselig innsettende, kraftig ensidig skrotalsmerte (ofte unge menn/gutter), kvalme/oppkast, høytstående/tverrstilt og svært øm testikkel, opphevet kremasterrefleks.",
+              "Tidsvindu: Under 6 timer for best sjanse til å redde testikkelen!",
+              "Tiltak: Øyeblikkelig kirurgisk/urologisk eksplorasjon og detorkvering + bilateral fiksasjon (IKKE forsink kirurgi for å vente på ultralyd ved sterk klinisk mistanke!)."
+            ]
+          },
+          {
+            "id": "fc-52",
+            "area": "Propedeutikk · Kne & skulder",
+            "q": "Hvilken test er mest sensitiv for ACL-ruptur i kneet, og hvordan skiller du subakromialt smertesyndrom fra adhesiv kapsulitt (frozen shoulder) i skulderen?",
+            "a": [
+              "Kne (ACL): Lachmans test i 20–30° fleksjon (mest sensitiv – økt fremre translasjon og bløtt/manglende endepunkt). Rask hevelse < 4 t = hemartros!",
+              "Skulder – impingement/rotatorcuff: Smertebue (painful arc 60–120°), positiv Hawkins-Kennedy/Jobes, men NORMAL passiv bevegelighet.",
+              "Skulder – frozen shoulder (adhesiv kapsulitt): Tydelig redusert BÅDE aktiv OG passiv bevegelighet (særlig passiv utadrotasjon!)."
+            ]
+          },
+          {
+            "id": "fc-53",
+            "area": "Grunnkurs klinikk · Endokrinologi",
+            "q": "Hvordan skiller du akutt binyrebarksvikt (Addisonkrise) klinisk og biokjemisk, og hva er straksbehandlingen?",
+            "a": [
+              "Klinikk: Uttalt slapphet, kvalme/oppkast, magesmerter, hypotensjon/sjokk (ofte ved infeksjon/stress eller brå seponering av langvarig prednisolon). Ved primær svikt også hyperpigmentering.",
+              "Biokjemi: Hyponatremi, HYPERKALEMI (ved primær svikt pga. aldosteronmangel), lavt kortisol og evt. hypoglykemi.",
+              "Straksbehandling: Hydrokortison (Solu-Cortef) 100 mg i.v. umiddelbart + rikelig i.v. NaCl 0,9 % (ikke vent på prøvesvar!)."
+            ]
+          },
+          {
+            "id": "fc-54",
+            "area": "Grunnkurs klinikk · Fysikalsk medisin",
+            "q": "Skille kort mellom skivedegenerasjon, skoliose, spinal stenose og spondylolistese, og nevn nøkkelsymptomet ved lumbal spinal stenose.",
+            "a": [
+              "Skivedegenerasjon: Slitasje/uttørking av mellomvirvelskiver med redusert skivehøyde og osteofytter.",
+              "Skoliose: S-formet sidekrumning av ryggsøylen (skjev skulder/bekken, synlig ved Adams fremoverbøytest).",
+              "Spinal stenose: Trang ryggmargskanal → nevrogen claudicatio: smerter/nummenhet i beina ved gange/ståing som LINDRES når pasienten lener seg fremover («handlevognstegnet») eller setter seg!",
+              "Spondylolistese: Fremoverglidning av en virvel i forhold til underliggende (oftest L4–L5 / L5–S1)."
+            ]
+          },
+          {
+            "id": "fc-55",
+            "area": "Farmakologi",
+            "q": "Hva er forskjellen på fase 1- og fase 2-metabolisme, og gi to konkrete MED5-eksempler på CYP-interaksjon eller CYP-polymorfisme?",
+            "a": [
+              "Fase 1 (oksidasjon/reduksjon/hydrolyse – ofte CYP450): Introduserer funksjonell gruppe; kan aktivere prodrugs eller danne toksiske metabolitter.",
+              "Fase 2 (konjugering – glukuronidering/sulfatering): Gjør stoffet vannløselig og vanligvis inaktivt for effektiv renal utskillelse.",
+              "MED5-eksempler: (1) Erytromycin hemmer CYP3A4 → simvastatin akkumuleres → myopati/rabdomyolyse. (2) Kodein → morfin via CYP2D6 (ultraraske vs. langsomme). (3) Klopidogrel → aktiv via CYP2C19."
+            ]
+          },
+          {
+            "id": "fc-56",
+            "area": "Grunnkurs klinikk · Ortopedi",
+            "q": "Hvordan skiller du mellom de ulike frakturtypene i basal frakturlære (åpen vs. lukket, dislokasjon) og hva er viktigste akuttiltak ved åpen fraktur?",
+            "a": [
+              "Beskrivelse av fraktur: Knokkel + lokalisasjon (proksimal/skaft/distal, intra- vs. ekstraartikulær), bruddlinje (tverr/skrå/spiral/komminutt), feilstilling (forkortning, vinkling, rotasjon, sideforskyvning) og bløtdelsskade (lukket vs. åpen).",
+              "Åpen fraktur (høy infeksjonsrisiko!): Kontroller distal nevrovaskulær status, dekk såret sterilt (saltvannskompress), grovreponer ved truet hud/sirkulasjon, gi TIDLIG i.v. antibiotika + sjekk tetanus, og rask kirurgisk revisjon/stabilisering."
+            ]
+          },
+          {
+            "id": "fc-57",
+            "area": "Grunnkurs klinikk · Hematologi",
+            "q": "Hva står CRAB-kriteriene for ved myelomatose, og hvilke klassiske B-symptomer spør du om ved lymfom?",
+            "a": [
+              "CRAB (myelomatose – malign plasmacellesykdom med M-komponent): C = Hyperkalsemi (Calcium), R = Nyresvikt (Renal), A = Anemi, B = Skjelettlesjoner/osteolyse (Bone lesions / ryggsmerter).",
+              "B-symptomer (lymfom): Uforklarlig feber (> 38 °C), uttalt nattesvette (må skifte sengetøy) og utilsiktet vekttap (> 10 % siste 6 mnd)."
+            ]
+          },
+          {
+            "id": "fc-58",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hvordan måler du kontorblodtrykk korrekt etter ESC 2024, og hva er hypertensjonsgrensene for kontor-BT, hjemme-BT og 24-timers ABPM?",
+            "a": [
+              "Korrekt teknikk: Stille rom, ryggstøtte, begge føtter flatt på gulvet (ikke i kors), bar overarm med riktig mansjett i hjertehøyde, 5 min hvile, 3 målinger med 1 min intervall → snittet av de 2 SISTE gjelder!",
+              "Kontor-BT: Hypertensjon ≥ 140/90 mmHg.",
+              "Hjemme-BT / dagtid ABPM: ≥ 135/85 mmHg.",
+              "24-timers ABPM: ≥ 130/80 mmHg (natt ≥ 120/70 mmHg)."
+            ]
+          },
+          {
+            "id": "fc-59",
+            "area": "Grunnkurs klinikk · Antibiotika",
+            "q": "Hva er forskjellen på MRSA, ESBL og VRE, og hvorfor er smalspektret norsk antibiotikapolitikk så viktig?",
+            "a": [
+              "MRSA: Meticillinresistente gule stafylokokker (resistent mot alle vanlige betalaktamer som dikloksacillin/cefalosporiner – må behandles med f.eks. vankomycin/linezolid).",
+              "ESBL: Gramnegative staver (f.eks. E. coli, Klebsiella) som produserer enzymer som bryter ned penicilliner og 3. gen. cefalosporiner (ofte følsomme for karbapenemer).",
+              "VRE: Vankomycinresistente enterokokker.",
+              "Smalspektret bruk (penicillin G/V + gentamicin) bevarer normalfloraen, hindrer C. difficile og bremser seleksjon av multiresistente bakterier."
+            ]
+          },
+          {
+            "id": "fc-60",
+            "area": "Propedeutikk · Helsepersonelloven",
+            "q": "Hva innebærer forsvarlighetskravet (HPL § 4), og nevn tre viktige unntak fra hovedregelen om taushetsplikt (§ 21)?",
+            "a": [
+              "Forsvarlighet (§ 4): Helsepersonell skal utføre arbeidet i samsvar med faglig forsvarlighet og omsorgsfull hjelp, innhente bistand eller henvise videre når egen kompetanse ikke strekker til.",
+              "Unntak fra taushetsplikt (eksempler): (1) Pasientens samtykke (§ 22), (2) Samarbeidende helsepersonell for å gi forsvarlig helsehjelp (§ 25), (3) Nødrett / avverge alvorlig skade på liv og helse (§ 23 nr. 4 / avvergingsplikt), (4) Opplysningsplikt til barnevern (§ 33) eller meldeplikt ved førerkort (§ 34)."
+            ]
+          },
+          {
+            "id": "fc-61",
+            "area": "Grunnkurs klinikk · Gastrokirurgi",
+            "q": "Hvordan skiller du gallesteinsanfall (biliær kolikk), akutt kolecystitt og akutt kolangitt (Charcots triade)?",
+            "a": [
+              "Gallesteinsanfall: Takvise smerter under høyre kostalbue (ofte etter fettrikt måltid), varer < 4–6 t, IKKE feber, normale infeksjonsprøver.",
+              "Akutt kolecystitt: Vedvarende smerte > 6 t under høyre kostalbue, positiv Murphys tegn, feber og forhøyet CRP/LPK.",
+              "Akutt kolangitt (Charcots triade – Ø-HJELP!): Feber/frostrier + ikterus + smerter under høyre kostalbue → høy sepsisfare, krever i.v. antibiotika og rask ERCP-avlastning!"
+            ]
+          },
+          {
+            "id": "fc-62",
+            "area": "Grunnkurs klinikk · Lungesykdommer",
+            "q": "Hvordan utreder du mistenkt lungeemboli (LE) med Wells-skår, D-dimer og CT-angiografi?",
+            "a": [
+              "Gjør alltid klinisk sannsynlighetsvurdering (Wells-skår) FØR blodprøver.",
+              "Lav/moderat sannsynlighet + negativ (aldersjustert) D-dimer: Utelukker LE med høy sikkerhet (høy sensitivitet / NPV). Positiv D-dimer → CT thorax med lungeemboliprotokoll.",
+              "Høy klinisk sannsynlighet: Gå DIREKTE til CT-angiografi (ikke bruk D-dimer til å utelukke LE; vurder oppstart antikoagulasjon i påvente av bilde)."
+            ]
+          },
+          {
+            "id": "fc-63",
+            "area": "Farmakologi",
+            "q": "Hvilke hovedforskjeller er det på Felleskatalogen, Norsk legemiddelhåndbok og RELIS, og hva er WHOs 6 steg for rasjonell forskriving?",
+            "a": [
+              "Kilder: Felleskatalogen (produsentfinansiert, godkjent SPC – rask på doser/formuleringer/bivirkninger); Norsk legemiddelhåndbok (produsentuavhengig – best på terapivalg/sammenligning); RELIS (produsentuavhengig – konkrete kliniske spørsmål, graviditet/interaksjoner).",
+              "WHOs 6 steg: (1) Definer problemet, (2) Spesifiser behandlingsmål, (3) Verifiser om legemidlet passer denne pasienten, (4) Start behandling/resept, (5) Gi informasjon, instruksjoner og advarsler, (6) Følg opp/monitorer."
+            ]
+          },
+          {
+            "id": "fc-64",
+            "area": "Grunnkurs klinikk · Ortopedi",
+            "q": "Hva er klassisk utseende på beinet ved et dislokert hoftebrudd (lårhalsbrudd), og hva er de to viktigste prinsippene i akutt håndtering?",
+            "a": [
+              "Klassisk funn: Forkortet og UTADROTERT underekstremitet med smerter i lyske/hofte og manglende evne til å løfte strakt bein.",
+              "Akutt håndtering: God smertelindring (ofte nerveblokade – FICB/femoralisblokk + paracetamol, unngå tunge opioider/delirium hos eldre!), væske/stabilisering, sjekk distal nevrovaskulær status og rask operasjon (innen 24–48 t reduserer mortalitet og komplikasjoner!)."
+            ]
+          },
+          {
+            "id": "fc-65",
+            "area": "Grunnkurs klinikk · Plastikkirurgi",
+            "q": "Hva er forskjellen på et hypertrofisk arr og et keloid, og hvilke sår bør IKKE lukkes primært?",
+            "a": [
+              "Hypertrofisk arr: Hevet og tykt, men holder seg INNENFOR den opprinnelige sårgrensen og kan blekne/flate ut over tid.",
+              "Keloid: Vokser UTOVER den opprinnelige sårgrensen som en fast svulstlignende knute og går sjelden tilbake spontant.",
+              "Sår som IKKE lukkes primært: Dyrebitt/menneskebitt (særlig på hender), sterkt forurensede sår, infiserte sår/abscesser, gamle sår (> 6–8 t på ekstremitet) og dype stikksår."
+            ]
+          },
+          {
+            "id": "fc-66",
+            "area": "Propedeutikk · Koma & bevisstløshet",
+            "q": "Hva er de aller første tiltakene hos en bevisstløs pasient i akuttmottak, og hvilke to raskt reversible årsaker må du sjekke/behandle umiddelbart?",
+            "a": [
+              "Alltid ABCDE først: Sikre fri luftvei (hakeløft/kjevegrep/sideleie), sjekk respirasjon (SpO2, RF, O2), sirkulasjon (puls, BT, venetilgang), og mål GCS + pupiller.",
+              "To raskt reversible årsaker som MÅ sjekkes/behandles straks: (1) Hypoglykemi → mål blodsukker umiddelbart (gi glukose i.v. + tiamin ved mistenkt alkoholisme/underernæring), (2) Opioidoverdose (små pupiller/miose + lav RF) → gi nalokson!"
+            ]
+          },
+          {
+            "id": "fc-67",
+            "area": "Grunnkurs klinikk · Geriatri",
+            "q": "Hvordan måler du ortostatisk blodtrykk korrekt, hva er definisjonen på ortostatisk hypotensjon, og hvilke medisiner bør gjennomgås hos eldre som faller?",
+            "a": [
+              "Måling: Hvile liggende i minst 5 min (mål liggende BT/puls) → reis opp → mål stående BT/puls etter 1 og 3 minutter (+ spør om svimmelhet).",
+              "Definisjon: Systolisk BT-fall ≥ 20 mmHg OG/ELLER diastolisk BT-fall ≥ 10 mmHg innen 3 minutter.",
+              "Typiske fallmedisiner: Antihypertensiva/diuretika, benzodiazepiner/Z-hypnotika (zopiklon), antikolinergika/TCA (amitriptylin), opioider og antipsykotika."
+            ]
+          },
+          {
+            "id": "fc-68",
+            "area": "Grunnkurs klinikk · Mottaksmedisin",
+            "q": "En pasient får plutselig urtikaria, leppehevelse, stridor og BT 75/45 mmHg minutter etter i.v. antibiotika. Hva er de fire viktigste strakstiltakene?",
+            "a": [
+              "1) STOPP den utløsende infusjonen umiddelbart og tilkall hjelp/stansteam.",
+              "2) Adrenalin 0,5 mg (0,5 mL av 1 mg/mL) INTRAMUSKULÆRT midt på utsiden av låret straks (kan gjentas hvert 5. min)!",
+              "3) Flatt leie med hevede bein (ikke reis pasienten opp!), høydose O2 på maske med reservoar og rask i.v. væskebolus (Ringer/NaCl).",
+              "4) Tilleggsbehandling (erstatter aldri adrenalin): Antihistamin, kortikosteroid, inhalert salbutamol/adrenalin ved bronkospasme/stridor, og observasjon (bifasisk reaksjon!)."
+            ]
+          },
+          {
+            "id": "fc-69",
+            "area": "Farmakologi",
+            "q": "Hva skiller en kompetitiv reversibel antagonist fra en irreversibel/ikke-kompetitiv antagonist på en dose-responskurve, og hva gjør en partiell agonist?",
+            "a": [
+              "Kompetitiv reversibel antagonist: Forskyver kurven parallelt mot høyre (øker EC50 / lavere tilsynelatende potens), men Emax bevares hvis man øker agonistdosen.",
+              "Irreversibel / ikke-kompetitiv antagonist: Senker Emax fordi blokkeringen ikke kan overvinnes med økt agonistdose.",
+              "Partiell agonist (f.eks. buprenorfin): Lavere Emax alene, og i nærvær av en full agonist (morfin) virker den som en funksjonell antagonist."
+            ]
+          },
+          {
+            "id": "fc-70",
+            "area": "Grunnkurs klinikk · Ortopedi",
+            "q": "Hva er hovedfunnene ved karpaltunnelsyndrom, og hvilken nerve og hvilke fingre er rammet?",
+            "a": [
+              "Nerve: N. medianus i karpaltunnelen ved håndleddet.",
+              "Fingre: Nummenhet/prikking og smerter volart i tommel, pekefinger, langfinger og radiale halvdel av ringfinger (ofte verre om natten – pasienten «rister hånden»). Ved langtkommet tilstand: thenaratrofi og svak tommelabduksjon.",
+              "Kliniske tester: Phalens test (fleksjon i håndledd 60 sek) og Tinels tegn (banking over karpaltunnelen)."
+            ]
+          },
+          {
+            "id": "fc-71",
+            "area": "Propedeutikk · Diaré & vekttap",
+            "q": "Nevn de seks klassiske alarmsymptomene (røde flagg) du alltid må spørre om ved diaré.",
+            "a": [
+              "1) Alder > 50 år med nyoppstått endret avføringsmønster.",
+              "2) Blod i avføringen (friskt rødt eller melena).",
+              "3) Nattlig diaré (våkner av avføringstrang → peker mot organisk sykdom, ikke IBS).",
+              "4) Progredierende magesmerter.",
+              "5) Feber eller utilsiktet vekttap.",
+              "6) Familiehistorie på IBD, kolorektal kreft eller cøliaki (husk også reise, nylig antibiotika og yrke i mat/helse!)."
+            ]
+          },
+          {
+            "id": "fc-72",
+            "area": "Grunnkurs klinikk · Kardiologi",
+            "q": "Hva er den klassiske symptomtriaden og bilyden ved alvorlig aortastenose, og hva er hovedforskjellen på primær vs. sekundær mitralinsuffisiens?",
+            "a": [
+              "Aortastenose – triade: Angina, dyspné og synkope (høy mortalitet når symptomer oppstår!). Bilyd: Ru systolisk ejeksjonslyd med utstråling til halskar + svekket S2.",
+              "Primær (degenerativ) mitralinsuffisiens: Sykdom i selve klaffen (f.eks. prolaps/chordaeruptur) → behandles primært med kirurgisk klaffereparasjon før venstre ventrikkel svikter.",
+              "Sekundær (funksjonell) mitralinsuffisiens: Strukturelt normal klaff som lekker pga. dilatert/infarktsskadet ventrikkel → hjertesviktmedisinering er førstelinjebehandling!"
+            ]
+          },
+          {
+            "id": "fc-73",
+            "area": "Farmakologi",
+            "q": "Hvorfor får pasienter med ramipril (ACE-hemmer) ofte tørrhoste, og hvilket legemiddel bytter man typisk til?",
+            "a": [
+              "ACE bryter normalt ned peptidet bradykinin. Når ACE hemmes, hoper bradykinin seg opp i luftveiene og utløser tørrhoste (og i sjeldne tilfeller livstruende angioødem).",
+              "Bytte: Til en angiotensin II-reseptorblokker (ARB, f.eks. valsartan/losartan/kandesartan), som blokkerer AT1-reseptoren direkte uten å påvirke nedbrytningen av bradykinin."
+            ]
+          },
+          {
+            "id": "fc-74",
+            "area": "Grunnkurs klinikk · Urologi",
+            "q": "Hvordan deler du inn nedre urinveissymptomer (LUTS), og hva kan en blæreskanning (resturin) vise – og IKKE vise?",
+            "a": [
+              "Tømmingssymptomer (obstruktive): Startvansker, svak/avbrutt stråle, pressing, følelse av ufullstendig tømming, etterdrypp.",
+              "Lagringssymptomer (irritative): Pollakisuri, nokturi, urgency, urgeinkontinens.",
+              "Blæreskanning: Påviser raskt urinretensjon/resturin, MEN skiller IKKE mellom avløpshinder (BPH) og svak blæremuskel (detrusor), kan feilmåle ved ascites/cyster, og utelukker ikke kreft eller stein."
+            ]
+          },
+          {
+            "id": "fc-75",
+            "area": "Propedeutikk · Kommunikasjon & ISBAR",
+            "q": "Hva står SOCRATES, FIFE og ISBAR for i klinisk propedeutikk?",
+            "a": [
+              "SOCRATES (smerteanamnese): Site, Onset, Character, Radiation, Associated symptoms, Timing, Exacerbating/relieving factors, Severity.",
+              "FIFE (pasientens perspektiv): Feelings (bekymringer), Ideas (tanker om årsak), Function (påvirkning på hverdag), Expectations (forventninger til timen).",
+              "ISBAR (strukturert kollegial rapport): Identification, Situation, Background, Assessment, Recommendation."
+            ]
+          }
+        ]
       }
     ];
 
@@ -20988,7 +22026,7 @@
     /* ==========================================================================
        3. SEMESTRE, TILSTAND (STATE) & LOKAL LAGRING
        ========================================================================== */
-    const DEFAULT_TASKS_VERSION = 34;
+    const DEFAULT_TASKS_VERSION = 35;
 
     const SEMESTERS = {
       MED5: {
@@ -21038,6 +22076,7 @@
         progress: {},        // { [taskId]: { attempts, lastScore, maxPoints, lastPct, bestPct, lastPracticed, history: [] } }
         flags: {},           // { [taskId]: true }
         trafficLights: {},   // { [taskId]: 'red' | 'yellow' | 'green' }
+        poppedFlashcards: {}, // { [taskId]: { [cardId]: true } }
         notes: {},           // { [taskId]: "..." }
         customStructure: {}, // { [category]: [topic1, ...] }
         activeSession: null  // Lagres automatisk under øving for "Fortsett der du slapp"
@@ -21074,7 +22113,9 @@
       overviewOnlyFocus: false,
       overviewSearch: '',
       overviewQuizMode: false,
-      overviewRevealed: {}
+      overviewRevealed: {},
+      activeFlashcardId: null,
+      activeFlashcardFlipped: false
     };
 
     let examTimerInterval = null;
@@ -21165,6 +22206,7 @@
           progress: parsed.progress || {},
           flags: parsed.flags || {},
           trafficLights: parsed.trafficLights || {},
+          poppedFlashcards: parsed.poppedFlashcards || {},
           notes: parsed.notes || {},
           customStructure: parsed.customStructure || {},
           activeSession: parsed.activeSession || null
@@ -21240,6 +22282,9 @@
               } else if (dt.type === 'overview' && Array.isArray(dt.overviewItems)) {
                 t.overviewItems = JSON.parse(JSON.stringify(dt.overviewItems));
                 t.maxPoints = 1;
+              } else if (dt.type === 'flashcards' && Array.isArray(dt.flashcards)) {
+                t.flashcards = JSON.parse(JSON.stringify(dt.flashcards));
+                t.maxPoints = 1;
               } else if (dt.type === 'short' && Array.isArray(dt.solution)) {
                 t.solution = JSON.parse(JSON.stringify(dt.solution));
               }
@@ -21310,7 +22355,7 @@
       t.topic = (t.topic && String(t.topic).trim()) ? String(t.topic).trim() : 'Generelt';
       t.subtopic = (t.subtopic && String(t.subtopic).trim()) ? String(t.subtopic).trim() : '';
       // Bakoverkompatibilitet: manglende type -> "short"
-      t.type = (t.type === 'mcq') ? 'mcq' : (t.type === 'checklist' ? 'checklist' : (t.type === 'overview' ? 'overview' : 'short'));
+      t.type = (t.type === 'mcq') ? 'mcq' : (t.type === 'checklist' ? 'checklist' : (t.type === 'overview' ? 'overview' : (t.type === 'flashcards' ? 'flashcards' : 'short')));
       t.title = (t.title && String(t.title).trim()) ? String(t.title).trim() : 'Uten tittel';
       t.tag = (t.tag && String(t.tag).trim()) ? String(t.tag).trim() : '';
       t.prompt = (t.prompt !== undefined && t.prompt !== null) ? String(t.prompt) : '';
@@ -21363,6 +22408,10 @@
         t.solution = Array.isArray(t.solution) ? t.solution : [];
       } else if (t.type === 'overview') {
         t.overviewItems = Array.isArray(t.overviewItems) ? t.overviewItems : [];
+        t.maxPoints = 1;
+        t.solution = Array.isArray(t.solution) ? t.solution : [];
+      } else if (t.type === 'flashcards') {
+        t.flashcards = Array.isArray(t.flashcards) ? t.flashcards : [];
         t.maxPoints = 1;
         t.solution = Array.isArray(t.solution) ? t.solution : [];
       } else {
@@ -21700,7 +22749,7 @@
           resp.scored = true;
           resp.revealed = true;
           recordTaskProgress(task, resp.score);
-        } else if (task.type === 'overview') {
+        } else if (task.type === 'overview' || task.type === 'flashcards') {
           resp.score = task.maxPoints;
           resp.scored = true;
           resp.revealed = true;
@@ -22353,7 +23402,9 @@
       const isFreeTextMcq = (task.type === 'mcq' && s.hideMcqOptions);
       let interactionHtml = '';
 
-      if (task.type === 'overview') {
+      if (task.type === 'flashcards') {
+        interactionHtml = `<div id="fcRoot">${renderFlashcardsHtml(task)}</div>`;
+      } else if (task.type === 'overview') {
         interactionHtml = renderOverviewHtml(task);
       } else if (task.type === 'checklist') {
         interactionHtml = renderChecklistHtml(task, resp, false);
@@ -22419,14 +23470,14 @@
           </div>
         `;
       } else {
-        const canNext = !!resp.scored || task.type === 'overview';
+        const canNext = !!resp.scored || task.type === 'overview' || task.type === 'flashcards';
         navButtonsHtml = `
           <div class="flex-between mt-2">
             <button class="btn btn-secondary" id="btnPrevTask" ${s.currentIndex === 0 ? 'disabled' : ''}>← Forrige</button>
             <div class="flex-row">
               ${!canNext ? `<button class="btn btn-secondary" id="btnSkipTask">Hopp over →</button>` : ''}
               <button class="btn btn-primary" id="btnNextTask" ${!canNext ? 'disabled' : ''}>
-                ${isLast ? (task.type === 'overview' && s.taskIds.length === 1 ? 'Tilbake til forsiden' : 'Fullfør økt ✓') : 'Neste oppgave →'}
+                ${isLast ? ((task.type === 'overview' || task.type === 'flashcards') && s.taskIds.length === 1 ? 'Tilbake til forsiden' : 'Fullfør økt ✓') : 'Neste oppgave →'}
               </button>
             </div>
           </div>
@@ -22464,7 +23515,7 @@
             <span>${esc(task.topic)}</span>
             ${task.subtopic ? `<span>›</span><span style="color:var(--accent); font-weight:600;">${esc(task.subtopic)}</span>` : ''}
             ${task.tag ? `<span class="badge badge-purple" style="margin-left:0.35rem;">${esc(task.tag)}</span>` : ''}
-            <span class="badge" style="margin-left:auto;">${task.type === 'mcq' ? 'Flervalg' : (task.type === 'checklist' ? 'Vurderingsskjema' : (task.type === 'overview' ? `Oversikt • ${(task.overviewItems || []).length} legemidler` : 'Kortsvar'))}${task.type === 'overview' ? '' : ` • ${fmtNum(task.maxPoints)} p`}</span>
+            <span class="badge" style="margin-left:auto;">${task.type === 'mcq' ? 'Flervalg' : (task.type === 'checklist' ? 'Vurderingsskjema' : (task.type === 'overview' ? `Oversikt • ${(task.overviewItems || []).length} legemidler` : (task.type === 'flashcards' ? `Flashcards • ${(task.flashcards || []).length} bobler` : 'Kortsvar')))}${(task.type === 'overview' || task.type === 'flashcards') ? '' : ` • ${fmtNum(task.maxPoints)} p`}</span>
           </div>
 
           <h1 class="task-title">${esc(task.title)}</h1>
@@ -22490,6 +23541,76 @@
 
           ${navButtonsHtml}
         </article>
+      `;
+    }
+
+    const FC_BUBBLE_COLORS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#3b82f6', '#8b5cf6', '#ec4899'];
+
+    function renderFlashcardsHtml(task) {
+      const cards = task.flashcards || [];
+      const poppedMap = (state.poppedFlashcards && state.poppedFlashcards[task.id]) ? state.poppedFlashcards[task.id] : {};
+      const poppedCount = cards.filter(c => !!poppedMap[c.id]).length;
+      const pct = cards.length > 0 ? Math.round((poppedCount / cards.length) * 100) : 0;
+      const remaining = cards.length - poppedCount;
+
+      const activeCard = ui.activeFlashcardId ? cards.find(c => c.id === ui.activeFlashcardId) : null;
+      const activeIdx = activeCard ? cards.findIndex(c => c.id === activeCard.id) : -1;
+      const activeColor = activeCard ? (activeCard.color || FC_BUBBLE_COLORS[(activeIdx * 3 + Math.floor(activeIdx / 8)) % FC_BUBBLE_COLORS.length]) : '#dc2626';
+
+      let modalHtml = '';
+      if (activeCard) {
+        const answers = Array.isArray(activeCard.a) ? activeCard.a : [String(activeCard.a || '')];
+        modalHtml = `
+          <div class="fc-modal-backdrop" id="fcModalBackdrop">
+            <div class="fc-modal-inner">
+              <div class="fc-card ${ui.activeFlashcardFlipped ? 'flipped' : ''}" id="fcActiveCard" style="--bcolor: ${esc(activeColor)};" role="button" tabindex="0" aria-label="${ui.activeFlashcardFlipped ? 'Fasit vises' : 'Trykk for å vise fasit'}">
+                <div class="fc-card-meta">
+                  <span class="fc-topic-pill">
+                    <span class="fc-color-dot" style="--bcolor: ${esc(activeColor)};"></span>
+                    ${esc(activeCard.area || 'Repetisjon')}
+                  </span>
+                  <span class="muted" style="font-size:0.78rem; font-weight:600;">${ui.activeFlashcardFlipped ? 'Fasit' : 'Spørsmål'}</span>
+                </div>
+                <div class="fc-question">${esc(activeCard.q)}</div>
+                ${ui.activeFlashcardFlipped ? `
+                  <div class="fc-answer-box" style="--bcolor: ${esc(activeColor)};">
+                    <div class="fc-answer-label">Fasit</div>
+                    <ul class="fc-answer-list">
+                      ${answers.map(line => `<li>${esc(line)}</li>`).join('')}
+                    </ul>
+                  </div>
+                  <div class="fc-tap-hint">✓ Trykk «Tilbake til boblene» for å poppe boblen og velge neste</div>
+                ` : `
+                  <div class="fc-tap-hint">👆 Trykk på kortet for å vise fasit</div>
+                `}
+              </div>
+              <div class="fc-modal-actions">
+                <button type="button" class="btn btn-secondary" id="btnFcBackToBubbles" style="background:#fff; color:#111827;">← Tilbake til boblene</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="fc-toolbar">
+          <div class="fc-progress-wrap">
+            <span class="fc-progress-text">Poppet: ${poppedCount} / ${cards.length} (${pct} %)</span>
+            <div class="fc-mini-track"><div class="fc-mini-fill" style="width:${pct}%;"></div></div>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="btn btn-primary btn-sm" id="btnFcRandom" ${remaining === 0 ? 'disabled' : ''}>🎲 Tilfeldig boble</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnFcReset" ${poppedCount === 0 ? 'disabled' : ''}>Nullstill bobler</button>
+          </div>
+        </div>
+        <div class="fc-bubble-grid" role="group" aria-label="Flashcard-bobler">
+          ${cards.map((c, idx) => {
+            const col = c.color || FC_BUBBLE_COLORS[(idx * 3 + Math.floor(idx / 8)) % FC_BUBBLE_COLORS.length];
+            const isPopped = !!poppedMap[c.id];
+            return `<button type="button" class="fc-bubble ${isPopped ? 'popped' : ''}" data-fc-id="${esc(c.id)}" style="--bcolor: ${esc(col)};" aria-label="${isPopped ? 'Poppet flashcard-boble' : 'Uåpnet flashcard-boble'}"></button>`;
+          }).join('')}
+        </div>
+        ${modalHtml}
       `;
     }
 
@@ -22867,6 +23988,8 @@
           let bodyHtml = '';
           if (task.type === 'overview') {
             bodyHtml = `<p class="muted">Oversiktsside (${(task.overviewItems || []).length} legemidler).</p>`;
+          } else if (task.type === 'flashcards') {
+            bodyHtml = `<p class="muted">Flashcard-bobler (${(task.flashcards || []).length} kort).</p>`;
           } else if (task.type === 'checklist') {
             bodyHtml = renderChecklistHtml(task, r, true);
           } else if (task.type === 'mcq' && !isFreeTextMcq) {
@@ -23037,6 +24160,87 @@
         render();
       });
 
+      // Interaktive flashcard-bobler (type: 'flashcards')
+      if (task.type === 'flashcards') {
+        const refreshFc = () => {
+          const root = document.getElementById('fcRoot');
+          if (!root) return;
+          root.innerHTML = renderFlashcardsHtml(task);
+          bindFcEvents();
+        };
+
+        const markPopped = (cardId) => {
+          if (!state.poppedFlashcards) state.poppedFlashcards = {};
+          if (!state.poppedFlashcards[task.id]) state.poppedFlashcards[task.id] = {};
+          state.poppedFlashcards[task.id][cardId] = true;
+          saveState();
+        };
+
+        const closeActiveFc = () => {
+          if (ui.activeFlashcardId) {
+            markPopped(ui.activeFlashcardId);
+          }
+          ui.activeFlashcardId = null;
+          ui.activeFlashcardFlipped = false;
+          refreshFc();
+        };
+
+        const bindFcEvents = () => {
+          document.querySelectorAll('[data-fc-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              ui.activeFlashcardId = btn.dataset.fcId;
+              ui.activeFlashcardFlipped = false;
+              refreshFc();
+            });
+          });
+
+          document.getElementById('btnFcRandom')?.addEventListener('click', () => {
+            const cards = task.flashcards || [];
+            const poppedMap = (state.poppedFlashcards && state.poppedFlashcards[task.id]) ? state.poppedFlashcards[task.id] : {};
+            const unpopped = cards.filter(c => !poppedMap[c.id]);
+            if (unpopped.length === 0) return;
+            const pick = unpopped[Math.floor(Math.random() * unpopped.length)];
+            ui.activeFlashcardId = pick.id;
+            ui.activeFlashcardFlipped = false;
+            refreshFc();
+          });
+
+          document.getElementById('btnFcReset')?.addEventListener('click', () => {
+            openConfirm('Nullstill alle boblene?', 'Alle poppede bobler fylles med farge igjen slik at dere kan starte en ny runde.', () => {
+              if (!state.poppedFlashcards) state.poppedFlashcards = {};
+              state.poppedFlashcards[task.id] = {};
+              ui.activeFlashcardId = null;
+              ui.activeFlashcardFlipped = false;
+              saveState();
+              refreshFc();
+              showToast('Alle boblene er nullstilt!');
+            }, 'Nullstill');
+          });
+
+          const cardEl = document.getElementById('fcActiveCard');
+          if (cardEl) {
+            cardEl.addEventListener('click', (e) => {
+              e.stopPropagation();
+              ui.activeFlashcardFlipped = !ui.activeFlashcardFlipped;
+              refreshFc();
+            });
+          }
+
+          document.getElementById('btnFcBackToBubbles')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeActiveFc();
+          });
+
+          document.getElementById('fcModalBackdrop')?.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'fcModalBackdrop') {
+              closeActiveFc();
+            }
+          });
+        };
+
+        bindFcEvents();
+      }
+
       // Interaktiv legemiddeloversikt (type: 'overview')
       if (task.type === 'overview') {
         const bindOverviewRowClicks = () => {
@@ -23181,7 +24385,9 @@
       });
 
       const goNext = () => {
-        if (task.type === 'overview' && s.taskIds.length === 1) {
+        if ((task.type === 'overview' || task.type === 'flashcards') && s.taskIds.length === 1) {
+          ui.activeFlashcardId = null;
+          ui.activeFlashcardFlipped = false;
           state.activeSession = null;
           saveState();
           ui.view = 'home';
@@ -24095,6 +25301,7 @@
               progress: normalizedProgress,
               flags: parsed.flags || {},
               trafficLights: parsed.trafficLights || {},
+              poppedFlashcards: parsed.poppedFlashcards || {},
               notes: parsed.notes || {},
               customStructure: parsed.customStructure || {},
               activeSession: parsed.activeSession || null
@@ -24182,6 +25389,10 @@
     // Hurtigtaster: Ctrl/Cmd + Enter for fasit, A-D for flervalg, Enter for neste, Esc for lightbox/modal
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        if (ui.activeFlashcardId) {
+          document.getElementById('btnFcBackToBubbles')?.click();
+          return;
+        }
         if (!document.getElementById('lightbox').classList.contains('hidden')) { closeLightbox(); return; }
         if (!document.getElementById('confirmModal').classList.contains('hidden')) { closeConfirm(); return; }
         if (!document.getElementById('manageModal').classList.contains('hidden')) { closeManageModal(); return; }
