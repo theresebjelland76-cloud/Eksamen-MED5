@@ -2329,56 +2329,148 @@
     }
 
     .fc-bubble-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.9rem;
-      padding: 1.25rem 0.75rem 1.5rem;
-      border-radius: 16px;
-      background: linear-gradient(180deg, #ffffff 0%, #fff8f8 100%);
-      border: 1px solid var(--border);
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      aspect-ratio: 1 / 1;
+      margin: 0.4rem auto 0.5rem;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 247, 247, 0.92) 55%, rgba(254, 236, 236, 0.85) 100%);
+      border: 2px dashed rgba(185, 28, 28, 0.24);
+      box-shadow: inset 0 0 40px rgba(185, 28, 28, 0.06), 0 8px 26px rgba(15, 23, 42, 0.05);
+      overflow: visible;
     }
 
     .fc-bubble {
-      position: relative;
-      width: 58px;
-      height: 58px;
+      position: absolute;
+      left: var(--bx, 50%);
+      top: var(--by, 50%);
+      width: var(--bsize, 7.8%);
+      height: var(--bsize, 7.8%);
       border-radius: 50%;
-      border: 3.5px solid var(--bcolor, #dc2626);
-      background: var(--bcolor, #dc2626);
+      border: 3px solid var(--bcolor, #c81e1e);
+      background-color: var(--bcolor, #c81e1e);
       cursor: pointer;
       padding: 0;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14), inset 0 -4px 8px rgba(0, 0, 0, 0.12);
-      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.22s ease, box-shadow 0.22s ease;
+      transform: translate(-50%, -50%) rotate(var(--brot, 0deg));
+      box-shadow:
+        0 6px 14px rgba(15, 23, 42, 0.2),
+        inset -5px -6px 12px rgba(0, 0, 0, 0.26),
+        inset 3px 3px 8px rgba(255, 255, 255, 0.28);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
+    /* Liten gullfarget julekule-topp / opphengshett */
+    .fc-bubble::before {
+      content: '';
+      position: absolute;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28%;
+      height: 16%;
+      border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(90deg, #b45309 0%, #fde68a 45%, #d97706 100%);
+      border: 1px solid rgba(120, 53, 15, 0.55);
+      box-shadow: 0 -2px 0 0.5px rgba(217, 119, 6, 0.65);
+      pointer-events: none;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    /* Blank glasskule-refleks */
     .fc-bubble::after {
       content: '';
       position: absolute;
-      top: 9px;
-      left: 11px;
-      width: 15px;
-      height: 9px;
+      top: 15%;
+      left: 18%;
+      width: 26%;
+      height: 16%;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.5);
       transform: rotate(-28deg);
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
 
+    /* 6 ulike julekule-design / mønstre */
+    .fc-bubble.orn-gloss {
+      background-image: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 56%);
+    }
+
+    .fc-bubble.orn-band {
+      background-image:
+        linear-gradient(180deg,
+          transparent 34%,
+          rgba(254, 240, 138, 0.9) 34%,
+          rgba(254, 240, 138, 0.9) 40%,
+          rgba(255, 255, 255, 0.35) 40%,
+          rgba(255, 255, 255, 0.35) 60%,
+          rgba(254, 240, 138, 0.9) 60%,
+          rgba(254, 240, 138, 0.9) 66%,
+          transparent 66%);
+    }
+
+    .fc-bubble.orn-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 255, 255, 0.26) 6px,
+        rgba(255, 255, 255, 0.26) 11px
+      );
+    }
+
+    .fc-bubble.orn-dots {
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.72) 1.7px, transparent 2px),
+        radial-gradient(circle, rgba(254, 240, 138, 0.78) 1.5px, transparent 1.9px);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+    }
+
+    .fc-bubble.orn-gold-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 6px,
+        rgba(253, 224, 71, 0.34) 6px,
+        rgba(253, 224, 71, 0.34) 10px
+      );
+    }
+
+    .fc-bubble.orn-frost {
+      background-image:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
+        repeating-linear-gradient(30deg, transparent, transparent 8px, rgba(255, 255, 255, 0.16) 8px, rgba(255, 255, 255, 0.16) 10px),
+        repeating-linear-gradient(-30deg, transparent, transparent 8px, rgba(255, 255, 255, 0.16) 8px, rgba(255, 255, 255, 0.16) 10px);
+    }
+
     .fc-bubble:hover {
-      transform: scale(1.14) translateY(-2px);
-      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.18), inset 0 -4px 8px rgba(0, 0, 0, 0.1);
+      z-index: 15;
+      transform: translate(-50%, -50%) scale(1.22) rotate(0deg);
+      box-shadow:
+        0 12px 24px rgba(15, 23, 42, 0.26),
+        inset -4px -5px 10px rgba(0, 0, 0, 0.2),
+        inset 3px 3px 8px rgba(255, 255, 255, 0.35);
     }
 
     .fc-bubble:active {
-      transform: scale(0.95);
+      transform: translate(-50%, -50%) scale(0.95) rotate(var(--brot, 0deg));
     }
 
     .fc-bubble.popped {
-      background: #ffffff;
-      border: 3.5px solid var(--bcolor, #dc2626);
+      background: #ffffff !important;
+      background-image: none !important;
+      border: 3.5px solid var(--bcolor, #c81e1e);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .fc-bubble.popped::before {
+      background: #ffffff;
+      border: 1.5px solid var(--bcolor, #c81e1e);
+      box-shadow: none;
+      opacity: 0.7;
     }
 
     .fc-bubble.popped::after {
@@ -2386,8 +2478,9 @@
     }
 
     .fc-bubble.popped:hover {
-      transform: scale(1.08);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      z-index: 15;
+      transform: translate(-50%, -50%) scale(1.14) rotate(0deg);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
     }
 
     .fc-modal-backdrop {
@@ -2536,14 +2629,10 @@
 
     @media (max-width: 600px) {
       .fc-bubble {
-        width: 48px;
-        height: 48px;
+        border-width: 2.5px;
       }
-      .fc-bubble::after {
-        top: 7px;
-        left: 9px;
-        width: 12px;
-        height: 7px;
+      .fc-bubble.popped {
+        border-width: 2.5px;
       }
       .fc-card {
         padding: 1.25rem 1.25rem;
@@ -23544,10 +23633,66 @@
       `;
     }
 
-    const FC_BUBBLE_COLORS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#14b8a6', '#3b82f6', '#8b5cf6', '#ec4899'];
+    const FC_BUBBLE_COLORS = ['#c81e1e', '#15803d', '#d97706', '#881337', '#1e40af', '#64748b', '#047857', '#b45309'];
+    const FC_ORNAMENT_DESIGNS = ['orn-gloss', 'orn-band', 'orn-stripes', 'orn-dots', 'orn-gold-stripes', 'orn-frost'];
+    const _fcLayoutCache = {};
+
+    function getOrnamentLayout(total) {
+      if (_fcLayoutCache[total]) return _fcLayoutCache[total];
+      const ga = 2.399963229728653;
+      const pts = [];
+      for (let i = 0; i < total; i++) {
+        const r = 41.5 * Math.sqrt((i + 0.5) / Math.max(1, total));
+        const t = i * ga + 0.4;
+        const x = 50 + r * Math.cos(t) + Math.sin(i * 12.9898 + 1.3) * 2.2;
+        const y = 50 + r * Math.sin(t) + Math.cos(i * 78.233 + 0.7) * 2.2;
+        const sz = 6.6 + (((i * 7) % 5) * 0.45);
+        pts.push({ x, y, sz });
+      }
+      for (let iter = 0; iter < 40; iter++) {
+        for (let i = 0; i < total; i++) {
+          for (let j = i + 1; j < total; j++) {
+            const dx = pts[j].x - pts[i].x;
+            const dy = pts[j].y - pts[i].y;
+            const d = Math.hypot(dx, dy) || 0.01;
+            const minD = (pts[i].sz + pts[j].sz) / 2 + 1.25;
+            if (d < minD) {
+              const push = (minD - d) / 2;
+              const nx = dx / d;
+              const ny = dy / d;
+              pts[i].x -= nx * push;
+              pts[i].y -= ny * push;
+              pts[j].x += nx * push;
+              pts[j].y += ny * push;
+            }
+          }
+        }
+        for (let i = 0; i < total; i++) {
+          const dx = pts[i].x - 50;
+          const dy = pts[i].y - 50;
+          const dist = Math.hypot(dx, dy) || 0.01;
+          const maxR = 47.5 - pts[i].sz / 2;
+          if (dist > maxR) {
+            pts[i].x = 50 + dx * (maxR / dist);
+            pts[i].y = 50 + dy * (maxR / dist);
+          }
+        }
+      }
+      const res = pts.map((p, idx) => ({
+        bx: p.x.toFixed(2) + '%',
+        by: p.y.toFixed(2) + '%',
+        size: p.sz.toFixed(2) + '%',
+        rot: Math.round(Math.sin(idx * 4.7) * 16) + 'deg',
+        color: FC_BUBBLE_COLORS[(idx * 3 + Math.floor(idx / 7)) % FC_BUBBLE_COLORS.length],
+        design: FC_ORNAMENT_DESIGNS[(idx * 5 + Math.floor(idx / 4)) % FC_ORNAMENT_DESIGNS.length]
+      }));
+      _fcLayoutCache[total] = res;
+      return res;
+    }
 
     function renderFlashcardsHtml(task) {
       const cards = task.flashcards || [];
+      const layout = getOrnamentLayout(cards.length);
       const poppedMap = (state.poppedFlashcards && state.poppedFlashcards[task.id]) ? state.poppedFlashcards[task.id] : {};
       const poppedCount = cards.filter(c => !!poppedMap[c.id]).length;
       const pct = cards.length > 0 ? Math.round((poppedCount / cards.length) * 100) : 0;
@@ -23555,7 +23700,8 @@
 
       const activeCard = ui.activeFlashcardId ? cards.find(c => c.id === ui.activeFlashcardId) : null;
       const activeIdx = activeCard ? cards.findIndex(c => c.id === activeCard.id) : -1;
-      const activeColor = activeCard ? (activeCard.color || FC_BUBBLE_COLORS[(activeIdx * 3 + Math.floor(activeIdx / 8)) % FC_BUBBLE_COLORS.length]) : '#dc2626';
+      const activeStyle = activeIdx >= 0 ? layout[activeIdx] : null;
+      const activeColor = activeCard ? (activeCard.color || (activeStyle ? activeStyle.color : '#c81e1e')) : '#c81e1e';
 
       let modalHtml = '';
       if (activeCard) {
@@ -23599,15 +23745,16 @@
             <div class="fc-mini-track"><div class="fc-mini-fill" style="width:${pct}%;"></div></div>
           </div>
           <div class="flex-row">
-            <button type="button" class="btn btn-primary btn-sm" id="btnFcRandom" ${remaining === 0 ? 'disabled' : ''}>🎲 Tilfeldig boble</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="btnFcReset" ${poppedCount === 0 ? 'disabled' : ''}>Nullstill bobler</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnFcRandom" ${remaining === 0 ? 'disabled' : ''}>🎲 Tilfeldig kule</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnFcReset" ${poppedCount === 0 ? 'disabled' : ''}>Nullstill kuler</button>
           </div>
         </div>
-        <div class="fc-bubble-grid" role="group" aria-label="Flashcard-bobler">
+        <div class="fc-bubble-grid" role="group" aria-label="Julekule-flashcards">
           ${cards.map((c, idx) => {
-            const col = c.color || FC_BUBBLE_COLORS[(idx * 3 + Math.floor(idx / 8)) % FC_BUBBLE_COLORS.length];
+            const st = layout[idx];
+            const col = c.color || st.color;
             const isPopped = !!poppedMap[c.id];
-            return `<button type="button" class="fc-bubble ${isPopped ? 'popped' : ''}" data-fc-id="${esc(c.id)}" style="--bcolor: ${esc(col)};" aria-label="${isPopped ? 'Poppet flashcard-boble' : 'Uåpnet flashcard-boble'}"></button>`;
+            return `<button type="button" class="fc-bubble ${st.design} ${isPopped ? 'popped' : ''}" data-fc-id="${esc(c.id)}" style="--bcolor: ${esc(col)}; --bx: ${st.bx}; --by: ${st.by}; --bsize: ${st.size}; --brot: ${st.rot};" aria-label="${isPopped ? 'Poppet julekule' : 'Uåpnet julekule'}"></button>`;
           }).join('')}
         </div>
         ${modalHtml}
