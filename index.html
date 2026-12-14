@@ -23019,7 +23019,7 @@
       OSKE6: {
         id: 'OSKE6',
         title: 'OSKE6',
-        subtitle: 'Praktisk stasjonseksamen · Til behandler, Til pasient & klikkbar sensortabell',
+        subtitle: 'Praktisk stasjonseksamen · Til kandidaten, Til pasient & klikkbar sensortabell',
         unitLabel: 'stasjoner',
         storageKey: 'eksamenstrening_v2_state_oske6',
         defaultCategories: OSKE6_DEFAULT_CATEGORIES,
@@ -25008,7 +25008,7 @@
         panelHtml = `
           <div class="oske-role-card">
             <div class="oske-role-header">
-              <span class="oske-role-title">🩺 Til behandler (kandidat)</span>
+              <span class="oske-role-title">🩺 Til kandidaten</span>
               <span class="badge badge-purple">Oppgavetekst / Dørskilt</span>
             </div>
             <div class="oske-role-text">${esc(task.behandler || task.prompt || '')}</div>
@@ -25019,11 +25019,11 @@
         const qa = task.pasientQA || [];
         const qaHtml = qa.length > 0 ? `
           <div class="oske-qa-wrap">
-            <div class="oske-qa-title">💬 Svar hvis behandler spør om følgende</div>
+            <div class="oske-qa-title">💬 Svar hvis kandidaten spør om følgende</div>
             <table class="oske-qa-table">
               <thead>
                 <tr>
-                  <th>Spørsmål fra behandler</th>
+                  <th>Spørsmål fra kandidaten</th>
                   <th>Ditt svar som pasient</th>
                 </tr>
               </thead>
@@ -25063,7 +25063,7 @@
         <div class="oske-top-bar">
           <div class="oske-role-tabs" role="tablist" aria-label="Velg OSKE-rolle">
             <button type="button" role="tab" aria-selected="${tab === 'behandler'}" class="oske-role-tab ${tab === 'behandler' ? 'active' : ''}" data-oske-tab="behandler">
-              <span>🩺 Til behandler</span>
+              <span>🩺 Til kandidaten</span>
             </button>
             <button type="button" role="tab" aria-selected="${tab === 'pasient'}" class="oske-role-tab ${tab === 'pasient' ? 'active' : ''}" data-oske-tab="pasient">
               <span>🧑 Til pasient</span>
