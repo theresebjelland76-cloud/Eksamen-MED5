@@ -22952,15 +22952,17 @@
         title: 'MED6',
         subtitle: '6. semester · 23 fagområder (skriftlig eksamen)',
         collapsibleCategories: true,
+        enableSourceFilter: true,
         storageKey: 'eksamenstrening_v2_state_med6',
         defaultCategories: MED6_DEFAULT_CATEGORIES,
         defaultTasks: MED6_DEFAULT_TASKS.map(t => Object.assign({}, JSON.parse(JSON.stringify(t)), {
           category: t.category === 'MED6 – Fagområder' ? t.topic : t.category,
-          topic: t.category === 'MED6 – Fagområder' ? 'Læringsmål' : t.topic
+          topic: t.category === 'MED6 – Fagområder' ? 'Læringsmål' : t.topic,
+          source: t.source || 'laeringsmal'
         })).concat(
           DEFAULT_TASKS.filter(t => t.category === 'Farmakologi').map(t => JSON.parse(JSON.stringify(t)))
         ),
-        seedVersion: 6
+        seedVersion: 7
       },
       OSKE6: {
         id: 'OSKE6',
@@ -23011,6 +23013,7 @@
       onlyLow: false,
       onlyFlagged: false,
       trafficFilter: { red: false, yellow: false, green: false },
+      sourceFilter: { laeringsmal: false, forelesning: false, eksamen: false },
       smartRepetition: false,
       hideMcqOptions: false,
       examMode: false,
@@ -23235,6 +23238,8 @@
               t.subtopic = dt.subtopic || '';
               t.type = dt.type || t.type;
               t.title = dt.title;
+              t.tag = dt.tag !== undefined ? dt.tag : t.tag;
+              t.source = dt.source !== undefined ? dt.source : (t.source || '');
               t.prompt = dt.prompt;
               t.image = dt.image || '';
               t.solutionImage = dt.solutionImage || '';
@@ -23310,6 +23315,7 @@
         ui.onlyLow = false;
         ui.onlyFlagged = false;
         ui.trafficFilter = { red: false, yellow: false, green: false };
+        ui.sourceFilter = { laeringsmal: false, forelesning: false, eksamen: false };
         ui.smartRepetition = false;
         ui.editingTaskId = null;
         ui.topicManageSearch = '';
@@ -23331,6 +23337,7 @@
       t.type = (t.type === 'mcq') ? 'mcq' : (t.type === 'oske' ? 'oske' : (t.type === 'checklist' ? 'checklist' : (t.type === 'overview' ? 'overview' : (t.type === 'flashcards' ? 'flashcards' : 'short'))));
       t.title = (t.title && String(t.title).trim()) ? String(t.title).trim() : 'Uten tittel';
       t.tag = (t.tag && String(t.tag).trim()) ? String(t.tag).trim() : '';
+      t.source = (t.source && String(t.source).trim()) ? String(t.source).trim().toLowerCase() : '';
       t.prompt = (t.prompt !== undefined && t.prompt !== null) ? String(t.prompt) : '';
       t.image = (t.image && String(t.image).trim()) ? String(t.image).trim() : '';
       t.solutionImage = (t.solutionImage && String(t.solutionImage).trim()) ? String(t.solutionImage).trim() : '';
@@ -23543,6 +23550,17 @@
       return { score, reason: reasons[0] || '' };
     }
 
+    function getTaskSource(task) {
+      if (!task) return '';
+      const raw = String(task.source || '').trim().toLowerCase();
+      if (raw === 'laeringsmal' || raw === 'forelesning' || raw === 'eksamen') return raw;
+      const hay = `${task.tag || ''} ${task.topic || ''}`.toLowerCase();
+      if (hay.includes('eksamen')) return 'eksamen';
+      if (hay.includes('forelesning')) return 'forelesning';
+      if (hay.includes('læringsmål') || hay.includes('laeringsmal')) return 'laeringsmal';
+      return '';
+    }
+
     function hasAnyTopicOrSubtopicSelection() {
       return Object.values(ui.selectedTopics).some(Boolean) || Object.values(ui.selectedSubtopics).some(Boolean);
     }
@@ -23576,6 +23594,10 @@
         if (ui.trafficFilter.red || ui.trafficFilter.yellow || ui.trafficFilter.green) {
           const tl = (state.trafficLights || {})[task.id];
           if (!tl || !ui.trafficFilter[tl]) return false;
+        }
+        if (ui.sourceFilter && (ui.sourceFilter.laeringsmal || ui.sourceFilter.forelesning || ui.sourceFilter.eksamen)) {
+          const src = getTaskSource(task);
+          if (!src || !ui.sourceFilter[src]) return false;
         }
 
         return true;
@@ -23885,6 +23907,26 @@
           ? `Kun ${tlActiveLabels[0]}`
           : tlActiveLabels.map((l, i) => i === 0 ? l[0].toUpperCase() + l.slice(1) : l).join(' + '));
 
+      const sourceCounts = { laeringsmal: 0, forelesning: 0, eksamen: 0 };
+      if (sem.enableSourceFilter) {
+        state.tasks.forEach(t => {
+          const src = getTaskSource(t);
+          if (src && sourceCounts[src] !== undefined) sourceCounts[src]++;
+        });
+      }
+      const sf = ui.sourceFilter || { laeringsmal: false, forelesning: false, eksamen: false };
+      const sfAnyActive = !!(sf.laeringsmal || sf.forelesning || sf.eksamen);
+      const sfActiveLabels = [
+        sf.laeringsmal ? 'læringsmål' : null,
+        sf.forelesning ? 'forelesninger' : null,
+        sf.eksamen ? 'tidligere eksamen' : null
+      ].filter(Boolean);
+      const sfStatusText = !sfAnyActive
+        ? 'Alle kilder'
+        : (sfActiveLabels.length === 1
+          ? `Kun ${sfActiveLabels[0]}`
+          : sfActiveLabels.map((l, i) => i === 0 ? l[0].toUpperCase() + l.slice(1) : l).join(' + '));
+
       const semesterBarHtml = `
         <div class="semester-bar">
           <div class="semester-bar-left">
@@ -24082,6 +24124,24 @@
           <!-- Høyre: Filtre og start -->
           <aside class="card" style="position: sticky; top: 82px;">
             <h2 class="card-title mb-2">Øvingsoppsett</h2>
+
+            ${sem.enableSourceFilter ? `
+            <div class="filter-group">
+              <span class="filter-label">Oppgavekilde</span>
+              <div class="tl-filter-card">
+                <div class="tl-filter-header">
+                  <span>Velg kilde</span>
+                  <span class="toggle-sub">${sfStatusText}</span>
+                </div>
+                <div class="tl-filter-pills" role="group" aria-label="Filtrer etter oppgavekilde">
+                  <button type="button" class="tl-filter-btn ${!sfAnyActive ? 'active' : ''}" data-source-filter="all">Alle</button>
+                  <button type="button" class="tl-filter-btn ${sf.laeringsmal ? 'active' : ''}" data-source-filter="laeringsmal">🎯 Læringsmål (${sourceCounts.laeringsmal})</button>
+                  <button type="button" class="tl-filter-btn ${sf.forelesning ? 'active' : ''}" data-source-filter="forelesning">🎓 Forelesninger (${sourceCounts.forelesning})</button>
+                  <button type="button" class="tl-filter-btn ${sf.eksamen ? 'active' : ''}" data-source-filter="eksamen">📝 Tidligere eksamen (${sourceCounts.eksamen})</button>
+                </div>
+              </div>
+            </div>
+            ` : ''}
 
             ${hasMcqOrShort ? `
             <div class="filter-group">
@@ -24338,6 +24398,18 @@
             ui.trafficFilter = { red: false, yellow: false, green: false };
           } else {
             ui.trafficFilter[val] = !ui.trafficFilter[val];
+          }
+          render();
+        });
+      });
+      document.querySelectorAll('[data-source-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.sourceFilter;
+          if (!ui.sourceFilter) ui.sourceFilter = { laeringsmal: false, forelesning: false, eksamen: false };
+          if (val === 'all') {
+            ui.sourceFilter = { laeringsmal: false, forelesning: false, eksamen: false };
+          } else {
+            ui.sourceFilter[val] = !ui.sourceFilter[val];
           }
           render();
         });
