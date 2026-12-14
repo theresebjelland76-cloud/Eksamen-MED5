@@ -20491,6 +20491,11 @@
         "Thoraxkirurgi",
         "Transfusjonsmedisin",
         "Urologi"
+      ],
+      "Farmakologi": [
+        "Farmakologi",
+        "Legemiddeloversikt",
+        "Legemidler"
       ]
     };
 
@@ -22657,11 +22662,13 @@
       MED6: {
         id: 'MED6',
         title: 'MED6',
-        subtitle: '6. semester · 23 fagområder (skriftlig eksamen)',
+        subtitle: '6. semester · 23 fagområder + Farmakologi (skriftlig eksamen)',
         storageKey: 'eksamenstrening_v2_state_med6',
         defaultCategories: MED6_DEFAULT_CATEGORIES,
-        defaultTasks: MED6_DEFAULT_TASKS,
-        seedVersion: 4
+        defaultTasks: MED6_DEFAULT_TASKS.concat(
+          DEFAULT_TASKS.filter(t => t.category === 'Farmakologi').map(t => JSON.parse(JSON.stringify(t)))
+        ),
+        seedVersion: 5
       },
       OSKE6: {
         id: 'OSKE6',
