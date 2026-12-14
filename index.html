@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eksamenstrening – Medisinstudiet (MED5, MED6 &amp; OSKE6)</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
-  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=3">
-  <link rel="apple-touch-icon" href="favicon.svg?v=3">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg?v=4">
+  <link rel="apple-touch-icon" href="favicon.svg?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,23 +15,23 @@
        DESIGN TOKENS & GRUNNSTIL
        ========================================================================== */
     :root {
-      --bg: #f1f8f4;
+      --bg: #f2f7fc;
       --surface: #ffffff;
-      --surface-subtle: #f7fbf8;
-      --surface-alt: #eaf5ee;
-      --border: #cfe7d9;
-      --border-strong: #a7d4bb;
-      --text: #15271e;
-      --text-secondary: #435b4e;
-      --text-muted: #647e70;
+      --surface-subtle: #f7fafd;
+      --surface-alt: #eaf2fa;
+      --border: #cfe0f0;
+      --border-strong: #a9c7e4;
+      --text: #162433;
+      --text-secondary: #42566b;
+      --text-muted: #647b91;
 
-      --accent: #4f8f72;
-      --accent-hover: #3f785e;
-      --accent-light: #72b394;
-      --accent-soft: #e3f4ea;
-      --accent-soft-2: #ccead9;
-      --accent-border: #9fd1b7;
-      --pine: #3f785e;
+      --accent: #4a7fb5;
+      --accent-hover: #3a6b9e;
+      --accent-light: #6fa1d4;
+      --accent-soft: #e3effa;
+      --accent-soft-2: #cce1f5;
+      --accent-border: #a3c5e6;
+      --pine: #3a6b9e;
       --gold: #d97706;
 
       --green: #16a34a;
@@ -95,7 +95,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(247, 251, 248, 0.94);
+      background: rgba(247, 250, 253, 0.94);
       backdrop-filter: blur(10px);
       border-top: 3px solid var(--accent-light);
       border-bottom: 1px solid var(--border);
@@ -133,7 +133,7 @@
       justify-content: center;
       font-size: 1.1rem;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(79, 143, 114, 0.28);
+      box-shadow: 0 2px 8px rgba(74, 127, 181, 0.28);
     }
 
     .brand-sub {
@@ -199,7 +199,7 @@
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      box-shadow: 0 1px 3px rgba(79, 143, 114, 0.28);
+      box-shadow: 0 1px 3px rgba(74, 127, 181, 0.28);
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -338,7 +338,7 @@
        BANNER FOR UAVSLUTTET ØKT
        ========================================================================== */
     .resume-banner {
-      background: linear-gradient(135deg, #edf8f2, #dcf1e5);
+      background: linear-gradient(135deg, #edf5fc, #dcebf9);
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-lg);
       padding: 1rem 1.25rem;
@@ -372,7 +372,7 @@
     .search-input:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 143, 114, 0.16);
+      box-shadow: 0 0 0 3px rgba(74, 127, 181, 0.16);
     }
 
     .search-icon {
@@ -494,7 +494,7 @@
 
     .topic-chip-row.selected .topic-count,
     .topic-chip-row.partial .topic-count {
-      background: rgba(79, 143, 114, 0.14);
+      background: rgba(74, 127, 181, 0.14);
       color: var(--accent);
     }
 
@@ -510,7 +510,7 @@
     }
 
     .topic-expand-btn:hover {
-      background: rgba(79, 143, 114, 0.09);
+      background: rgba(74, 127, 181, 0.09);
       color: var(--accent);
     }
 
@@ -804,7 +804,7 @@
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
-      box-shadow: 0 2px 6px rgba(79, 143, 114, 0.3);
+      box-shadow: 0 2px 6px rgba(74, 127, 181, 0.3);
     }
 
     .exam-nav-btn.flagged::after {
@@ -885,7 +885,7 @@
     .answer-textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 143, 114, 0.16);
+      box-shadow: 0 0 0 3px rgba(74, 127, 181, 0.16);
     }
 
     /* Flervalg (MCQ) */
@@ -973,7 +973,7 @@
       margin-top: 1.25rem;
       padding: 1.2rem;
       border-radius: var(--radius-md);
-      background: #f4faf6;
+      background: #f4f8fd;
       border: 1px solid var(--accent-border);
     }
 
@@ -1311,7 +1311,7 @@
     .input:focus, .select:focus, .textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(79, 143, 114, 0.14);
+      box-shadow: 0 0 0 3px rgba(74, 127, 181, 0.14);
     }
 
     .textarea {
@@ -1476,7 +1476,7 @@
     .semester-card:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(79, 143, 114, 0.15);
+      box-shadow: 0 12px 28px rgba(74, 127, 181, 0.15);
     }
 
     .semester-card.empty-sem {
@@ -1571,7 +1571,7 @@
       flex-wrap: wrap;
       margin-bottom: 1rem;
       padding: 0.9rem 1.15rem;
-      background: linear-gradient(135deg, #edf8f2, #dcf1e5);
+      background: linear-gradient(135deg, #edf5fc, #dcebf9);
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-md);
       box-shadow: var(--shadow-sm);
@@ -1611,7 +1611,7 @@
       border: 1px solid var(--accent-border);
       border-radius: var(--radius-sm);
       text-align: center;
-      box-shadow: 0 1px 2px rgba(79, 143, 114, 0.1);
+      box-shadow: 0 1px 2px rgba(74, 127, 181, 0.1);
     }
 
     .exam-countdown-num {
@@ -2242,9 +2242,9 @@
       margin: 0.4rem auto 0.5rem;
       border-radius: 50%;
       background:
-        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(242, 250, 245, 0.92) 55%, rgba(224, 243, 232, 0.86) 100%);
-      border: 2px dashed rgba(79, 143, 114, 0.3);
-      box-shadow: inset 0 0 40px rgba(79, 143, 114, 0.07), 0 8px 26px rgba(15, 23, 42, 0.05);
+        radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(242, 248, 254, 0.92) 55%, rgba(225, 239, 252, 0.88) 100%);
+      border: 2px dashed rgba(74, 127, 181, 0.3);
+      box-shadow: inset 0 0 40px rgba(74, 127, 181, 0.07), 0 8px 26px rgba(15, 23, 42, 0.05);
       overflow: visible;
     }
 
@@ -2255,8 +2255,8 @@
       width: var(--bsize, 7.8%);
       height: var(--bsize, 7.8%);
       border-radius: 50%;
-      border: 3px solid var(--bcolor, #4f8f72);
-      background-color: var(--bcolor, #4f8f72);
+      border: 3px solid var(--bcolor, #4a7fb5);
+      background-color: var(--bcolor, #4a7fb5);
       cursor: pointer;
       padding: 0;
       transform: translate(-50%, -50%) rotate(var(--brot, 0deg));
@@ -2347,7 +2347,7 @@
     .fc-bubble.popped {
       background: #ffffff !important;
       background-image: none !important;
-      border: 3.5px solid var(--bcolor, #4f8f72);
+      border: 3.5px solid var(--bcolor, #4a7fb5);
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
@@ -24164,7 +24164,7 @@
       `;
     }
 
-    const FC_BUBBLE_COLORS = ['#5ea383', '#7bc4a1', '#4d8d71', '#73b8b2', '#89c99b', '#63ab8f', '#92c48d', '#549b8c'];
+    const FC_BUBBLE_COLORS = ['#5b92c8', '#7cb0df', '#4d7fb2', '#6fa8c9', '#88bbe6', '#6298b8', '#74a2d6', '#568bb5'];
     const FC_ORNAMENT_DESIGNS = ['orn-gloss', 'orn-band', 'orn-stripes', 'orn-dots', 'orn-gold-stripes', 'orn-frost'];
     const _fcLayoutCache = {};
 
@@ -24234,7 +24234,7 @@
       const activeCard = ui.activeFlashcardId ? cards.find(c => c.id === ui.activeFlashcardId) : null;
       const activeIdx = activeCard ? cards.findIndex(c => c.id === activeCard.id) : -1;
       const activeStyle = activeIdx >= 0 ? layout[activeIdx] : null;
-      const activeColor = activeCard ? (activeCard.color || (activeStyle ? activeStyle.color : '#4f8f72')) : '#4f8f72';
+      const activeColor = activeCard ? (activeCard.color || (activeStyle ? activeStyle.color : '#4a7fb5')) : '#4a7fb5';
 
       let modalHtml = '';
       if (activeCard) {
