@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" width="980" height="560">
+  <rect x="0" y="0" width="980" height="560" fill="#ffffff" rx="10"/>
+  <rect x="0" y="0" width="980" height="62" fill="#edf4fc" rx="10"/>
+  <text x="28" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#1e3a5f">Laminert spirometri-utskrift — Respirasjonsfysiologisk laboratorium</text>
+  <text x="28" y="50" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" fill="#475569">Pasient: 61 år · Tunnelarbeider · 40 pakkeår · Referansemodul: GLI 2012 (pre-bronkodilatator)</text>
+
+  <!-- Left plot: Flow-Volum-kurve -->
+  <text x="240" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Flow–volum-kurve</text>
+  <g transform="translate(70,108)">
+    <!-- Grid -->
+    <rect x="0" y="0" width="350" height="230" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <!-- Zero flow line -->
+    <line x1="0" y1="160" x2="350" y2="160" stroke="#64748b" stroke-width="1.4"/>
+    <!-- Vertical grid 1..6 L -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="58" y1="0" x2="58" y2="230"/><line x1="116" y1="0" x2="116" y2="230"/><line x1="174" y1="0" x2="174" y2="230"/><line x1="232" y1="0" x2="232" y2="230"/><line x1="290" y1="0" x2="290" y2="230"/>
+      <line x1="0" y1="40" x2="350" y2="40"/><line x1="0" y1="80" x2="350" y2="80"/><line x1="0" y1="120" x2="350" y2="120"/><line x1="0" y1="200" x2="350" y2="200"/>
+    </g>
+    <!-- Axis labels -->
+    <g font-family="-apple-system, sans-serif" font-size="11" fill="#475569" text-anchor="end">
+      <text x="-8" y="44">9</text><text x="-8" y="84">6</text><text x="-8" y="124">3</text><text x="-8" y="164">0</text><text x="-8" y="204">-3</text>
+    </g>
+    <text x="-38" y="115" transform="rotate(-90 -38 115)" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Flow (L/s)</text>
+    <g font-family="-apple-system, sans-serif" font-size="11" fill="#475569" text-anchor="middle">
+      <text x="0" y="246">0</text><text x="58" y="246">1</text><text x="116" y="246">2</text><text x="174" y="246">3</text><text x="232" y="246">4</text><text x="290" y="246">5</text>
+    </g>
+    <text x="175" y="264" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Volum (L)</text>
+
+    <!-- Predicted normal curve (dashed gray) -->
+    <path d="M 0,160 Q 16,32 45,35 C 95,40 165,98 254,160" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- Obstructive patient curve (classic concave / scooped expiratory limb + inspiratory loop) -->
+    <path d="M 0,160 Q 14,72 34,76 C 62,82 92,135 148,148 C 185,155 212,158 226,160 C 205,204 125,216 62,208 C 22,202 6,178 0,160" fill="rgba(37,99,235,0.06)" stroke="#1d4ed8" stroke-width="2.6"/>
+
+    <!-- Legend -->
+    <line x1="215" y1="20" x2="240" y2="20" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="246" y="24" font-family="-apple-system, sans-serif" font-size="11" fill="#475569">Forventet (Pred)</text>
+    <line x1="215" y1="38" x2="240" y2="38" stroke="#1d4ed8" stroke-width="2.6"/>
+    <text x="246" y="42" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">Pasient (Pre)</text>
+  </g>
+
+  <!-- Right plot: Volum-tid-kurve -->
+  <text x="720" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#1e293b">Volum–tid-kurve</text>
+  <g transform="translate(520,108)">
+    <rect x="0" y="0" width="400" height="230" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="57" y1="0" x2="57" y2="230"/><line x1="114" y1="0" x2="114" y2="230"/><line x1="171" y1="0" x2="171" y2="230"/><line x1="228" y1="0" x2="228" y2="230"/><line x1="285" y1="0" x2="285" y2="230"/><line x1="342" y1="0" x2="342" y2="230"/>
+      <line x1="0" y1="46" x2="400" y2="46"/><line x1="0" y1="92" x2="400" y2="92"/><line x1="0" y1="138" x2="400" y2="138"/><line x1="0" y1="184" x2="400" y2="184"/>
+    </g>
+    <g font-family="-apple-system, sans-serif" font-size="11" fill="#475569" text-anchor="end">
+      <text x="-8" y="50">4</text><text x="-8" y="96">3</text><text x="-8" y="142">2</text><text x="-8" y="188">1</text><text x="-8" y="233">0</text>
+    </g>
+    <text x="-34" y="115" transform="rotate(-90 -34 115)" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Volum (L)</text>
+    <g font-family="-apple-system, sans-serif" font-size="11" fill="#475569" text-anchor="middle">
+      <text x="0" y="246">0</text><text x="57" y="246">1</text><text x="114" y="246">2</text><text x="171" y="246">3</text><text x="228" y="246">4</text><text x="285" y="246">5</text><text x="342" y="246">6</text>
+    </g>
+    <text x="200" y="264" text-anchor="middle" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Tid (sekunder)</text>
+    <!-- Predicted curve -->
+    <path d="M 0,230 C 18,105 42,74 57,68 C 90,56 150,42 360,38" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- Patient slow-rising obstructive curve: at t=1s (x=57), V=2.18 L (y=230-2.18*46=130); at t=6s (x=342), V=3.89 L (y=230-3.89*46=51) -->
+    <path d="M 0,230 C 22,165 40,142 57,130 C 108,95 190,68 342,51 L 390,49" fill="none" stroke="#1d4ed8" stroke-width="2.6"/>
+    <!-- 1-sec marker -->
+    <line x1="57" y1="130" x2="57" y2="230" stroke="#1d4ed8" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="57" cy="130" r="4" fill="#1d4ed8"/>
+    <text x="66" y="138" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" fill="#1e3a8a">FEV1 = 2,18 L</text>
+  </g>
+
+  <!-- Bottom measurements table -->
+  <g transform="translate(40,398)">
+    <rect x="0" y="0" width="900" height="32" fill="#e2ecf8" rx="6"/>
+    <g font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">
+      <text x="18" y="21">Parameter</text>
+      <text x="230" y="21">Målt (Pre)</text>
+      <text x="370" y="21">Forventet (Pred)</text>
+      <text x="540" y="21">% av forventet</text>
+      <text x="700" y="21">LLN (nedre grense)</text>
+      <text x="835" y="21">Z-skår</text>
+    </g>
+    <g font-family="-apple-system, sans-serif" font-size="13" fill="#0f172a">
+      <rect x="0" y="34" width="900" height="28" fill="#ffffff"/>
+      <text x="18" y="53" font-weight="700">FVC (L)</text><text x="230" y="53">3,89</text><text x="370" y="53">4,37</text><text x="540" y="53">89 %</text><text x="700" y="53">3,42</text><text x="835" y="53">-0,82</text>
+
+      <rect x="0" y="64" width="900" height="28" fill="#fef2f2"/>
+      <text x="18" y="83" font-weight="700">FEV1 (L)</text><text x="230" y="83" font-weight="700" fill="#b91c1c">2,18 ↓</text><text x="370" y="83">3,51</text><text x="540" y="83" font-weight="700" fill="#b91c1c">62 %</text><text x="700" y="83">2,68</text><text x="835" y="83" font-weight="700" fill="#b91c1c">-2,84</text>
+
+      <rect x="0" y="94" width="900" height="28" fill="#fef2f2"/>
+      <text x="18" y="113" font-weight="700">FEV1 / FVC</text><text x="230" y="113" font-weight="700" fill="#b91c1c">0,56 ↓</text><text x="370" y="113">0,78</text><text x="540" y="113">72 %</text><text x="700" y="113">0,67</text><text x="835" y="113" font-weight="700" fill="#b91c1c">-2,71</text>
+
+      <rect x="0" y="124" width="900" height="28" fill="#ffffff"/>
+      <text x="18" y="143" font-weight="700">PEF (L/s)</text><text x="230" y="143">5,20</text><text x="370" y="143">8,15</text><text x="540" y="143">64 %</text><text x="700" y="143">6,35</text><text x="835" y="143">-2,10</text>
+    </g>
+    <rect x="0" y="0" width="900" height="152" fill="none" stroke="#cbd5e1" stroke-width="1" rx="6"/>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 650" width="940" height="650">
+  <rect x="0" y="0" width="940" height="650" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="940" height="62" fill="#e8f1fb" rx="10"/>
+  <text x="26" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="800" fill="#1e3a5f">NRS 2002 — Skjema for vurdering av ernæringsmessig risiko</text>
+  <text x="26" y="50" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" fill="#475569">Nutritional Risk Screening 2002 (Helsedirektoratet / ESPEN)</text>
+
+  <!-- Del 1: Innledende screening -->
+  <g transform="translate(26,78)">
+    <rect x="0" y="0" width="888" height="142" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+    <text x="16" y="24" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#1e3a5f">DEL 1: INNLEDENDE SCREENING (4 spørsmål — hvis «Ja» på minst ett spørsmål, gå videre til Del 2)</text>
+    <g font-family="-apple-system, sans-serif" font-size="13" fill="#1e293b">
+      <text x="20" y="50">1. Er BMI (KMI) &lt; 20,5 kg/m²?</text><text x="840" y="50" text-anchor="end">☐ Ja   ☐ Nei</text>
+      <text x="20" y="74">2. Har pasienten tapt vekt i løpet av de siste 3 månedene?</text><text x="840" y="74" text-anchor="end">☐ Ja   ☐ Nei</text>
+      <text x="20" y="98">3. Har pasienten hatt redusert næringsinntak i løpet av den siste uken?</text><text x="840" y="98" text-anchor="end">☐ Ja   ☐ Nei</text>
+      <text x="20" y="122">4. Er pasienten alvorlig syk (f.eks. intensivbehandling eller akutt sykdom)?</text><text x="840" y="122" text-anchor="end">☐ Ja   ☐ Nei</text>
+    </g>
+  </g>
+
+  <!-- Del 2: Hovedscreening -->
+  <g transform="translate(26,236)">
+    <rect x="0" y="0" width="888" height="316" fill="#ffffff" stroke="#cbd5e1" rx="8"/>
+    <rect x="0" y="0" width="888" height="34" fill="#e2ecf8" rx="8"/>
+    <text x="16" y="22" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#1e3a5f">DEL 2: HOVEDSCREENING (Velg høyeste gjeldende poengsum i hver kolonne: 0–3 poeng)</text>
+
+    <!-- Column headers -->
+    <rect x="0" y="34" width="444" height="28" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="444" y="34" width="444" height="28" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="16" y="53" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#0f172a">A. Redusert ernæringstilstand (0–3 p)</text>
+    <text x="460" y="53" font-family="-apple-system, sans-serif" font-size="13" font-weight="800" fill="#0f172a">B. Sykdommens alvorlighetsgrad (0–3 p)</text>
+
+    <!-- Row 0 -->
+    <rect x="0" y="62" width="444" height="48" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="444" y="62" width="444" height="48" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="14" y="82" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">0 p — Normal ernæringstilstand</text>
+    <text x="458" y="82" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">0 p — Normalt ernæringsbehov</text>
+
+    <!-- Row 1 -->
+    <rect x="0" y="110" width="444" height="64" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="444" y="110" width="444" height="64" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="14" y="130" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">1 p — Lett redusert:</text>
+    <text x="14" y="148" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">Vekttap &gt; 5 % på 3 mnd ELLER matinntak 50–75 %</text>
+    <text x="14" y="164" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">av behov siste uke</text>
+    <text x="458" y="130" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">1 p — Lett økt behov:</text>
+    <text x="458" y="148" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">Hoftebrudd, kroniske pasienter med akutte komplikasjoner</text>
+    <text x="458" y="164" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">(cirrhose, KOLS, hemodialyse, diabetes, kreft)</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="174" width="444" height="68" fill="#ffffff" stroke="#e2e8f0"/>
+    <rect x="444" y="174" width="444" height="68" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="14" y="194" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">2 p — Moderat redusert:</text>
+    <text x="14" y="212" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">Vekttap &gt; 5 % på 2 mnd ELLER BMI 18,5–20,5 +</text>
+    <text x="14" y="228" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">redusert allmenntilstand ELLER inntak 25–50 % siste uke</text>
+    <text x="458" y="194" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">2 p — Moderat økt behov:</text>
+    <text x="458" y="212" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">Stor bukkirurgi, hjerneslag, alvorlig pneumoni,</text>
+    <text x="458" y="228" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">hematologisk malignitet</text>
+
+    <!-- Row 3 -->
+    <rect x="0" y="242" width="444" height="74" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="444" y="242" width="444" height="74" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="14" y="262" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">3 p — Alvorlig redusert:</text>
+    <text x="14" y="280" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">Vekttap &gt; 5 % på 1 mnd (&gt; 15 % på 3 mnd) ELLER BMI</text>
+    <text x="14" y="296" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">&lt; 18,5 + redusert allmenntilstand ELLER inntak 0–25 %</text>
+    <text x="458" y="262" font-family="-apple-system, sans-serif" font-size="12.5" font-weight="700">3 p — Sterkt økt behov:</text>
+    <text x="458" y="280" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">Hodeskade, benmargstransplantasjon, intensivpasienter</text>
+    <text x="458" y="296" font-family="-apple-system, sans-serif" font-size="12" fill="#334155">(APACHE &gt; 10)</text>
+  </g>
+
+  <!-- Alder + Total -->
+  <g transform="translate(26,568)">
+    <rect x="0" y="0" width="888" height="62" fill="#edf4fc" stroke="#b8d5f2" rx="8"/>
+    <text x="16" y="24" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#1e3a5f">C. Alder: Legg til +1 poeng dersom pasienten er ≥ 70 år   →   Total skår = A + B + C (maks 7 poeng)</text>
+    <text x="16" y="46" font-family="-apple-system, sans-serif" font-size="12.5" fill="#1e293b">Tolkning: Skår ≥ 3 poeng = Pasienten er i ernæringsmessig risiko → utarbeid individuell ernæringsplan!   ·   Skår &lt; 3 = Ukentlig rescreening.</text>
+  </g>
+</svg>

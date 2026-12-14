@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 580" width="940" height="580">
+  <rect x="0" y="0" width="940" height="580" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="0" y="0" width="940" height="62" fill="#e8f1fb" rx="10"/>
+  <text x="26" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="19" font-weight="800" fill="#1e3a5f">Short Physical Performance Battery (SPPB) — Norsk registreringsark</text>
+  <text x="26" y="50" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" fill="#475569">Standardisert test av fysisk funksjonsevne hos eldre · 3 deltester · Maksimal totalskår: 12 poeng</text>
+
+  <!-- 1. Balansetest -->
+  <g transform="translate(26,78)">
+    <rect x="0" y="0" width="888" height="140" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+    <text x="16" y="24" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#1e3a5f">1. STATISK BALANSETEST (maks 4 poeng) — Demonstrer hver stilling og sikre pasienten!</text>
+    <g font-family="-apple-system, sans-serif" font-size="12.5" fill="#1e293b">
+      <text x="20" y="50" font-weight="700">A. Samlede føtter (side-ved-side):</text><text x="310" y="50">Holdt i 10 sek = 1 p   ·   &lt; 10 sek / ikke forsøkt = 0 p (avslutt balansetest)</text>
+      <text x="20" y="78" font-weight="700">B. Semi-tandem (hæl mot stortå):</text><text x="310" y="78">Holdt i 10 sek = 1 p   ·   &lt; 10 sek / ikke forsøkt = 0 p (avslutt balansetest)</text>
+      <text x="20" y="106" font-weight="700">C. Tandem (fot rett foran fot):</text><text x="310" y="106">10 sek = 2 p   ·   3,00–9,99 sek = 1 p   ·   &lt; 3,00 sek = 0 p</text>
+      <text x="20" y="130" font-weight="700" fill="#1e3a5f">Sum balansetest: _____ / 4 poeng</text>
+    </g>
+  </g>
+
+  <!-- 2. Gangtest -->
+  <g transform="translate(26,232)">
+    <rect x="0" y="0" width="888" height="130" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+    <text x="16" y="24" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#1e3a5f">2. 4-METER GANGTEST (maks 4 poeng) — Vanlig ganghastighet, 2 forsøk, bruk BESTE (raskeste) tid</text>
+    <g font-family="-apple-system, sans-serif" font-size="12.5" fill="#1e293b">
+      <text x="20" y="50">Forsøk 1: ______ sek     ·     Forsøk 2: ______ sek     ·     Beste tid: ______ sek</text>
+      <text x="20" y="78">• Ikke mulig = 0 p    ·    &gt; 8,70 sek = 1 p    ·    6,21–8,70 sek = 2 p    ·    4,82–6,20 sek = 3 p    ·    &lt; 4,82 sek = 4 p</text>
+      <text x="20" y="108" font-weight="700" fill="#1e3a5f">Poeng 4-meter gangtest: _____ / 4 poeng</text>
+    </g>
+  </g>
+
+  <!-- 3. Reise seg fra stol -->
+  <g transform="translate(26,376)">
+    <rect x="0" y="0" width="888" height="134" fill="#f8fafc" stroke="#cbd5e1" rx="8"/>
+    <text x="16" y="24" font-family="-apple-system, sans-serif" font-size="14" font-weight="800" fill="#1e3a5f">3. REISE SEG FRA STOL 5 GANGER (maks 4 poeng) — Armene i kryss over brystet, så raskt som mulig</text>
+    <g font-family="-apple-system, sans-serif" font-size="12.5" fill="#1e293b">
+      <text x="20" y="50">Forprøve: Klarer pasienten å reise seg 1 gang uten bruk av armene?   ☐ Ja (gå videre til 5×)   ☐ Nei (0 p)</text>
+      <text x="20" y="78">• Ikke fullført / &gt; 60 sek = 0 p   ·   ≥ 16,70 sek = 1 p   ·   13,70–16,69 sek = 2 p   ·   11,20–13,69 sek = 3 p   ·   ≤ 11,19 sek = 4 p</text>
+      <text x="20" y="108" font-weight="700" fill="#1e3a5f">Poeng stoltest: _____ / 4 poeng</text>
+    </g>
+  </g>
+
+  <rect x="26" y="524" width="888" height="40" fill="#edf4fc" stroke="#b8d5f2" rx="6"/>
+  <text x="42" y="549" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#1e3a5f">TOTAL SPPB-POENGSUM: _____ / 12 poeng   (Balanse + Gangtest + Stoltest)</text>
+</svg>
