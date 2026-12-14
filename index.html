@@ -430,6 +430,93 @@
       gap: 0.5rem;
     }
 
+    .category-accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .category-accordion {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .category-accordion:hover {
+      border-color: var(--accent-light);
+    }
+
+    .category-accordion.open {
+      border-color: var(--accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-accordion.has-selection {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--surface-subtle) 0%, var(--surface) 100%);
+    }
+
+    .category-acc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.62rem 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition);
+    }
+
+    .category-acc-head:hover {
+      background: var(--surface-subtle);
+    }
+
+    .category-acc-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 0.1rem 0;
+    }
+
+    .category-acc-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.18s ease, color var(--transition);
+    }
+
+    .category-accordion.open .category-acc-chevron {
+      transform: rotate(90deg);
+      color: var(--accent);
+    }
+
+    .category-acc-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .category-acc-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .category-acc-body {
+      padding: 0.65rem 0.85rem 0.8rem 2.25rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
     .topic-grid {
       display: flex;
       flex-wrap: wrap;
@@ -20467,36 +20554,34 @@
        2B. MED6 KATEGORIER OG OPPGAVER (56 STK: 31 MCQ + 25 KORTSVAR)
        ========================================================================== */
     const MED6_DEFAULT_CATEGORIES = {
-      "MED6 – Fagområder": [
-        "Hovedoppgave",
-        "Anestesiologi, akutt- og intensivmedisin",
-        "Endokrinologi og Bryst- og endokrinkirurgi",
-        "Farmakologi",
-        "Fysikalsk medisin og rehabilitering",
-        "Gastrokirurgi",
-        "Gastromedisin",
-        "Geriatri",
-        "Hematologi",
-        "Infeksjonsmedisin",
-        "Kardiologi",
-        "Karkirurgi",
-        "Kommunikasjonskurs",
-        "Lungemedisin",
-        "Medisinsk biokjemi",
-        "Nefrologi",
-        "Ortopedi",
-        "Patologi",
-        "Radiologi",
-        "Småkirurgi og plastikkirurgi",
-        "Thoraxkirurgi",
-        "Transfusjonsmedisin",
-        "Urologi"
-      ],
+      "Hovedoppgave": ["Læringsmål"],
+      "Anestesiologi, akutt- og intensivmedisin": ["Læringsmål"],
+      "Endokrinologi og Bryst- og endokrinkirurgi": ["Læringsmål"],
       "Farmakologi": [
+        "Læringsmål",
         "Farmakologi",
         "Legemiddeloversikt",
         "Legemidler"
-      ]
+      ],
+      "Fysikalsk medisin og rehabilitering": ["Læringsmål"],
+      "Gastrokirurgi": ["Læringsmål"],
+      "Gastromedisin": ["Læringsmål"],
+      "Geriatri": ["Læringsmål"],
+      "Hematologi": ["Læringsmål"],
+      "Infeksjonsmedisin": ["Læringsmål"],
+      "Kardiologi": ["Læringsmål"],
+      "Karkirurgi": ["Læringsmål"],
+      "Kommunikasjonskurs": ["Læringsmål"],
+      "Lungemedisin": ["Læringsmål"],
+      "Medisinsk biokjemi": ["Læringsmål"],
+      "Nefrologi": ["Læringsmål"],
+      "Ortopedi": ["Læringsmål"],
+      "Patologi": ["Læringsmål"],
+      "Radiologi": ["Læringsmål"],
+      "Småkirurgi og plastikkirurgi": ["Læringsmål"],
+      "Thoraxkirurgi": ["Læringsmål"],
+      "Transfusjonsmedisin": ["Læringsmål"],
+      "Urologi": ["Læringsmål"]
     };
 
     const MED6_DEFAULT_TASKS = [
@@ -22662,13 +22747,17 @@
       MED6: {
         id: 'MED6',
         title: 'MED6',
-        subtitle: '6. semester · 23 fagområder + Farmakologi (skriftlig eksamen)',
+        subtitle: '6. semester · 23 fagområder (skriftlig eksamen)',
+        collapsibleCategories: true,
         storageKey: 'eksamenstrening_v2_state_med6',
         defaultCategories: MED6_DEFAULT_CATEGORIES,
-        defaultTasks: MED6_DEFAULT_TASKS.concat(
+        defaultTasks: MED6_DEFAULT_TASKS.map(t => Object.assign({}, JSON.parse(JSON.stringify(t)), {
+          category: t.category === 'MED6 – Fagområder' ? t.topic : t.category,
+          topic: t.category === 'MED6 – Fagområder' ? 'Læringsmål' : t.topic
+        })).concat(
           DEFAULT_TASKS.filter(t => t.category === 'Farmakologi').map(t => JSON.parse(JSON.stringify(t)))
         ),
-        seedVersion: 5
+        seedVersion: 6
       },
       OSKE6: {
         id: 'OSKE6',
@@ -22712,6 +22801,7 @@
       search: '',
       selectedTopics: {},    // { "Kategori||Tema": true }
       selectedSubtopics: {}, // { "Kategori||Tema||Underemne": true }
+      expandedCategories: {}, // { "Kategori": true } (for sammenleggbare kategorier)
       expandedTopics: {},    // { "Kategori||Tema": true }
       typeFilter: 'all',     // 'all' | 'short' | 'mcq'
       onlyNew: false,
@@ -22862,9 +22952,16 @@
             });
           }
           if (sem.id === 'MED6') {
+            if (loaded.customStructure && loaded.customStructure['MED6 – Fagområder']) {
+              delete loaded.customStructure['MED6 – Fagområder'];
+            }
             loaded.tasks.forEach(t => {
               if (typeof t.topic === 'string') {
                 t.topic = t.topic.replace(/^\d{2}\s+/, '');
+              }
+              if (t.category === 'MED6 – Fagområder' && t.topic) {
+                t.category = t.topic;
+                t.topic = 'Læringsmål';
               }
             });
             Object.keys(loaded.customStructure).forEach(cat => {
@@ -22952,6 +23049,7 @@
         ui.search = '';
         ui.selectedTopics = {};
         ui.selectedSubtopics = {};
+        ui.expandedCategories = {};
         ui.expandedTopics = {};
         ui.typeFilter = 'all';
         ui.onlyNew = false;
@@ -23576,76 +23674,114 @@
       }
 
       // Temavelger
+      const isCollapsible = !!sem.collapsibleCategories;
+      const catNames = Object.keys(structure);
+      const allCatsExpanded = isCollapsible && catNames.length > 0 && catNames.every(c => !!ui.expandedCategories[c]);
       let categoriesHtml = '';
-      Object.keys(structure).forEach(cat => {
+      catNames.forEach(cat => {
         const topics = structure[cat];
         const catTaskCount = state.tasks.filter(t => t.category === cat).length;
+        const selectedTopicCount = topics.filter(t => !!ui.selectedTopics[topicKey(cat, t)]).length;
+        const allCatSelected = topics.length > 0 && selectedTopicCount === topics.length;
+        const someCatSelected = selectedTopicCount > 0 || topics.some(t =>
+          getSubtopicsFor(cat, t).some(sub => !!ui.selectedSubtopics[subtopicKey(cat, t, sub)])
+        );
+        const isCatOpen = !isCollapsible || !!ui.expandedCategories[cat];
 
         let topicsHtml = '';
-        topics.forEach(topic => {
-          const tKey = topicKey(cat, topic);
-          const count = state.tasks.filter(t => t.category === cat && t.topic === topic).length;
-          const subs = getSubtopicsFor(cat, topic);
-          const isTopicSelected = !!ui.selectedTopics[tKey];
-          const selectedSubCount = subs.filter(sub => ui.selectedSubtopics[subtopicKey(cat, topic, sub)]).length;
-          const isPartial = !isTopicSelected && selectedSubCount > 0;
-          const isExpanded = !!ui.expandedTopics[tKey];
+        if (isCatOpen) {
+          topics.forEach(topic => {
+            const tKey = topicKey(cat, topic);
+            const count = state.tasks.filter(t => t.category === cat && t.topic === topic).length;
+            const subs = getSubtopicsFor(cat, topic);
+            const isTopicSelected = !!ui.selectedTopics[tKey];
+            const selectedSubCount = subs.filter(sub => ui.selectedSubtopics[subtopicKey(cat, topic, sub)]).length;
+            const isPartial = !isTopicSelected && selectedSubCount > 0;
+            const isExpanded = !!ui.expandedTopics[tKey];
 
-          let rowClass = 'topic-chip-row';
-          if (isTopicSelected) rowClass += ' selected';
-          else if (isPartial) rowClass += ' partial';
-          if (count === 0) rowClass += ' empty';
+            let rowClass = 'topic-chip-row';
+            if (isTopicSelected) rowClass += ' selected';
+            else if (isPartial) rowClass += ' partial';
+            if (count === 0) rowClass += ' empty';
 
-          let subPanelHtml = '';
-          if (subs.length > 0 && isExpanded) {
-            subPanelHtml = `
-              <div class="subtopic-panel">
-                ${subs.map(sub => {
-                  const sKey = subtopicKey(cat, topic, sub);
-                  const sCount = state.tasks.filter(t => t.category === cat && t.topic === topic && t.subtopic === sub).length;
-                  const sSel = isTopicSelected || !!ui.selectedSubtopics[sKey];
-                  return `
-                    <button class="subtopic-chip ${sSel ? 'selected' : ''}" data-subkey="${esc(sKey)}" data-tkey="${esc(tKey)}">
-                      <span>${esc(sub)}</span>
-                      <span class="topic-count">${sCount}</span>
+            let subPanelHtml = '';
+            if (subs.length > 0 && isExpanded) {
+              subPanelHtml = `
+                <div class="subtopic-panel">
+                  ${subs.map(sub => {
+                    const sKey = subtopicKey(cat, topic, sub);
+                    const sCount = state.tasks.filter(t => t.category === cat && t.topic === topic && t.subtopic === sub).length;
+                    const sSel = isTopicSelected || !!ui.selectedSubtopics[sKey];
+                    return `
+                      <button class="subtopic-chip ${sSel ? 'selected' : ''}" data-subkey="${esc(sKey)}" data-tkey="${esc(tKey)}">
+                        <span>${esc(sub)}</span>
+                        <span class="topic-count">${sCount}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `;
+            }
+
+            topicsHtml += `
+              <div class="topic-wrapper">
+                <div class="${rowClass}">
+                  <button class="topic-btn" data-tkey="${esc(tKey)}" title="${count} oppgaver i ${esc(topic)}">
+                    <span>${esc(topic)}</span>
+                    <span class="topic-count">${count}</span>
+                  </button>
+                  ${subs.length > 0 ? `
+                    <button class="topic-expand-btn ${isExpanded ? 'open' : ''}" data-expand="${esc(tKey)}" title="Vis underemner (${subs.length})">
+                      <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                     </button>
-                  `;
-                }).join('')}
+                  ` : ''}
+                </div>
+                ${subPanelHtml}
               </div>
             `;
-          }
+          });
+        }
 
-          topicsHtml += `
-            <div class="topic-wrapper">
-              <div class="${rowClass}">
-                <button class="topic-btn" data-tkey="${esc(tKey)}" title="${count} oppgaver i ${esc(topic)}">
-                  <span>${esc(topic)}</span>
-                  <span class="topic-count">${count}</span>
+        if (isCollapsible) {
+          categoriesHtml += `
+            <div class="category-accordion ${isCatOpen ? 'open' : ''} ${someCatSelected ? 'has-selection' : ''}">
+              <div class="category-acc-head" data-toggle-cat="${esc(cat)}">
+                <button type="button" class="category-acc-toggle" aria-expanded="${isCatOpen ? 'true' : 'false'}">
+                  <svg class="category-acc-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+                  <span class="category-acc-name">${esc(cat)}</span>
+                  <span class="badge">${catTaskCount}</span>
+                  ${someCatSelected ? `<span class="badge badge-purple">${allCatSelected ? 'Valgt' : `${selectedTopicCount}/${topics.length} valgt`}</span>` : ''}
                 </button>
-                ${subs.length > 0 ? `
-                  <button class="topic-expand-btn ${isExpanded ? 'open' : ''}" data-expand="${esc(tKey)}" title="Vis underemner (${subs.length})">
-                    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
-                  </button>
-                ` : ''}
+                <div class="category-acc-actions">
+                  <button type="button" class="btn ${allCatSelected ? 'btn-soft' : 'btn-secondary'} btn-sm" data-select-cat="${esc(cat)}">${allCatSelected ? '✓ Valgt' : 'Velg'}</button>
+                </div>
               </div>
-              ${subPanelHtml}
+              ${isCatOpen ? `
+                <div class="category-acc-body">
+                  <div class="topic-grid">${topicsHtml}</div>
+                </div>
+              ` : ''}
             </div>
           `;
-        });
-
-        categoriesHtml += `
-          <div class="category-block">
-            <div class="category-header">
-              <div class="category-title">
-                <span>${esc(cat)}</span>
-                <span class="badge">${catTaskCount}</span>
+        } else {
+          categoriesHtml += `
+            <div class="category-block">
+              <div class="category-header">
+                <div class="category-title">
+                  <span>${esc(cat)}</span>
+                  <span class="badge">${catTaskCount}</span>
+                </div>
+                <button class="btn btn-secondary btn-sm" data-select-cat="${esc(cat)}">Velg kategori</button>
               </div>
-              <button class="btn btn-secondary btn-sm" data-select-cat="${esc(cat)}">Velg kategori</button>
+              <div class="topic-grid">${topicsHtml}</div>
             </div>
-            <div class="topic-grid">${topicsHtml}</div>
-          </div>
-        `;
+          `;
+        }
       });
+
+      if (isCollapsible) {
+        categoriesHtml = `<div class="category-accordion-list">${categoriesHtml}</div>`;
+      }
 
       const effectiveCount = ui.countOption === 'all'
         ? filtered.length
@@ -23670,9 +23806,10 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">Velg tema</h2>
-                <p class="muted">Klikk på ett eller flere temaer for å velge hva du vil øve på.</p>
+                <p class="muted">${isCollapsible ? 'Klikk på en kategori for å åpne eller lukke underemnene.' : 'Klikk på ett eller flere temaer for å velge hva du vil øve på.'}</p>
               </div>
               <div class="flex-row">
+                ${isCollapsible ? `<button class="btn btn-secondary btn-sm" id="btnToggleAllCats">${allCatsExpanded ? 'Lukk alle' : 'Åpne alle'}</button>` : ''}
                 <button class="btn btn-secondary btn-sm" id="btnSelectAllTopics">Velg alle</button>
                 <button class="btn btn-secondary btn-sm" id="btnClearTopics">Fjern valg</button>
               </div>
@@ -23868,9 +24005,29 @@
         });
       });
 
+      // Åpne / lukke sammenleggbar kategori (MED6)
+      document.querySelectorAll('[data-toggle-cat]').forEach(el => {
+        el.addEventListener('click', () => {
+          const cat = el.dataset.toggleCat;
+          ui.expandedCategories[cat] = !ui.expandedCategories[cat];
+          render();
+        });
+      });
+
+      document.getElementById('btnToggleAllCats')?.addEventListener('click', () => {
+        const cats = Object.keys(getStructure());
+        const allOpen = cats.length > 0 && cats.every(c => !!ui.expandedCategories[c]);
+        ui.expandedCategories = {};
+        if (!allOpen) {
+          cats.forEach(c => { ui.expandedCategories[c] = true; });
+        }
+        render();
+      });
+
       // Velg hele kategori
       document.querySelectorAll('[data-select-cat]').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
           const cat = btn.dataset.selectCat;
           const topics = getStructure()[cat] || [];
           const allChosen = topics.every(t => ui.selectedTopics[topicKey(cat, t)]);
